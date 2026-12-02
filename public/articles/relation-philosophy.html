@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#F7F7F5">
 <title>AI时代关系哲学体系 · 从信息社会到关系社会</title>
 <style>
 @font-face { font-family: 'IBMPlexSerif'; src: url('./_shared/fonts/IBMPlexSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; }
@@ -30,10 +30,11 @@ body {
 .site-back {
   position: fixed; z-index: 20; right: 1.25rem; top: 1.25rem;
   display: inline-flex; align-items: center; gap: .45rem;
-  padding: .65rem .9rem; border: 1px solid var(--rule); border-radius: 3px;
+  padding: .58rem 1rem; border: 1px solid var(--rule); border-radius: 999px;
   background: var(--brand-glass); color: var(--ink); text-decoration: none;
   font: 600 .78rem/1 'InstrumentSans', 'PingFang SC', sans-serif;
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 10px rgba(17, 19, 21, 0.05);
 }
 .site-back:hover { color: var(--accent); border-color: var(--accent); }
 
@@ -44,6 +45,7 @@ nav.toc {
   position: sticky; top: 0; align-self: flex-start;
   width: 280px; height: 100vh; overflow-y: auto;
   padding: 2.5rem 1.5rem 2.5rem 2rem;
+  background: var(--brand-surface-raised);
   border-right: 1px solid var(--rule);
   font-size: 0.82rem; color: var(--muted);
   flex-shrink: 0;
@@ -108,8 +110,8 @@ ul li::marker { color: var(--accent); }
 
 /* Blockquote / thesis */
 .thesis {
-  background: var(--bg2); border-left: 4px solid var(--accent);
-  padding: 1.2rem 1.5rem; margin: 1.5rem 0; border-radius: 0 4px 4px 0;
+  background: var(--brand-primary-soft); border-left: 3px solid var(--accent);
+  padding: 1.25rem 1.5rem; margin: 1.5rem 0; border-radius: 0 12px 12px 0;
 }
 .thesis p { margin-bottom: 0.5rem; }
 .thesis p:last-child { margin-bottom: 0; }
@@ -124,22 +126,22 @@ blockquote {
 /* Formula display */
 .formula {
   font-family: 'IBMPlexSerif', 'Noto Serif CJK SC', serif;
-  background: var(--bg2); padding: 1rem 1.5rem; margin: 1rem 0;
-  border-radius: 4px; font-size: 1.05rem; text-align: center;
+  background: var(--bg2); padding: 1.1rem 1.5rem; margin: 1rem 0;
+  border-radius: 12px; font-size: 1.05rem; text-align: center;
   border: 1px solid var(--rule);
 }
 
 /* Table */
-.table-wrap { overflow-x: auto; overflow-y: auto; max-height: 600px; margin: 1.5rem 0; border: 1px solid var(--rule); border-radius: 4px; }
+.table-wrap { overflow-x: auto; overflow-y: auto; max-height: 600px; margin: 1.5rem 0; border: 1px solid var(--rule); border-radius: 12px; background: var(--bg2); }
 table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 480px; }
-th { background: var(--bg2); text-align: left; padding: 0.7rem 1rem; font-weight: 700; color: var(--ink); border-bottom: 2px solid var(--rule); position: sticky; top: 0; }
+th { background: var(--brand-surface-raised); text-align: left; padding: 0.7rem 1rem; font-weight: 700; color: var(--ink); border-bottom: 1px solid var(--brand-line-strong); position: sticky; top: 0; }
 td { padding: 0.6rem 1rem; border-bottom: 1px solid var(--rule); color: var(--muted); vertical-align: top; }
 td:first-child { color: var(--ink); font-weight: 600; }
 tr:last-child td { border-bottom: none; }
 
 /* Domain intro card */
 .domain-card {
-  background: var(--bg2); border-radius: 6px; padding: 1.5rem;
+  background: var(--bg2); border-radius: 14px; padding: 1.5rem;
   margin: 1rem 0 2rem; border: 1px solid var(--rule);
 }
 .domain-card .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }

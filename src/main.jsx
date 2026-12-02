@@ -1,5 +1,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
+import { HeroPhoneMockup, InteractiveAppShowcase } from "./components/PhoneShowcase";
+import { ArchitectureDiagram } from "./components/ArchitectureDiagram";
 import "./styles.css";
 
 function App() {
@@ -11,32 +13,36 @@ function App() {
       <header className="topbar">
         <div className="wrap topinner">
           <a className="brand" href="#top" aria-label="FNB 首页">
-            <span className="mark">FNB</span>
+            <span className="mark">
+              FNB<i className="mark-dot" aria-hidden="true" />
+            </span>
             <span className="brandtype">
               <strong>FNB</strong>
               <small>RELATIONSHIP OPERATING SYSTEM</small>
             </span>
           </a>
           <nav className="nav" aria-label="主导航">
+            <a href="#experience">产品体验</a>
+            <a href="#architecture">架构与进度</a>
             <a href="#vision">理念</a>
-            <a href="#experience">产品构想</a>
-            <a href="#articles">阅读</a>
+            <a href="#articles">公开文章</a>
             <a
               className="actionlink"
               href="https://github.com/FNB2026/fnb-open"
               target="_blank"
               rel="noopener noreferrer"
             >
-              开放项目 ↗
+              开放协议 ↗
             </a>
           </nav>
         </div>
       </header>
+
       <main id="main" tabIndex="-1">
         <section className="hero" id="top">
           <div className="wrap">
             <div>
-              <div className="eyebrow">POST-PLATFORM · HUMAN-CENTERED</div>
+              <div className="eyebrow">LOCAL-FIRST · HUMAN-CENTERED</div>
               <h1>
                 让重要的人，
                 <br />
@@ -45,13 +51,11 @@ function App() {
                 <em>关系的中心。</em>
               </h1>
               <p className="intro">
-                FNB 探索后平台 AI
-                时代的人与社会关系操作系统。让关系由参与者定义，让记忆保留出处，让
-                AI 的建议可追溯、可修正。
+                FNB 是面向后平台 AI 时代的本地优先、分布式人与社会关系操作系统。让关系由参与者共同定义，让每条记忆保留出处与证据，让算力与数据主权留在自己的节点。
               </p>
               <div className="actions">
-                <a className="btn btn-primary" href="#vision">
-                  了解 FNB 的理念 <span aria-hidden="true">↓</span>
+                <a className="btn btn-primary" href="#experience">
+                  探索产品形态 <span aria-hidden="true">↓</span>
                 </a>
                 <a
                   className="btn btn-secondary"
@@ -63,103 +67,39 @@ function App() {
                 </a>
               </div>
               <p className="hero-fine" id="downloads">
-                项目仍在研发中 · 目前没有面向公众的正式 APP 下载
+                正在双端真机与私有节点持续自用验证 · 暂未开放面向公众的正式 APP 下载
               </p>
             </div>
-            <div
-              className="field"
-              role="img"
-              aria-label="FNB 产品构想图。此刻记录生活，关系由参与者共同定义，记忆保留来源，我的入口管理数据如何使用。"
-            >
-              <svg className="mesh" viewBox="0 0 500 490" aria-hidden="true">
-                <path d="M250 245 Q175 87 100 84 M250 245 Q350 95 435 139 M250 245 Q125 332 85 397 M250 245 Q400 345 400 421" />
-                <path
-                  className="secondary"
-                  d="M100 84 Q260 17 435 139 M85 397 Q255 464 400 421 M100 84 Q27 245 85 397"
-                />
-                <circle cx="100" cy="84" r="7" />
-                <circle cx="435" cy="139" r="7" />
-                <circle cx="85" cy="397" r="7" />
-                <circle cx="400" cy="421" r="7" />
-                <circle cx="250" cy="245" r="36" className="core" />
-              </svg>
-              <div className="core-label">
-                <strong>FNB</strong>
-                <small>关系场</small>
-              </div>
-              <div className="float f1">
-                <small>
-                  <span className="dot"></span>MOMENT
-                </small>
-                <b>此刻</b>
-                <p>关注正在发生的生活</p>
-              </div>
-              <div className="float f2">
-                <small>
-                  <span className="dot"></span>RELATIONSHIP
-                </small>
-                <b>关系</b>
-                <p>联系由参与者共同定义</p>
-              </div>
-              <div className="float f3">
-                <small>
-                  <span className="dot"></span>MEMORY
-                </small>
-                <b>记忆</b>
-                <p>保留有出处的意义</p>
-              </div>
-              <div className="float f4">
-                <small>
-                  <span className="dot"></span>OWNERSHIP
-                </small>
-                <b>我的</b>
-                <p>决定数据如何被使用</p>
-              </div>
-            </div>
+            <HeroPhoneMockup />
           </div>
         </section>
+
         <section className="section alt" id="experience">
           <div className="wrap">
-            <span className="overline">A DIFFERENT DIGITAL LIFE</span>
+            <span className="overline">FOUR SURFACES · ONE CANVAS</span>
             <h2>从日常生活到长期关系</h2>
             <p className="section-lead">
-              FNB
-              设想让生活记录、人与人的联结、长期记忆和数据治理在同一套体验中彼此关联。
+              告别无限滚动的信息流与孤立的通讯录。FNB 将「此刻」「关系」「记忆」「我的」收口在同一套瓷白墨色的轻量平面中，让日常对话自然沉淀为可追溯的长期记忆。
             </p>
-            <div className="grid">
-              <article className="tile">
-                <span className="tile-label">MOMENT</span>
-                <h3>此刻</h3>
-                <p>
-                  让对话、动态和正在发生的事件回到统一的情境中，而不只是无限滚动的信息流。
-                </p>
-              </article>
-              <article className="tile">
-                <span className="tile-label">RELATIONSHIP</span>
-                <h3>关系</h3>
-                <p>
-                  关系不只是好友列表，而是参与者、时间、事实、解释及权限的持续组合。
-                </p>
-              </article>
-              <article className="tile">
-                <span className="tile-label">MEMORY</span>
-                <h3>记忆</h3>
-                <p>
-                  重要内容不应被埋没于消息历史。记忆需要来源、修正机制和生命周期。
-                </p>
-              </article>
-              <article className="tile">
-                <span className="tile-label">SELF</span>
-                <h3>我的</h3>
-                <p>
-                  让人决定自己的信息如何存在、被谁看到，以及 AI 能替自己做什么。
-                </p>
-              </article>
-            </div>
-            <p className="concept">产品设计方向 · 功能仍在研发与验证中</p>
+            <InteractiveAppShowcase />
+            <p className="concept">
+              基于 FNB App V2「此刻画布」界面语言绘制 · 持续在双端真机自用迭代中
+            </p>
           </div>
         </section>
-        <section className="section" id="vision" aria-labelledby="vision-title">
+
+        <section className="section" id="architecture">
+          <div className="wrap">
+            <span className="overline">LOCAL-FIRST ARCHITECTURE</span>
+            <h2>把算力、存储与通信交还给个人节点</h2>
+            <p className="section-lead">
+              FNB 以家庭主节点（Home Node）为核心，支持跨网络接入个人 Mac / NUC 算力与双节点双活互备。所有私密数据优先在自己的设备内处理与加密落盘，绝不以免费之名占有人的数字生命。
+            </p>
+            <ArchitectureDiagram />
+          </div>
+        </section>
+
+        <section className="section alt" id="vision" aria-labelledby="vision-title">
           <div className="wrap pair" id="about">
             <div>
               <span className="overline">WHY FNB</span>
@@ -169,88 +109,89 @@ function App() {
                 <em>交还给人</em>
               </h2>
               <p className="section-lead">
-                传统社交平台通常通过好友列表和推荐组织联结，通用 AI
-                助手主要围绕问答和任务工作。FNB
-                从人的生活记录与长期关系出发，探索让参与者管理关系的边界，让每条重要记忆保留出处，让
-                AI 的建议有据可查、可由人确认和修正。
+                传统社交平台通过好友列表与算法推荐收割注意力，通用 AI 助手则围绕一次性问答工作。FNB 不追求让人更长久地停留在系统之中，而追求让人更加自主地生活在世界之中——AI 可以提出建议，但永远由人确认、修正与治理。
               </p>
             </div>
             <div className="principles">
               <div className="principle">
                 <div>
                   <strong>人优先于平台</strong>
-                  <p>由人选择记录什么，和谁分享，何时收回授权。</p>
+                  <p>由人选择记录什么、向谁开放边界，以及何时无损迁出。</p>
                 </div>
               </div>
               <div className="principle">
                 <div>
-                  <strong>参与者共同定义关系</strong>
-                  <p>AI 可以提出解释，参与者可以查阅依据、确认或修正。</p>
+                  <strong>没有证据，不形成关系与记忆</strong>
+                  <p>AI 仅能提出带依据的候选推断，确认权与修正权始终归人。</p>
                 </div>
               </div>
               <div className="principle">
                 <div>
-                  <strong>记忆应当有证据和出处</strong>
-                  <p>重要记录保留出处、时间和修订线索。</p>
+                  <strong>记忆应当有出处与修订链</strong>
+                  <p>原始语音、照片、位置与每次 Patch 修订均保留不可变来源。</p>
                 </div>
               </div>
               <div className="principle">
                 <div>
-                  <strong>数据控制权属于使用者</strong>
-                  <p>以本地优先、最小授权与明确的治理边界为设计原则。</p>
+                  <strong>数据主权与训练边界独立</strong>
+                  <p>本地优先、静态加密与最小授权，检索授权绝不等同于模型训练。</p>
                 </div>
               </div>
             </div>
           </div>
         </section>
-        <section className="section alt" id="articles">
+
+        <section className="section" id="articles">
           <div className="wrap">
             <span className="overline">IDEAS & RESEARCH</span>
             <h2>从技术问题，回到人的问题。</h2>
             <p className="section-lead">
-              了解 FNB 的思想来源与公开的技术讨论。
+              了解 FNB 的思想来源、权利边界与系统设计讨论。
             </p>
             <div className="read-list">
-              <a
-                className="read-item"
-                href="./articles/relation-philosophy.html"
-              >
-                <div>
-                  <strong>AI 时代关系哲学：从信息社会到关系社会</strong>
-                  <p>一份关于人、关系、记忆与技术文明的长期思考。</p>
+              <a className="read-item" href="./articles/relation-philosophy.html">
+                <div className="read-main">
+                  <span className="read-num">01</span>
+                  <div>
+                    <strong>AI 时代关系哲学：从信息社会到关系社会</strong>
+                    <p>一份关于人、关系、记忆与技术文明的长期思考。</p>
+                  </div>
                 </div>
                 <span className="arrow" aria-hidden="true">
                   →
                 </span>
               </a>
-              <a
-                className="read-item"
-                href="./articles/digital-subject-rights.html"
-              >
-                <div>
-                  <strong>人的数字主体权</strong>
-                  <p>当 AI 可以解读人生，人应当保有哪些权利？</p>
+              <a className="read-item" href="./articles/digital-subject-rights.html">
+                <div className="read-main">
+                  <span className="read-num">02</span>
+                  <div>
+                    <strong>人的数字主体权：在 AI 时代，谁拥有你的数据、记忆与关系？</strong>
+                    <p>当 AI 可以解读人生，人应当保有哪些不可让渡的权利？</p>
+                  </div>
                 </div>
                 <span className="arrow" aria-hidden="true">
                   →
                 </span>
               </a>
               <a className="read-item" href="./articles/flow-node-block.html">
-                <div>
-                  <strong>从信息流到人生流</strong>
-                  <p>Flow、Node、Block 的原始系统设计逻辑。</p>
+                <div className="read-main">
+                  <span className="read-num">03</span>
+                  <div>
+                    <strong>从信息流到人生流：Flow、Node、Block 如何重新组织数字生活</strong>
+                    <p>Flow 记录发生，Node 形成结构，Block 保留值得铭记的意义。</p>
+                  </div>
                 </div>
                 <span className="arrow" aria-hidden="true">
                   →
                 </span>
               </a>
-              <a
-                className="read-item"
-                href="./articles/relationship-first-class.html"
-              >
-                <div>
-                  <strong>关系不是好友列表</strong>
-                  <p>关系作为具有证据与治理边界的一等对象。</p>
+              <a className="read-item" href="./articles/relationship-first-class.html">
+                <div className="read-main">
+                  <span className="read-num">04</span>
+                  <div>
+                    <strong>关系不是好友列表：AI 时代，我们需要重新发明 Relationship</strong>
+                    <p>关系作为具有证据、时间、解释与治理边界的一等数字对象。</p>
+                  </div>
                 </div>
                 <span className="arrow" aria-hidden="true">
                   →
@@ -259,13 +200,13 @@ function App() {
             </div>
           </div>
         </section>
+
         <section className="final">
           <div className="wrap">
             <span className="overline">BUILDING WITH CARE</span>
             <h2>让关系重新属于人。</h2>
             <p>
-              FNB 仍处于研发与验证阶段。公开协议、研究资料和治理边界可在 GitHub
-              查阅。
+              FNB 仍处于持续研发与真机自用验证阶段。公开协议、Schema 与治理边界可在 GitHub 查阅。
             </p>
             <a
               className="btn btn-primary"
@@ -278,11 +219,14 @@ function App() {
           </div>
         </section>
       </main>
+
       <footer className="footer">
         <div className="wrap">
           <div className="foot">
             <a href="#top" className="brand">
-              <span className="mark">FNB</span>
+              <span className="mark">
+                FNB<i className="mark-dot" aria-hidden="true" />
+              </span>
               <span className="brandtype">
                 <strong>FNB</strong>
                 <small>RELATIONSHIP OPERATING SYSTEM</small>
@@ -291,17 +235,23 @@ function App() {
             <div className="foot-links">
               <nav aria-label="页脚">
                 <a href="#articles">公开文章</a>
-                <a href="https://github.com/FNB2026">GitHub</a>
-                <a href="https://github.com/FNB2026/fnb-open">开放项目</a>
+                <a href="https://github.com/FNB2026" target="_blank" rel="noopener noreferrer">
+                  GitHub
+                </a>
+                <a href="https://github.com/FNB2026/fnb-open" target="_blank" rel="noopener noreferrer">
+                  开放项目
+                </a>
                 <a href="mailto:yao@fnbapp.net">yao@fnbapp.net</a>
               </nav>
               <nav className="related-sites" aria-label="相关站点">
                 <span>相关站点</span>
-                <a href="https://ndg.fnbapp.net/">NDG 官网</a>
+                <a href="https://ndg.fnbapp.net/" target="_blank" rel="noopener noreferrer">
+                  NDG 官网
+                </a>
               </nav>
             </div>
           </div>
-          <div className="legal">© 2026 FNB</div>
+          <div className="legal">© 2026 FNB · 关系，是人存在的方式。</div>
         </div>
       </footer>
     </>

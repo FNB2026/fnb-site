@@ -1,23 +1,27 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* FNB brand palette: restrained, systemic, and technology-forward. */
-  --brand-bg: #0b1020;
-  --brand-surface: #0f172a;
-  --brand-surface-raised: #111827;
-  --brand-text: #f8fafc;
-  --brand-muted: #cbd5e1;
-  --brand-subtle: #94a3b8;
-  --brand-line: #293750;
-  --brand-primary: #38bdf8;
-  --brand-primary-strong: #60a5fa;
-  --brand-secondary: #a78bfa;
+  /* FNB App V2 「此刻画布」瓷白墨色设计令牌 */
+  --brand-bg: #F7F7F5;
+  --brand-surface: #FFFFFF;
+  --brand-surface-raised: #FAF9F7;
+  --brand-well: #F2F1EC;
+  --brand-text: #111315;
+  --brand-muted: #525860;
+  --brand-subtle: #7C828B;
+  --brand-line: #E6E5E0;
+  --brand-line-strong: #D6D4CC;
+  --brand-primary: #D9532F;
+  --brand-primary-strong: #BF4524;
+  --brand-secondary: #2B5B84;
+  --brand-ai: #5A4396;
+  --brand-positive: #236B4C;
 
-  --brand-glass: rgba(11, 16, 32, 0.92);
-  --brand-panel: rgba(248, 250, 252, 0.045);
-  --brand-primary-soft: rgba(56, 189, 248, 0.12);
-  --brand-secondary-soft: rgba(167, 139, 250, 0.12);
-  --brand-selection: rgba(56, 189, 248, 0.24);
+  --brand-glass: rgba(250, 249, 247, 0.9);
+  --brand-panel: #FFFFFF;
+  --brand-primary-soft: #FFF3EE;
+  --brand-secondary-soft: #EAF1F8;
+  --brand-selection: rgba(217, 83, 47, 0.16);
 
   /* Legacy article aliases. Keep article HTML independent from theme naming. */
   --bg: var(--brand-bg);
