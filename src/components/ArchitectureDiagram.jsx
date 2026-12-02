@@ -5,19 +5,19 @@ const PILLARS = [
   {
     tag: "DISTRIBUTED COMM",
     title: "分布式通讯",
-    desc: "基于 Ed25519 节点签名身份与不可变事件信封，不把人际关系锁死在单一中心服务器；支持 NAS 与 NUC 双节点双活互备及客户端无感切流。",
+    desc: "基于 Ed25519 加密签名与不可变事件信封，不把人际关系锁死在单一中心服务器；支持多节点双活互备及客户端无感切流。",
     Icon: Network,
   },
   {
     tag: "DISTRIBUTED COMPUTE",
     title: "分布式计算",
-    desc: "通过短租约 HTTP Worker 调度机制，让私人语音转写（Whisper）与语义整理（Ollama）优先在自己的 Mac 或家庭算力节点运行，推理完立即销毁临时文件。",
+    desc: "通过短租约 HTTP Worker 调度机制，让私人语音转写与语义整理优先在自己的 Mac 平台或 Windows 平台本地算力上运行，推理完立即销毁临时文件。",
     Icon: Cpu,
   },
   {
     tag: "DISTRIBUTED STORAGE",
     title: "分布式存储",
-    desc: "图片、音频、视频与文件统一走 SHA-256 内容寻址，静态字段与 S3/MinIO 异步副本均采用 AES-256-GCM 加密，原始数据主权与迁移权永久归用户。",
+    desc: "图片、音频、视频与文件统一走 SHA-256 内容寻址，静态字段与 S3 异步副本均采用 AES-256-GCM 加密，原始数据主权与迁移权永久归用户。",
     Icon: HardDrive,
   },
 ];
@@ -28,18 +28,18 @@ const MILESTONES = [
     tone: "pos",
     items: [
       "V2「此刻画布」与四入口双端 App（iPhone / Android 真机闭环）",
-      "飞牛 NAS ↔ NUC 双节点双活互备、防回环增量同步与客户端自动切流",
-      "Mac / NUC 分布式 Worker 接入本地 Whisper 转写与 Ollama 推理",
-      "SHA-256 内容寻址 + AES-256-GCM 静态加密 + MinIO S3 异步副本恢复",
+      "多节点双活互备、防回环增量同步与客户端自动切流",
+      "Mac 平台与 Windows 平台接入本地语音转写与大模型推理",
+      "SHA-256 内容寻址 + AES-256-GCM 静态加密 + S3 异步副本恢复",
     ],
   },
   {
     status: "持续推进中",
     tone: "accent",
     items: [
-      "双真机连续自用打磨与 iPad / 平板宽屏双列布局收敛",
+      "双真机连续自用打磨与平板宽屏双列布局收敛",
       "跨房间同事件聚合与三边向双边关系演进的精细边界控制",
-      "一键图形化节点启动器（Node Launcher）与家庭节点低门槛部署",
+      "Mac / Windows / Linux 三平台桌面节点启动器（Node Launcher）",
       "fnb-open 公开协议规范与一致性验证器持续完善",
     ],
   },
@@ -72,8 +72,8 @@ export function ArchitectureDiagram() {
               <span>家庭主节点（Home Node）</span>
               <em className="arch-status-dot">双活在线</em>
             </div>
-            <strong>飞牛 NAS ↔ Windows NUC</strong>
-            <p>Ed25519 节点身份 · 推拉防回环双向同步 · PostgreSQL + pgvector</p>
+            <strong>Mac / Windows / Linux 平台部署</strong>
+            <p>端到端加密签名 · 推拉防回环双向同步 · PostgreSQL + pgvector</p>
           </div>
         </div>
 
@@ -88,15 +88,15 @@ export function ArchitectureDiagram() {
               <Cpu size={15} />
               <span>可信算力外挂</span>
             </div>
-            <strong>Mac / NUC Worker</strong>
-            <p>Whisper + Ollama 本地推理 · 零落盘不留存副本</p>
+            <strong>Mac 平台 / Windows 平台</strong>
+            <p>本地语音转写与大模型推理 · 零落盘不留存副本</p>
           </div>
           <div className="arch-node">
             <div className="arch-node-head">
               <Shield size={15} />
               <span>加密存储与副本</span>
             </div>
-            <strong>LocalFS ↔ MinIO S3</strong>
+            <strong>LocalFS ↔ S3 加密副本</strong>
             <p>SHA-256 内容寻址 · AES-256-GCM 静态加密</p>
           </div>
         </div>

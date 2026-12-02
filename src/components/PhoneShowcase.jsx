@@ -49,8 +49,8 @@ const SHOWCASE_ITEMS = [
     key: "self",
     over: "SELF · 我的",
     title: "我的",
-    desc: "个人节点与数据主权控制台。飞牛 NAS 与 NUC 双节点双活互备，Mac 本地算力零落盘推理，随时一键导出完整数据。",
-    highlights: ["NAS ↔ NUC 双节点互备", "本地算力显式委托", "AES-256-GCM 加密与导出"],
+    desc: "个人节点与数据主权控制台。支持多节点双活互备，Mac 与 Windows 平台本地算力零落盘推理，随时一键导出完整数据。",
+    highlights: ["多节点双活互备", "本地算力显式委托", "AES-256-GCM 加密与导出"],
   },
 ];
 
@@ -78,25 +78,24 @@ function PhoneStatusBar() {
 
 function PhoneTabBar({ activeKey, onSelect }) {
   return (
-    <div className="phone-tabbar" role={onSelect ? "tablist" : undefined} aria-label="FNB App 底部导航">
+    <div className="phone-tabbar" role="tablist" aria-label="FNB App 底部导航">
       {TABS.map(({ key, label, Icon }) => {
         const active = activeKey === key;
-        const Tag = onSelect ? "button" : "div";
         return (
-          <Tag
+          <button
             key={key}
-            type={onSelect ? "button" : undefined}
-            role={onSelect ? "tab" : undefined}
-            aria-selected={onSelect ? active : undefined}
+            type="button"
+            role="tab"
+            aria-selected={active}
             className={`phone-tab ${active ? "is-active" : ""}`}
-            onClick={onSelect ? () => onSelect(key) : undefined}
+            onClick={() => onSelect(key)}
           >
             <span className="phone-tab-icon">
               <Icon size={16} strokeWidth={active ? 2.2 : 1.75} />
               {active ? <span className="phone-tab-dot" /> : null}
             </span>
             <span>{label}</span>
-          </Tag>
+          </button>
         );
       })}
     </div>
@@ -165,7 +164,7 @@ function MomentScreen() {
               <span className="v2-meta">14:12</span>
             </div>
           </div>
-          <p className="v2-body sm">刚到工作室，录音已加密同步到 NAS。</p>
+          <p className="v2-body sm">刚到工作室，录音已加密同步到私有节点。</p>
         </div>
 
         <div className="v2-pair-card">
@@ -245,7 +244,7 @@ function RelationshipScreen() {
                 <span className="v2-name">陈默</span>
                 <span className="v2-badge is-info">仅接收文字</span>
               </div>
-              <span className="v2-meta">工作室协作节点 · 共同事件 5</span>
+              <span className="v2-meta">工作室协作关系 · 共同事件 5</span>
             </div>
           </div>
           <p className="v2-body">默认保持消息可扫视，重要事项沉淀为共同事件块后同步。</p>
@@ -258,7 +257,7 @@ function RelationshipScreen() {
             </div>
             <div className="v2-rel-info">
               <div className="v2-rel-name-row">
-                <span className="v2-name">周工 · NAS 运维</span>
+                <span className="v2-name">周工 · 系统运维</span>
                 <span className="v2-badge is-chip">静默沉淀</span>
               </div>
               <span className="v2-meta">异步协作 · 不抢占此刻焦点</span>
@@ -320,7 +319,7 @@ function MemoryScreen() {
             <span className="v2-meta">11/25 – 12/01 · 私人归档</span>
           </div>
         </div>
-        <p className="v2-body">NAS 停服切流至 NUC 全程无感，重连游标追平零重复消息。</p>
+        <p className="v2-body">主节点离线自动切流至互备节点全程无感，重连游标追平零重复消息。</p>
         <div className="v2-chip-row">
           <span className="v2-pill-pos">已核验归档</span>
           <span className="v2-pill-subtle">来源 · 语音 + 日志</span>
@@ -351,15 +350,15 @@ function SelfScreen() {
             <Server size={14} />
           </span>
           <div>
-            <div className="v2-name">个人节点双活在线</div>
-            <div className="v2-meta">飞牛 NAS (主节点) ↔ NUC (互备节点)</div>
+            <div className="v2-name">私有节点双活在线</div>
+            <div className="v2-meta">主节点 ↔ 互备节点（双活同步）</div>
           </div>
           <span className="v2-online-dot" title="双节点在线" />
         </div>
         <div className="v2-gov-metrics">
           <div>
             <b>Ed25519</b>
-            <span>节点签名身份</span>
+            <span>端到端签名校验</span>
           </div>
           <div>
             <b>0 重复</b>
@@ -374,7 +373,7 @@ function SelfScreen() {
             <Cpu size={14} />
           </span>
           <div className="v2-gov-row-body">
-            <div className="v2-name sm">本地算力委托 · Mac Worker</div>
+            <div className="v2-name sm">本地算力委托 · Mac 平台</div>
             <div className="v2-meta">Whisper 转写 + Ollama 摘要 · 推理完即毁零落盘</div>
           </div>
           <span className="v2-switch is-on">
@@ -388,7 +387,7 @@ function SelfScreen() {
           </span>
           <div className="v2-gov-row-body">
             <div className="v2-name sm">静态加密与异步副本</div>
-            <div className="v2-meta">SHA-256 寻址 · AES-256-GCM 字段加密 · MinIO S3</div>
+            <div className="v2-meta">SHA-256 寻址 · AES-256-GCM 字段加密 · S3 副本</div>
           </div>
           <ChevronRight size={14} color="#7C828B" />
         </div>
@@ -402,32 +401,6 @@ function SelfScreen() {
             <div className="v2-meta">包含记忆、关系、媒体原件与修订历史</div>
           </div>
           <ChevronRight size={14} color="#7C828B" />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function HeroPhoneMockup() {
-  return (
-    <div className="hero-stage">
-      <div className="hero-tag tag-top">
-        <span className="tag-dot" />
-        <span>V2 此刻画布 · 去卡片容器化</span>
-      </div>
-      <div className="hero-tag tag-bottom">
-        <span className="tag-dot is-green" />
-        <span>NAS ↔ NUC 双节点双活同步</span>
-      </div>
-
-      <div className="phone-frame" role="img" aria-label="FNB App V2 此刻画布界面示意图">
-        <div className="phone-bezel">
-          <PhoneStatusBar />
-          <div className="phone-viewport">
-            <MomentScreen />
-          </div>
-          <PhoneTabBar activeKey="moment" />
-          <div className="phone-home-indicator" aria-hidden="true" />
         </div>
       </div>
     </div>

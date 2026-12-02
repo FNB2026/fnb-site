@@ -1,7 +1,9 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import { HeroPhoneMockup, InteractiveAppShowcase } from "./components/PhoneShowcase";
+import { HeroTopologyVisual } from "./components/HeroTopologyVisual";
+import { InteractiveAppShowcase } from "./components/PhoneShowcase";
 import { ArchitectureDiagram } from "./components/ArchitectureDiagram";
+import { DownloadShowcase } from "./components/DownloadShowcase";
 import "./styles.css";
 
 function App() {
@@ -24,6 +26,7 @@ function App() {
           <nav className="nav" aria-label="主导航">
             <a href="#experience">产品体验</a>
             <a href="#architecture">架构与进度</a>
+            <a href="#downloads">客户端下载</a>
             <a href="#vision">理念</a>
             <a href="#articles">公开文章</a>
             <a
@@ -66,11 +69,13 @@ function App() {
                   公开协议与研究 <span aria-hidden="true">↗</span>
                 </a>
               </div>
-              <p className="hero-fine" id="downloads">
-                正在双端真机与私有节点持续自用验证 · 暂未开放面向公众的正式 APP 下载
+              <p className="hero-fine">
+                <a href="#downloads">
+                  正在双端真机与私有节点持续自用验证 · 查看各平台客户端预留计划 ↓
+                </a>
               </p>
             </div>
-            <HeroPhoneMockup />
+            <HeroTopologyVisual />
           </div>
         </section>
 
@@ -93,13 +98,24 @@ function App() {
             <span className="overline">LOCAL-FIRST ARCHITECTURE</span>
             <h2>把算力、存储与通信交还给个人节点</h2>
             <p className="section-lead">
-              FNB 以家庭主节点（Home Node）为核心，支持跨网络接入个人 Mac / NUC 算力与双节点双活互备。所有私密数据优先在自己的设备内处理与加密落盘，绝不以免费之名占有人的数字生命。
+              FNB 以个人家庭主节点为核心，支持跨网络接入 Mac 平台与 Windows 平台本地算力及多节点双活互备。所有私密数据优先在自己的设备内处理与加密落盘，绝不以免费之名占有人的数字生命。
             </p>
             <ArchitectureDiagram />
           </div>
         </section>
 
-        <section className="section alt" id="vision" aria-labelledby="vision-title">
+        <section className="section alt" id="downloads">
+          <div className="wrap">
+            <span className="overline">CLIENTS & NODE LAUNCHER</span>
+            <h2>多平台客户端与节点启动器</h2>
+            <p className="section-lead">
+              面向移动日常记录与桌面私有节点的一体化端侧矩阵正在持续打磨。以下平台下载入口已预留，将在完成各自验收后陆续开放。
+            </p>
+            <DownloadShowcase />
+          </div>
+        </section>
+
+        <section className="section" id="vision" aria-labelledby="vision-title">
           <div className="wrap pair" id="about">
             <div>
               <span className="overline">WHY FNB</span>
@@ -141,7 +157,7 @@ function App() {
           </div>
         </section>
 
-        <section className="section" id="articles">
+        <section className="section alt" id="articles">
           <div className="wrap">
             <span className="overline">IDEAS & RESEARCH</span>
             <h2>从技术问题，回到人的问题。</h2>
@@ -234,6 +250,7 @@ function App() {
             </a>
             <div className="foot-links">
               <nav aria-label="页脚">
+                <a href="#downloads">客户端下载</a>
                 <a href="#articles">公开文章</a>
                 <a href="https://github.com/FNB2026" target="_blank" rel="noopener noreferrer">
                   GitHub
