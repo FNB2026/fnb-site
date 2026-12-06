@@ -16,14 +16,14 @@ import {
   Waves,
 } from "lucide-react";
 
-const TABS = [
+export const TABS = [
   { key: "moment", label: "此刻", sub: "FLOW", Icon: Waves },
   { key: "relationship", label: "关系", sub: "NODE", Icon: Users },
   { key: "memory", label: "记忆", sub: "BLOCK", Icon: Clock3 },
   { key: "self", label: "我的", sub: "SOVEREIGNTY", Icon: UserRound },
 ];
 
-const SHOWCASE_ITEMS = [
+export const SHOWCASE_ITEMS = [
   {
     key: "moment",
     over: "MOMENT · 此刻",
@@ -403,6 +403,17 @@ function SelfScreen() {
           <ChevronRight size={14} color="#7C828B" />
         </div>
       </div>
+    </div>
+  );
+}
+
+export function PhoneSurfacePreview({ activeTab }) {
+  return (
+    <div className="m-surface-preview">
+      {activeTab === "moment" && <MomentScreen />}
+      {activeTab === "relationship" && <RelationshipScreen />}
+      {activeTab === "memory" && <MemoryScreen />}
+      {activeTab === "self" && <SelfScreen />}
     </div>
   );
 }

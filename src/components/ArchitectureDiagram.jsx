@@ -1,7 +1,7 @@
 import React from "react";
 import { Cpu, HardDrive, Network, Smartphone, Server, Shield } from "lucide-react";
 
-const PILLARS = [
+export const PILLARS = [
   {
     tag: "DISTRIBUTED COMM",
     title: "分布式通讯",
@@ -22,7 +22,7 @@ const PILLARS = [
   },
 ];
 
-const MILESTONES = [
+export const MILESTONES = [
   {
     status: "已落地基线",
     tone: "pos",

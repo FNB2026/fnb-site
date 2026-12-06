@@ -1,12 +1,30 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { HeroTopologyVisual } from "./components/HeroTopologyVisual";
 import { InteractiveAppShowcase } from "./components/PhoneShowcase";
 import { ArchitectureDiagram } from "./components/ArchitectureDiagram";
 import { DownloadShowcase } from "./components/DownloadShowcase";
+import { MobileApp } from "./MobileApp";
 import "./styles.css";
 
-function App() {
+function useIsMobileViewport(breakpoint = 768) {
+  const query = `(max-width: ${breakpoint}px)`;
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia(query).matches : false,
+  );
+
+  useEffect(() => {
+    const mql = window.matchMedia(query);
+    const onChange = (event) => setIsMobile(event.matches);
+    setIsMobile(mql.matches);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, [query]);
+
+  return isMobile;
+}
+
+function DesktopApp() {
   return (
     <>
       <a className="skip" href="#main">
@@ -213,21 +231,16 @@ function App() {
                   →
                 </span>
               </a>
-              <a
-                className="read-item"
-                href="https://github.com/FNB2026/fnb-open/blob/main/MANIFESTO.zh-CN.md"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a className="read-item" href="./articles/manifesto.html">
                 <div className="read-main">
                   <span className="read-num">05</span>
                   <div>
                     <strong>FNB 宣言：让重要的人，重新成为关系的中心</strong>
-                    <p>本地优先、用户拥有、可审计、可解释、可纠正的公开立场文本（收录于 FNB Open）。</p>
+                    <p>我们不追求让人更长久地停留在系统之中，而追求让人更加自主地生活在世界之中。</p>
                   </div>
                 </div>
                 <span className="arrow" aria-hidden="true">
-                  ↗
+                  →
                 </span>
               </a>
             </div>
@@ -292,4 +305,9 @@ function App() {
   );
 }
 
-createRoot(document.getElementById("root")).render(<App />);
+function RootApp() {
+  const isMobile = useIsMobileViewport(768);
+  return isMobile ? <MobileApp /> : <DesktopApp />;
+}
+
+createRoot(document.getElementById("root")).render(<RootApp />);

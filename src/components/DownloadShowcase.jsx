@@ -1,7 +1,7 @@
 import React from "react";
 import { Clock, Download, Laptop, Monitor, Smartphone, Tablet, Terminal } from "lucide-react";
 
-const DOWNLOAD_GROUPS = [
+export const DOWNLOAD_GROUPS = [
   {
     groupLabel: "MOBILE & TABLET · 移动与平板客户端",
     groupTitle: "FNB App 客户端",

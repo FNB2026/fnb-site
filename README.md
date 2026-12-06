@@ -24,4 +24,9 @@ shasum -a 256 dist/index.html
 curl -fsSL https://www.fnbapp.net/ | shasum -a 256
 ```
 
-`ndg.fnbapp.net` 由独立的 `ndg-official-site` Worker 承接。FNB 生产验收覆盖首页、四篇文章、关联样式与脚本、移动端导航，以及项目状态和公开项目链接。
+`ndg.fnbapp.net` 由独立的 `ndg-official-site` Worker 承接。FNB 生产验收覆盖首页（桌面端与 `<=768px` 自动切换的独立移动端视图 `src/MobileApp.jsx`）、四篇文章、关联样式与脚本、移动端底部 Dock 导航，以及项目状态和公开项目链接。
+
+## 后续规划备注
+
+- **虚拟引擎演示接入（待排期）**：后续计划将主仓 `sim-studio` 虚拟仿真引擎的交互演示效果接入官网，用于在线体验关系与记忆演化过程。
+- **日夜双态与敦煌图标增量同步（待排期）**：按主仓 `app/src/v2/theme.ts` 接入「砚台暖炭夜色」夜间主题与敦煌几何 Dock 图标。
