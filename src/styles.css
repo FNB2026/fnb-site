@@ -1540,6 +1540,11 @@ button:focus-visible {
   color: var(--muted);
 }
 
+.download-status.is-live {
+  background: var(--positive-soft);
+  color: var(--positive);
+}
+
 .download-card h4 {
   margin: 0 0 6px;
   font-size: 17px;
@@ -1557,6 +1562,8 @@ button:focus-visible {
 .download-card-foot {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .download-btn {
@@ -1571,6 +1578,34 @@ button:focus-visible {
   font-size: 12px;
   font-weight: 650;
   cursor: not-allowed;
+}
+
+.download-btn.is-live {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--surface);
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s, transform 0.16s;
+}
+
+.download-btn.is-live:hover {
+  border-color: var(--accent);
+  background: var(--accent);
+  transform: translateY(-1px);
+}
+
+.download-btn.is-secondary {
+  border-color: var(--hairline-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color 0.16s, color 0.16s, transform 0.16s;
+}
+
+.download-btn.is-secondary:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  transform: translateY(-1px);
 }
 
 .download-note {

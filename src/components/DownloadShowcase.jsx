@@ -1,5 +1,5 @@
 import React from "react";
-import { Clock, Laptop, Monitor, Smartphone, Tablet, Terminal } from "lucide-react";
+import { Clock, Download, Laptop, Monitor, Smartphone, Tablet, Terminal } from "lucide-react";
 
 const DOWNLOAD_GROUPS = [
   {
@@ -36,23 +36,45 @@ const DOWNLOAD_GROUPS = [
       {
         platform: "Mac 平台（macOS）",
         detail: "Apple Silicon / Intel · 桌面节点启动器与本地算力协同",
-        status: "内部发行验证中",
-        actionLabel: "即将开放",
+        status: "v0.3.6 可下载",
+        actions: [
+          {
+            href: "https://www.fnbapp.net/dl/latest/macos",
+            label: "下载 macOS (.dmg)",
+            variant: "is-live",
+          },
+        ],
         Icon: Laptop,
       },
       {
         platform: "Windows 平台",
         detail: "Windows 10 / 11 · 图形化节点部署与后台常驻服务（需 Docker 环境，兼容 Docker Desktop 或 WSL2 内置 Docker）",
-        status: "内部发行验证中",
-        actionLabel: "即将开放",
-        actionHint: "x64 安装包预留位",
+        status: "v0.3.6 可下载",
+        actions: [
+          {
+            href: "https://www.fnbapp.net/dl/latest/windows",
+            label: "下载 Windows (.exe)",
+            variant: "is-live",
+          },
+        ],
         Icon: Monitor,
       },
       {
         platform: "Linux 平台",
         detail: "x86_64 / ARM64 · 私有主机与容器化一键部署镜像",
-        status: "内部发行验证中",
-        actionLabel: "即将开放",
+        status: "v0.3.6 可下载",
+        actions: [
+          {
+            href: "https://www.fnbapp.net/dl/latest/linux-amd64",
+            label: "下载 amd64",
+            variant: "is-live",
+          },
+          {
+            href: "https://www.fnbapp.net/dl/latest/linux-arm64",
+            label: "arm64",
+            variant: "is-secondary",
+          },
+        ],
         Icon: Terminal,
       },
     ],
@@ -69,21 +91,30 @@ export function DownloadShowcase() {
             <h3>{group.groupTitle}</h3>
           </div>
           <div className="download-grid">
-            {group.items.map(({ platform, detail, status, actionLabel, Icon }) => (
+            {group.items.map(({ platform, detail, status, actionLabel, actions, Icon }) => (
               <article key={platform} className="download-card">
                 <div className="download-card-top">
                   <span className="download-icon">
                     <Icon size={17} strokeWidth={1.85} />
                   </span>
-                  <span className="download-status">{status}</span>
+                  <span className={`download-status${actions ? " is-live" : ""}`}>{status}</span>
                 </div>
                 <h4>{platform}</h4>
                 <p>{detail}</p>
                 <div className="download-card-foot">
-                  <button type="button" className="download-btn" disabled aria-disabled="true">
-                    <Clock size={13} />
-                    <span>{actionLabel}</span>
-                  </button>
+                  {actions ? (
+                    actions.map(({ href, label, variant }) => (
+                      <a key={href} className={`download-btn ${variant}`} href={href}>
+                        <Download size={13} />
+                        <span>{label}</span>
+                      </a>
+                    ))
+                  ) : (
+                    <button type="button" className="download-btn" disabled aria-disabled="true">
+                      <Clock size={13} />
+                      <span>{actionLabel}</span>
+                    </button>
+                  )}
                 </div>
               </article>
             ))}
@@ -92,7 +123,11 @@ export function DownloadShowcase() {
       ))}
 
       <p className="download-note">
-        目前处于封闭自用与内部三端发行验证阶段，暂不提供未验收的公开安装包。版本发布节奏与协议进展将同步更新于{" "}
+        桌面端 Node Launcher v0.3.6 已开放公开下载，可使用{" "}
+        <a href="https://www.fnbapp.net/dl/latest/sha256" target="_blank" rel="noopener noreferrer">
+          SHA256SUMS.txt ↗
+        </a>{" "}
+        校验安装包完整性；移动端仍在双真机闭环验证中，暂不对外开放。版本发布节奏与协议进展将同步更新于{" "}
         <a href="https://github.com/FNB2026/fnb-open" target="_blank" rel="noopener noreferrer">
           FNB Open ↗
         </a>
