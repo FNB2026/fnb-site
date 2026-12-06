@@ -213,6 +213,23 @@ function App() {
                   →
                 </span>
               </a>
+              <a
+                className="read-item"
+                href="https://github.com/FNB2026/fnb-open/blob/main/MANIFESTO.zh-CN.md"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="read-main">
+                  <span className="read-num">05</span>
+                  <div>
+                    <strong>FNB 宣言：让重要的人，重新成为关系的中心</strong>
+                    <p>本地优先、用户拥有、可审计、可解释、可纠正的公开立场文本（收录于 FNB Open）。</p>
+                  </div>
+                </div>
+                <span className="arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
             </div>
           </div>
         </section>

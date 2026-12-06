@@ -36,14 +36,14 @@ const DOWNLOAD_GROUPS = [
       {
         platform: "Mac 平台（macOS）",
         detail: "Apple Silicon / Intel · 桌面节点启动器与本地算力协同",
-        status: "三端构建验证中",
+        status: "内部发行验证中",
         actionLabel: "即将开放",
         Icon: Laptop,
       },
       {
         platform: "Windows 平台",
-        detail: "Windows 10 / 11 · 图形化节点部署与后台常驻服务",
-        status: "三端构建验证中",
+        detail: "Windows 10 / 11 · 图形化节点部署与后台常驻服务（需 Docker 环境，兼容 Docker Desktop 或 WSL2 内置 Docker）",
+        status: "内部发行验证中",
         actionLabel: "即将开放",
         actionHint: "x64 安装包预留位",
         Icon: Monitor,
@@ -51,7 +51,7 @@ const DOWNLOAD_GROUPS = [
       {
         platform: "Linux 平台",
         detail: "x86_64 / ARM64 · 私有主机与容器化一键部署镜像",
-        status: "三端构建验证中",
+        status: "内部发行验证中",
         actionLabel: "即将开放",
         Icon: Terminal,
       },
@@ -92,7 +92,7 @@ export function DownloadShowcase() {
       ))}
 
       <p className="download-note">
-        目前处于封闭自用与跨平台构建验证阶段，暂不提供未验收的公开安装包。版本发布节奏与协议进展将同步更新于{" "}
+        目前处于封闭自用与内部三端发行验证阶段，暂不提供未验收的公开安装包。版本发布节奏与协议进展将同步更新于{" "}
         <a href="https://github.com/FNB2026/fnb-open" target="_blank" rel="noopener noreferrer">
           FNB Open ↗
         </a>
