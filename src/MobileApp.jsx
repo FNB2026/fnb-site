@@ -39,7 +39,7 @@ const PRINCIPLES = [
   },
   {
     title: "记忆应当有出处与修订链",
-    desc: "原始语音、照片、位置与每次 Patch 修订均保留不可变来源。",
+    desc: "每一段原声、照片、地点与每一次修改，都保留清晰可查的来处。",
   },
   {
     title: "数据主权与训练边界独立",
@@ -154,8 +154,8 @@ export function MobileApp() {
               <Download size={15} />
               <span>下载桌面端 v0.3.6</span>
             </a>
-            <a className="m-btn m-btn-secondary" href="#m-experience">
-              <span>体验四入口</span>
+            <a className="m-btn m-btn-secondary" href="./demo/">
+              <span>在线体验软件</span>
             </a>
           </div>
 
@@ -289,10 +289,10 @@ export function MobileApp() {
         </section>
 
         <section className="m-section is-surface" id="m-downloads">
-          <span className="overline">CLIENTS & NODE LAUNCHER</span>
+          <span className="overline">CLIENTS & NODES</span>
           <h2>客户端与节点启动器</h2>
           <p className="m-lead">
-            桌面端 Node Launcher v0.3.6 已开放公开下载；移动端正在双真机闭环验证中。
+            桌面端 FNB 桌面节点 v0.3.7 已开放公开下载；移动端正在真机闭环验证中。
           </p>
 
           <div className="m-segmented is-two" role="tablist" aria-label="下载平台分组">

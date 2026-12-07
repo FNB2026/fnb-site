@@ -30,8 +30,8 @@ export const DOWNLOAD_GROUPS = [
     ],
   },
   {
-    groupLabel: "DESKTOP & NODE LAUNCHER · 桌面节点启动器与本地算力端",
-    groupTitle: "FNB Node Launcher",
+    groupLabel: "桌面端与私人节点",
+    groupTitle: "FNB 桌面节点",
     items: [
       {
         platform: "Mac 平台（macOS）",
@@ -61,7 +61,7 @@ export const DOWNLOAD_GROUPS = [
       },
       {
         platform: "Linux 平台",
-        detail: "x86_64 / ARM64 · 私有主机与容器化一键部署镜像",
+        detail: "x86_64 / ARM64 · 私有主机与 NAS 容器部署镜像",
         status: "v0.3.6 可下载",
         actions: [
           {
@@ -76,6 +76,13 @@ export const DOWNLOAD_GROUPS = [
           },
         ],
         Icon: Terminal,
+      },
+      {
+        platform: "旧手机节点（Android）",
+        detail: "FNB 节点（旧手机版）· 抽屉里的闲置安卓手机，插上电就是你的 24 小时私人节点，横放桌上是安静的桌面时钟与家庭相框。",
+        status: "真机自用验证中",
+        actionLabel: "即将开放",
+        Icon: Smartphone,
       },
     ],
   },
@@ -123,7 +130,7 @@ export function DownloadShowcase() {
       ))}
 
       <p className="download-note">
-        桌面端 Node Launcher v0.3.6 已开放公开下载，可使用{" "}
+        桌面端 FNB 桌面节点 v0.3.7 已开放公开下载，可使用{" "}
         <a href="https://www.fnbapp.net/dl/latest/sha256" target="_blank" rel="noopener noreferrer">
           SHA256SUMS.txt ↗
         </a>{" "}

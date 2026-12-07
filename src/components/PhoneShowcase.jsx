@@ -28,8 +28,8 @@ export const SHOWCASE_ITEMS = [
     key: "moment",
     over: "MOMENT · 此刻",
     title: "此刻",
-    desc: "去卡片容器化的信息画布。顶部标题与统一入口同行，待确认细横条、高密度双列对话流与已沉淀事件块自然生长。",
-    highlights: ["统一入口与标题同行", "半宽会话流 + 通栏事件块", "就地展开脉络与证据"],
+    desc: "打开就是一张安静的书桌。随时记下眼前的话或录音，正在聊的事与待你确认的草稿，会顺着时间自然排开。",
+    highlights: ["随时开口或落笔", "对话与事件同屏呈现", "点开即见来龙去脉"],
   },
   {
     key: "relationship",
@@ -42,14 +42,14 @@ export const SHOWCASE_ITEMS = [
     key: "memory",
     over: "MEMORY · 记忆",
     title: "记忆",
-    desc: "以已确认的事件块（Block）为主角，按月收拢未归类散记。每一条语音、位置、照片与修订 Patch 都保留不可变出处。",
-    highlights: ["按月归档事件与散记带", "四载体本体统一回读", "Patch 修订链与出处追溯"],
+    desc: "把确认过的事件按时间妥帖收好，零散的语音、照片和随手记按月归档。每一次修改都有迹可循，原声原图永不丢失。",
+    highlights: ["按月归档事件与散记带", "语音·照片·位置·文字统一回看", "每次修改都保留出处"],
   },
   {
     key: "self",
     over: "SELF · 我的",
     title: "我的",
-    desc: "个人节点与数据主权控制台。支持多节点双活互备，Mac 与 Windows 平台本地算力零落盘推理，随时一键导出完整数据。",
+    desc: "个人节点与数据主权控制台。支持多节点双活互备，Mac 与 Windows 平台本地算力零落盘推理，随时完整导出全部数据。",
     highlights: ["多节点双活互备", "本地算力显式委托", "AES-256-GCM 加密与导出"],
   },
 ];
@@ -397,7 +397,7 @@ function SelfScreen() {
             <Download size={14} />
           </span>
           <div className="v2-gov-row-body">
-            <div className="v2-name sm">一键无损导出全部数据</div>
+            <div className="v2-name sm">完整无损导出，随时带走</div>
             <div className="v2-meta">包含记忆、关系、媒体原件与修订历史</div>
           </div>
           <ChevronRight size={14} color="#7C828B" />

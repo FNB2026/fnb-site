@@ -86,6 +86,9 @@ function DesktopApp() {
                 >
                   公开协议与研究 <span aria-hidden="true">↗</span>
                 </a>
+                <a className="btn btn-secondary" href="./demo/">
+                  在线体验软件 <span aria-hidden="true">→</span>
+                </a>
               </div>
               <p className="hero-fine">
                 <a href="#downloads">
@@ -124,7 +127,7 @@ function DesktopApp() {
 
         <section className="section alt" id="downloads">
           <div className="wrap">
-            <span className="overline">CLIENTS & NODE LAUNCHER</span>
+            <span className="overline">CLIENTS & NODES</span>
             <h2>多平台客户端与节点启动器</h2>
             <p className="section-lead">
               面向移动日常记录与桌面私有节点的一体化端侧矩阵正在持续打磨。以下平台下载入口已预留，将在完成各自验收后陆续开放。
@@ -162,7 +165,7 @@ function DesktopApp() {
               <div className="principle">
                 <div>
                   <strong>记忆应当有出处与修订链</strong>
-                  <p>原始语音、照片、位置与每次 Patch 修订均保留不可变来源。</p>
+                  <p>每一段原声、照片、地点与每一次修改，都保留清晰可查的来处。</p>
                 </div>
               </div>
               <div className="principle">
