@@ -92,7 +92,7 @@ function DesktopApp() {
               </div>
               <p className="hero-fine">
                 <a href="#downloads">
-                  正在双端真机与私有节点持续自用验证 · 查看各平台客户端预留计划 ↓
+                  FNB 桌面节点 v0.3.6 已开放公开下载 · 移动端正在双端真机自用验证 ↓
                 </a>
               </p>
             </div>
@@ -109,7 +109,7 @@ function DesktopApp() {
             </p>
             <InteractiveAppShowcase />
             <p className="concept">
-              基于 FNB App V2「此刻画布」界面语言绘制 · 持续在双端真机自用迭代中
+              基于 FNB App「此刻画布」界面语言绘制 · 持续在双端真机自用迭代中
             </p>
           </div>
         </section>
@@ -128,9 +128,9 @@ function DesktopApp() {
         <section className="section alt" id="downloads">
           <div className="wrap">
             <span className="overline">CLIENTS & NODES</span>
-            <h2>多平台客户端与节点启动器</h2>
+            <h2>多平台客户端与桌面节点</h2>
             <p className="section-lead">
-              面向移动日常记录与桌面私有节点的一体化端侧矩阵正在持续打磨。以下平台下载入口已预留，将在完成各自验收后陆续开放。
+              Mac、Windows 与 Linux 桌面节点 v0.3.6 已开放公开下载；移动端正在双端真机持续闭环验证。
             </p>
             <DownloadShowcase />
           </div>

@@ -42,7 +42,7 @@ export const MILESTONES = [
     items: [
       "双真机连续自用打磨与平板宽屏双列布局收敛",
       "跨房间同事件聚合与多边关系演进的精细边界控制",
-      "Mac / Windows / Linux 桌面节点启动器与全网更新控制面内部发行验证",
+      "Mac / Windows / Linux 桌面节点 v0.3.6 已开放公开下载，全网更新控制面持续验证",
       "fnb-open 公开协议规范与一致性验证器持续完善",
     ],
   },
@@ -59,7 +59,7 @@ export function ArchitectureDiagram() {
               <span>多端客户端</span>
             </div>
             <strong>iOS / Android App</strong>
-            <p>V2 轻量本地核心 · 离线草稿与双端点自动切流</p>
+            <p>轻量本地核心 · 离线草稿与双端点自动切流</p>
           </div>
         </div>
 

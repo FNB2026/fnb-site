@@ -304,7 +304,7 @@ function MemoryScreen() {
           </div>
         </div>
         <div className="v2-chip-row">
-          <span className="v2-pill-subtle">6 条证据 · 2 次修订 Patch</span>
+          <span className="v2-pill-subtle">6 条证据 · 2 次修订记录</span>
           <span className="v2-pill-accent">1 项待办</span>
         </div>
       </div>

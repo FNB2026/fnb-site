@@ -173,7 +173,7 @@ export function MobileApp() {
           <span className="overline">FOUR SURFACES · ONE CANVAS</span>
           <h2>从日常生活到长期关系</h2>
           <p className="m-lead">
-            点击下方四入口标签，原地查看 FNB App V2「此刻画布」的真实界面结构。
+            点击下方四入口标签，原地查看 FNB App「此刻画布」的真实界面结构。
           </p>
 
           <div className="m-segmented" role="tablist" aria-label="四大一级入口">
@@ -290,9 +290,9 @@ export function MobileApp() {
 
         <section className="m-section is-surface" id="m-downloads">
           <span className="overline">CLIENTS & NODES</span>
-          <h2>客户端与节点启动器</h2>
+          <h2>客户端与桌面节点</h2>
           <p className="m-lead">
-            桌面端 FNB 桌面节点 v0.3.7 已开放公开下载；移动端正在真机闭环验证中。
+            桌面端 FNB 桌面节点 v0.3.6 已开放公开下载；移动端正在真机闭环验证中。
           </p>
 
           <div className="m-segmented is-two" role="tablist" aria-label="下载平台分组">

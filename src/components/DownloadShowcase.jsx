@@ -130,7 +130,7 @@ export function DownloadShowcase() {
       ))}
 
       <p className="download-note">
-        桌面端 FNB 桌面节点 v0.3.7 已开放公开下载，可使用{" "}
+        桌面端 FNB 桌面节点 v0.3.6 已开放公开下载，可使用{" "}
         <a href="https://www.fnbapp.net/dl/latest/sha256" target="_blank" rel="noopener noreferrer">
           SHA256SUMS.txt ↗
         </a>{" "}

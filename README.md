@@ -11,7 +11,7 @@ npm run build
 npm run preview
 ```
 
-首页内容位于 `src/main.jsx` 与 `src/components/`，样式位于 `src/styles.css`。四篇公开文章和文章样式位于 `public/`，Vite 会将它们原样复制到 `dist/`；首页另附《FNB 宣言》指向 `fnb-open` 的直达入口。
+首页内容位于 `src/main.jsx` 与 `src/components/`，样式位于 `src/styles.css`。五篇公开文章和文章样式位于 `public/articles/`，移动端 1:1 在线体验位于 `public/demo/`，Vite 会将它们原样复制到 `dist/`。
 
 ## 发布链路
 
@@ -24,7 +24,7 @@ shasum -a 256 dist/index.html
 curl -fsSL https://www.fnbapp.net/ | shasum -a 256
 ```
 
-`ndg.fnbapp.net` 由独立的 `ndg-official-site` Worker 承接。FNB 生产验收覆盖首页（桌面端与 `<=768px` 自动切换的独立移动端视图 `src/MobileApp.jsx`）、四篇文章、关联样式与脚本、移动端底部 Dock 导航，以及项目状态和公开项目链接。
+`ndg.fnbapp.net` 由独立的 `ndg-official-site` Worker 承接。FNB 生产验收覆盖首页（桌面端与 `<=768px` 自动切换的独立移动端视图 `src/MobileApp.jsx`）、五篇文章、`/demo/` 在线交互体验、关联样式与脚本、移动端底部 Dock 导航，以及项目状态和公开项目链接。
 
 ## 后续规划备注
 
