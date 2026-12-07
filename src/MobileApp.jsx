@@ -119,7 +119,7 @@ export function MobileApp() {
       <header className="m-topbar">
         <a className="m-brand" href="#m-top" aria-label="FNB 首页">
           <span className="mark m-mark">
-            FNB<i className="mark-dot" aria-hidden="true" />
+            <img src="/brand/fnb-mobile.svg" alt="" />
           </span>
           <span className="m-brand-text">
             <strong>FNB</strong>

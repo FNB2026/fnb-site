@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/fnb-lockup-ink.svg" />
+    <img src="public/brand/fnb-lockup-paper.svg" alt="FNB · 简牍方章" width="520" />
+  </picture>
+</p>
+
 # FNB official website
 
 FNB 官网介绍产品愿景、四个入口的产品构想、研发状态和公开研究。

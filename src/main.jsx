@@ -34,7 +34,7 @@ function DesktopApp() {
         <div className="wrap topinner">
           <a className="brand" href="#top" aria-label="FNB 首页">
             <span className="mark">
-              FNB<i className="mark-dot" aria-hidden="true" />
+              <img src="/brand/fnb-mobile.svg" alt="" />
             </span>
             <span className="brandtype">
               <strong>FNB</strong>
@@ -274,7 +274,7 @@ function DesktopApp() {
           <div className="foot">
             <a href="#top" className="brand">
               <span className="mark">
-                FNB<i className="mark-dot" aria-hidden="true" />
+                <img src="/brand/fnb-mobile.svg" alt="" />
               </span>
               <span className="brandtype">
                 <strong>FNB</strong>

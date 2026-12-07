@@ -114,27 +114,18 @@ button:focus-visible {
 }
 
 .mark {
-  position: relative;
-  display: grid;
-  place-items: center;
+  display: block;
+  flex: 0 0 auto;
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: var(--ink);
-  color: var(--surface);
-  font-weight: 800;
-  font-size: 13px;
-  letter-spacing: -0.02em;
+  overflow: hidden;
 }
 
-.mark-dot {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background: var(--accent);
+.mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .brandtype {
