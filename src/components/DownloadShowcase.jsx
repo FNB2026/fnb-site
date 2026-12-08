@@ -120,8 +120,14 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "pocket-node",
           platform: "旧手机节点（仅Android）",
           detail: "FNB 节点（旧手机版）· 把抽屉里的闲置安卓手机插上电，就是 24 小时私人节点，横放桌上是安静的桌面时钟与家庭相框。",
-          status: "真机自用验证中",
-          actionLabel: "即将开放",
+          status: "v0.2.0 可下载",
+          actions: [
+            {
+              href: "https://www.fnbapp.net/dl/latest/pocket",
+              label: "下载 Android (.apk)",
+              variant: "is-live",
+            },
+          ],
           Icon: Smartphone,
         },
       ],
@@ -216,8 +222,14 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "pocket-node",
           platform: "Pocket Node (Android only)",
           detail: "Turn a spare Android phone into a silent 24/7 personal node that doubles as a calm desk clock and photo frame.",
-          status: "In daily validation",
-          actionLabel: "Coming soon",
+          status: "v0.2.0 Live",
+          actions: [
+            {
+              href: "https://www.fnbapp.net/dl/latest/pocket",
+              label: "Download Android (.apk)",
+              variant: "is-live",
+            },
+          ],
           Icon: Smartphone,
         },
       ],
