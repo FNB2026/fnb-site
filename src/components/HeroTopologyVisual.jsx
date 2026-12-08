@@ -1,12 +1,43 @@
 import React from "react";
 
-export function HeroTopologyVisual() {
+const TOPO_COPY = {
+  zh: {
+    aria: "FNB 本地优先与关系拓扑示意图：以人为中心，连接生活记录、亲疏关系、本机算力与多设备加密备份",
+    centerSub: "人本中心",
+    tlOver: "MOMENT → MEMORY",
+    tlTitle: "生活记录与记忆沉淀",
+    trOver: "RELATIONSHIPS",
+    trTitle: "亲疏边界由你决定",
+    blOver: "LOCAL COMPUTE",
+    blTitle: "Mac / Windows 本机算力",
+    brOver: "LOCAL-FIRST",
+    brTitle: "多设备加密互备",
+    foot1: "LOCAL-FIRST",
+    foot2: "HUMAN-CENTERED",
+    foot3: "END-TO-END ENCRYPTED",
+  },
+  en: {
+    aria: "FNB local-first relationship topology: human-centered core connecting daily moments, relationship boundaries, local compute, and encrypted multi-device sync",
+    centerSub: "HUMAN CORE",
+    tlOver: "MOMENT → MEMORY",
+    tlTitle: "Daily life to lasting memory",
+    trOver: "RELATIONSHIPS",
+    trTitle: "Boundaries set by you",
+    blOver: "LOCAL COMPUTE",
+    blTitle: "Mac / Windows local AI",
+    brOver: "LOCAL-FIRST",
+    brTitle: "Encrypted home backup",
+    foot1: "LOCAL-FIRST",
+    foot2: "HUMAN-CENTERED",
+    foot3: "END-TO-END ENCRYPTED",
+  },
+};
+
+export function HeroTopologyVisual({ lang = "zh" }) {
+  const c = TOPO_COPY[lang] || TOPO_COPY.zh;
+
   return (
-    <div
-      className="topology-panel"
-      role="img"
-      aria-label="FNB 分布式关系与本地优先拓扑网络示意图：以人为中心，连接生活流、关系图谱、本地算力与多节点加密互备"
-    >
+    <div className="topology-panel" role="img" aria-label={c.aria}>
       <div className="topology-canvas">
         <svg className="topology-svg" viewBox="0 0 520 440" aria-hidden="true">
           <defs>
@@ -90,53 +121,53 @@ export function HeroTopologyVisual() {
             y="229"
             textAnchor="middle"
             fill="#D6D4CC"
-            fontSize="9"
+            fontSize="8.5"
             fontWeight="600"
-            letterSpacing="0.08em"
+            letterSpacing="0.06em"
           >
-            人本中心
+            {c.centerSub}
           </text>
         </svg>
 
         <div className="topo-chip is-tl">
           <span className="topo-dot is-accent" />
           <div>
-            <small>FLOW → BLOCK</small>
-            <strong>生活流与事件沉淀</strong>
+            <small>{c.tlOver}</small>
+            <strong>{c.tlTitle}</strong>
           </div>
         </div>
 
         <div className="topo-chip is-tr">
           <span className="topo-dot is-info" />
           <div>
-            <small>RELATIONSHIP GRAPH</small>
-            <strong>多边关系与边界</strong>
+            <small>{c.trOver}</small>
+            <strong>{c.trTitle}</strong>
           </div>
         </div>
 
         <div className="topo-chip is-bl">
           <span className="topo-dot is-ai" />
           <div>
-            <small>EDGE COMPUTE</small>
-            <strong>Mac / Windows 本地算力</strong>
+            <small>{c.blOver}</small>
+            <strong>{c.blTitle}</strong>
           </div>
         </div>
 
         <div className="topo-chip is-br">
           <span className="topo-dot is-pos" />
           <div>
-            <small>LOCAL-FIRST MESH</small>
-            <strong>多节点加密互备</strong>
+            <small>{c.brOver}</small>
+            <strong>{c.brTitle}</strong>
           </div>
         </div>
       </div>
 
       <div className="topology-footer">
-        <span>TOPOLOGY v2</span>
+        <span>{c.foot1}</span>
         <span>·</span>
-        <span>LOCAL-FIRST</span>
+        <span>{c.foot2}</span>
         <span>·</span>
-        <span>END-TO-END ENCRYPTED</span>
+        <span>{c.foot3}</span>
       </div>
     </div>
   );

@@ -1,144 +1,391 @@
-import React from "react";
-import { Clock, Download, Laptop, Monitor, Smartphone, Tablet, Terminal } from "lucide-react";
+import React, { useMemo } from "react";
+import {
+  Clock,
+  Download,
+  Laptop,
+  Monitor,
+  Smartphone,
+  Sparkles,
+  Tablet,
+  Terminal,
+} from "lucide-react";
 
-export const DOWNLOAD_GROUPS = [
-  {
-    groupLabel: "MOBILE & TABLET · 移动与平板客户端",
-    groupTitle: "FNB App 客户端",
-    items: [
-      {
-        platform: "iOS（iPhone）",
-        detail: "原生客户端 · 此刻画布、语音记忆与双节点自动切流",
-        status: "真机自用验证中",
-        actionLabel: "即将开放",
-        Icon: Smartphone,
-      },
-      {
-        platform: "Android",
-        detail: "原生客户端 · 离线草稿队列、位置选点与加密同步",
-        status: "真机自用验证中",
-        actionLabel: "即将开放",
-        Icon: Smartphone,
-      },
-      {
-        platform: "iPadOS / 平板",
-        detail: "宽屏双列自适应画布与长期记忆档案浏览",
-        status: "宽屏适配中",
-        actionLabel: "敬请期待",
-        Icon: Tablet,
-      },
-    ],
-  },
-  {
-    groupLabel: "桌面端与私人节点",
-    groupTitle: "FNB 桌面节点",
-    items: [
-      {
-        platform: "Mac 平台（macOS）",
-        detail: "Apple Silicon / Intel · 桌面节点启动器与本地算力协同",
-        status: "v0.3.6 可下载",
-        actions: [
-          {
-            href: "https://www.fnbapp.net/dl/latest/macos",
-            label: "下载 macOS (.dmg)",
-            variant: "is-live",
-          },
-        ],
-        Icon: Laptop,
-      },
-      {
-        platform: "Windows 平台",
-        detail: "Windows 10 / 11 · 图形化节点部署与后台常驻服务（需 Docker 环境，兼容 Docker Desktop 或 WSL2 内置 Docker）",
-        status: "v0.3.6 可下载",
-        actions: [
-          {
-            href: "https://www.fnbapp.net/dl/latest/windows",
-            label: "下载 Windows (.exe)",
-            variant: "is-live",
-          },
-        ],
-        Icon: Monitor,
-      },
-      {
-        platform: "Linux 平台",
-        detail: "x86_64 / ARM64 · 私有主机与 NAS 容器部署镜像",
-        status: "v0.3.6 可下载",
-        actions: [
-          {
-            href: "https://www.fnbapp.net/dl/latest/linux-amd64",
-            label: "下载 amd64",
-            variant: "is-live",
-          },
-          {
-            href: "https://www.fnbapp.net/dl/latest/linux-arm64",
-            label: "arm64",
-            variant: "is-secondary",
-          },
-        ],
-        Icon: Terminal,
-      },
-      {
-        platform: "旧手机节点（Android）",
-        detail: "FNB 节点（旧手机版）· 抽屉里的闲置安卓手机，插上电就是你的 24 小时私人节点，横放桌上是安静的桌面时钟与家庭相框。",
-        status: "真机自用验证中",
-        actionLabel: "即将开放",
-        Icon: Smartphone,
-      },
-    ],
-  },
-];
+export function detectDesktopPlatform() {
+  if (typeof navigator === "undefined") return null;
+  const ua = (navigator.userAgent || "").toLowerCase();
+  const plat = (navigator.userAgentData?.platform || navigator.platform || "").toLowerCase();
 
-export function DownloadShowcase() {
+  // Exclude mobile/tablet UAs from desktop recommendation
+  if (/iphone|ipad|ipod|android|mobile/.test(ua)) return null;
+
+  if (plat.includes("mac") || ua.includes("mac os x") || ua.includes("macintosh")) {
+    return "macos";
+  }
+  if (plat.includes("win") || ua.includes("windows")) {
+    return "windows";
+  }
+  if (plat.includes("linux") || ua.includes("linux")) {
+    return "linux";
+  }
+  return null;
+}
+
+const DOWNLOAD_GROUPS_BY_LANG = {
+  zh: [
+    {
+      id: "mobile",
+      groupLabel: "移动端与平板",
+      groupTitle: "FNB 移动客户端",
+      items: [
+        {
+          platformId: "ios",
+          platform: "iPhone（iOS）",
+          detail: "随手记录对话、原声、照片与地点，离线也能安心写，联网自动同步回家里节点。",
+          status: "真机自用验证中",
+          actionLabel: "即将开放",
+          Icon: Smartphone,
+        },
+        {
+          platformId: "android",
+          platform: "Android 手机",
+          detail: "完整的此刻画布、语音记忆与位置记录，支持多节点自动切流。",
+          status: "真机自用验证中",
+          actionLabel: "即将开放",
+          Icon: Smartphone,
+        },
+        {
+          platformId: "tablet",
+          platform: "iPad / 平板",
+          detail: "宽屏双列画布，更适合在书桌或客厅翻看长期记忆档案。",
+          status: "宽屏适配中",
+          actionLabel: "敬请期待",
+          Icon: Tablet,
+        },
+      ],
+    },
+    {
+      id: "desktop",
+      groupLabel: "桌面端与私人节点",
+      groupTitle: "FNB 桌面节点与旧手机节点",
+      items: [
+        {
+          platformId: "macos",
+          platform: "Mac（macOS）",
+          detail: "FNB 桌面节点 · 支持 Apple Silicon 与 Intel，可同时作为本地语音转写与整理算力。",
+          status: "v0.3.6 可下载",
+          actions: [
+            {
+              href: "https://www.fnbapp.net/dl/latest/macos",
+              label: "下载 macOS (.dmg)",
+              variant: "is-live",
+            },
+          ],
+          Icon: Laptop,
+        },
+        {
+          platformId: "windows",
+          platform: "Windows",
+          detail: "FNB 桌面节点 · Windows 10 / 11 图形化安装与后台常驻（需本机 Docker 环境）。",
+          status: "v0.3.6 可下载",
+          actions: [
+            {
+              href: "https://www.fnbapp.net/dl/latest/windows",
+              label: "下载 Windows (.exe)",
+              variant: "is-live",
+            },
+          ],
+          Icon: Monitor,
+        },
+        {
+          platformId: "linux",
+          platform: "Linux",
+          detail: "FNB 桌面节点 · x86_64 / ARM64，适合常开家用主机与 NAS 环境。",
+          status: "v0.3.6 可下载",
+          equalActions: true,
+          actions: [
+            {
+              href: "https://www.fnbapp.net/dl/latest/linux-amd64",
+              label: "下载 amd64",
+              variant: "is-live",
+            },
+            {
+              href: "https://www.fnbapp.net/dl/latest/linux-arm64",
+              label: "下载 arm64",
+              variant: "is-live",
+            },
+          ],
+          Icon: Terminal,
+        },
+        {
+          platformId: "pocket-node",
+          platform: "旧手机节点（仅Android）",
+          detail: "FNB 节点（旧手机版）· 把抽屉里的闲置安卓手机插上电，就是 24 小时私人节点，横放桌上是安静的桌面时钟与家庭相框。",
+          status: "真机自用验证中",
+          actionLabel: "即将开放",
+          Icon: Smartphone,
+        },
+      ],
+    },
+  ],
+  en: [
+    {
+      id: "mobile",
+      groupLabel: "MOBILE & TABLET",
+      groupTitle: "FNB Mobile App",
+      items: [
+        {
+          platformId: "ios",
+          platform: "iPhone (iOS)",
+          detail: "Capture chats, voice notes, photos, and places offline-first, syncing back to your home node.",
+          status: "In daily validation",
+          actionLabel: "Coming soon",
+          Icon: Smartphone,
+        },
+        {
+          platformId: "android",
+          platform: "Android",
+          detail: "Full Moment Canvas, voice memories, and location notes with automatic failover across nodes.",
+          status: "In daily validation",
+          actionLabel: "Coming soon",
+          Icon: Smartphone,
+        },
+        {
+          platformId: "tablet",
+          platform: "iPad / Tablet",
+          detail: "Two-column widescreen canvas built for browsing long-term memory archives.",
+          status: "In progress",
+          actionLabel: "Coming soon",
+          Icon: Tablet,
+        },
+      ],
+    },
+    {
+      id: "desktop",
+      groupLabel: "DESKTOP & PERSONAL NODES",
+      groupTitle: "FNB Desktop Node & Pocket Node",
+      items: [
+        {
+          platformId: "macos",
+          platform: "macOS",
+          detail: "FNB Desktop Node for Apple Silicon & Intel — runs your local node and optional local AI compute.",
+          status: "v0.3.6 Live",
+          actions: [
+            {
+              href: "https://www.fnbapp.net/dl/latest/macos",
+              label: "Download macOS (.dmg)",
+              variant: "is-live",
+            },
+          ],
+          Icon: Laptop,
+        },
+        {
+          platformId: "windows",
+          platform: "Windows",
+          detail: "FNB Desktop Node for Windows 10 / 11 with guided setup and background service (requires Docker).",
+          status: "v0.3.6 Live",
+          actions: [
+            {
+              href: "https://www.fnbapp.net/dl/latest/windows",
+              label: "Download Windows (.exe)",
+              variant: "is-live",
+            },
+          ],
+          Icon: Monitor,
+        },
+        {
+          platformId: "linux",
+          platform: "Linux",
+          detail: "FNB Desktop Node for x86_64 / ARM64 home servers and NAS setups.",
+          status: "v0.3.6 Live",
+          equalActions: true,
+          actions: [
+            {
+              href: "https://www.fnbapp.net/dl/latest/linux-amd64",
+              label: "Download amd64",
+              variant: "is-live",
+            },
+            {
+              href: "https://www.fnbapp.net/dl/latest/linux-arm64",
+              label: "Download arm64",
+              variant: "is-live",
+            },
+          ],
+          Icon: Terminal,
+        },
+        {
+          platformId: "pocket-node",
+          platform: "Pocket Node (Android only)",
+          detail: "Turn a spare Android phone into a silent 24/7 personal node that doubles as a calm desk clock and photo frame.",
+          status: "In daily validation",
+          actionLabel: "Coming soon",
+          Icon: Smartphone,
+        },
+      ],
+    },
+  ],
+};
+
+const RECOMMEND_COPY = {
+  zh: {
+    badge: "当前设备推荐",
+    macos: {
+      title: "已识别你正在使用 macOS",
+      desc: "推荐直接下载 FNB 桌面节点 v0.3.6（支持 Apple Silicon 与 Intel）",
+    },
+    windows: {
+      title: "已识别你正在使用 Windows",
+      desc: "推荐直接下载 FNB 桌面节点 v0.3.6 图形化安装包（支持 Windows 10 / 11）",
+    },
+    linux: {
+      title: "已识别你正在使用 Linux",
+      desc: "请按本机架构选择 amd64 或 arm64 安装包（v0.3.6）",
+    },
+  },
+  en: {
+    badge: "Recommended for you",
+    macos: {
+      title: "Detected macOS on this computer",
+      desc: "Recommended: FNB Desktop Node v0.3.6 (.dmg for Apple Silicon & Intel)",
+    },
+    windows: {
+      title: "Detected Windows on this computer",
+      desc: "Recommended: FNB Desktop Node v0.3.6 installer (.exe for Windows 10 / 11)",
+    },
+    linux: {
+      title: "Detected Linux on this computer",
+      desc: "Choose amd64 or arm64 below for FNB Desktop Node v0.3.6",
+    },
+  },
+};
+
+export const DOWNLOAD_GROUPS = DOWNLOAD_GROUPS_BY_LANG.zh;
+
+export function getDownloadGroups(lang = "zh") {
+  return DOWNLOAD_GROUPS_BY_LANG[lang] || DOWNLOAD_GROUPS_BY_LANG.zh;
+}
+
+export function DownloadShowcase({ lang = "zh" }) {
+  const groups = getDownloadGroups(lang);
+  const isEn = lang === "en";
+  const detectedOS = useMemo(() => detectDesktopPlatform(), []);
+
+  // Desktop page puts live Desktop downloads first, followed by Mobile clients
+  const desktopGroup = groups.find((g) => g.id === "desktop") || groups[1];
+  const mobileGroup = groups.find((g) => g.id === "mobile") || groups[0];
+  const orderedGroups = [desktopGroup, mobileGroup].filter(Boolean);
+
+  const recommendedItem = detectedOS
+    ? desktopGroup?.items.find((item) => item.platformId === detectedOS)
+    : null;
+  const recCopy = RECOMMEND_COPY[lang] || RECOMMEND_COPY.zh;
+  const recMeta = detectedOS ? recCopy[detectedOS] : null;
+
   return (
     <div className="download-groups">
-      {DOWNLOAD_GROUPS.map((group) => (
+      {recommendedItem && recMeta ? (
+        <div className="download-recommend-bar" role="status">
+          <div className="download-recommend-info">
+            <span className="download-rec-pill">
+              <Sparkles size={12} />
+              <span>{recCopy.badge}</span>
+            </span>
+            <div>
+              <strong>{recMeta.title}</strong>
+              <p>{recMeta.desc}</p>
+            </div>
+          </div>
+          {recommendedItem.actions ? (
+            <div className="download-recommend-actions">
+              {recommendedItem.actions.map(({ href, label }) => (
+                <a key={href} className="btn btn-primary" href={href}>
+                  <Download size={14} />
+                  <span>{label}</span>
+                </a>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      {orderedGroups.map((group) => (
         <div key={group.groupTitle} className="download-group">
           <div className="download-group-head">
             <span className="tile-label">{group.groupLabel}</span>
             <h3>{group.groupTitle}</h3>
           </div>
           <div className="download-grid">
-            {group.items.map(({ platform, detail, status, actionLabel, actions, Icon }) => (
-              <article key={platform} className="download-card">
-                <div className="download-card-top">
-                  <span className="download-icon">
-                    <Icon size={17} strokeWidth={1.85} />
-                  </span>
-                  <span className={`download-status${actions ? " is-live" : ""}`}>{status}</span>
-                </div>
-                <h4>{platform}</h4>
-                <p>{detail}</p>
-                <div className="download-card-foot">
-                  {actions ? (
-                    actions.map(({ href, label, variant }) => (
-                      <a key={href} className={`download-btn ${variant}`} href={href}>
-                        <Download size={13} />
-                        <span>{label}</span>
-                      </a>
-                    ))
-                  ) : (
-                    <button type="button" className="download-btn" disabled aria-disabled="true">
-                      <Clock size={13} />
-                      <span>{actionLabel}</span>
-                    </button>
-                  )}
-                </div>
-              </article>
-            ))}
+            {group.items.map(
+              ({ platformId, platform, detail, status, actionLabel, actions, equalActions, Icon }) => {
+                const isRecommended = detectedOS && platformId === detectedOS;
+                return (
+                  <article
+                    key={platform}
+                    className={`download-card${isRecommended ? " is-recommended" : ""}`}
+                  >
+                    <div className="download-card-top">
+                      <span className="download-icon">
+                        <Icon size={17} strokeWidth={1.85} />
+                      </span>
+                      <div className="download-badges">
+                        {isRecommended ? (
+                          <span className="download-rec-badge">{recCopy.badge}</span>
+                        ) : null}
+                        <span className={`download-status${actions ? " is-live" : ""}`}>
+                          {status}
+                        </span>
+                      </div>
+                    </div>
+                    <h4>{platform}</h4>
+                    <p>{detail}</p>
+                    <div className={`download-card-foot${equalActions ? " is-split" : ""}`}>
+                      {actions ? (
+                        actions.map(({ href, label, variant }) => (
+                          <a key={href} className={`download-btn ${variant}`} href={href}>
+                            <Download size={13} />
+                            <span>{label}</span>
+                          </a>
+                        ))
+                      ) : (
+                        <button type="button" className="download-btn" disabled aria-disabled="true">
+                          <Clock size={13} />
+                          <span>{actionLabel}</span>
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                );
+              },
+            )}
           </div>
         </div>
       ))}
 
       <p className="download-note">
-        桌面端 FNB 桌面节点 v0.3.6 已开放公开下载，可使用{" "}
-        <a href="https://www.fnbapp.net/dl/latest/sha256" target="_blank" rel="noopener noreferrer">
-          SHA256SUMS.txt ↗
-        </a>{" "}
-        校验安装包完整性；移动端仍在双真机闭环验证中，暂不对外开放。版本发布节奏与协议进展将同步更新于{" "}
-        <a href="https://github.com/FNB2026/fnb-open" target="_blank" rel="noopener noreferrer">
-          FNB Open ↗
-        </a>
-        。
+        {isEn ? (
+          <>
+            Verify desktop installers with{" "}
+            <a
+              href="https://www.fnbapp.net/dl/latest/sha256"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              SHA256SUMS.txt ↗
+            </a>
+            . Mobile clients are currently in daily real-device validation before public release.
+          </>
+        ) : (
+          <>
+            下载后可通过{" "}
+            <a
+              href="https://www.fnbapp.net/dl/latest/sha256"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              SHA256SUMS.txt ↗
+            </a>{" "}
+            核对安装包完整性；移动端仍在双真机自用验证中，暂不对外开放。
+          </>
+        )}
       </p>
     </div>
   );

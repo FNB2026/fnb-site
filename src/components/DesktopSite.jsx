@@ -1,0 +1,440 @@
+import React from "react";
+import { ArrowUpRight, MessageSquarePlus } from "lucide-react";
+import { HeroTopologyVisual } from "./HeroTopologyVisual";
+import { LiveExperienceStage } from "./LiveExperienceStage";
+import { ArchitectureDiagram } from "./ArchitectureDiagram";
+import { DownloadShowcase } from "./DownloadShowcase";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { SITE_COPY, routeHref } from "../site-content";
+
+function scrollToId(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function HomePage({ copy, lang, onNavigate }) {
+  return (
+    <>
+      <section className="hero is-home-compact" id="top">
+        <div className="wrap">
+          <div>
+            <div className="eyebrow">{copy.hero.eyebrow}</div>
+            <h1>
+              {copy.hero.titleLine1}
+              <br />
+              {copy.hero.titleLine2}
+              <br />
+              <em>{copy.hero.titleEm}</em>
+            </h1>
+            <p className="intro">{copy.hero.intro}</p>
+            <div className="actions">
+              <a
+                className="btn btn-primary"
+                href="#downloads"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToId("downloads");
+                }}
+              >
+                {copy.hero.primaryCta} <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                className="btn btn-secondary"
+                href="#experience"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToId("experience");
+                }}
+              >
+                {copy.hero.demoCta} <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                className="btn btn-secondary"
+                href={routeHref("ideas")}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate("ideas");
+                }}
+              >
+                {copy.hero.ideasCta}
+              </a>
+            </div>
+            <p className="hero-fine">
+              <a
+                href="#downloads"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToId("downloads");
+                }}
+              >
+                {copy.hero.fine}
+              </a>
+            </p>
+          </div>
+          <HeroTopologyVisual lang={lang} />
+        </div>
+      </section>
+
+      <section className="section alt is-home-downloads" id="downloads">
+        <div className="wrap">
+          <span className="overline">{copy.downloads.overline}</span>
+          <h2>{copy.downloads.title}</h2>
+          <p className="section-lead">{copy.downloads.lead}</p>
+
+          <DownloadShowcase lang={lang} />
+
+          <div className="onboard-block" id="onboarding">
+            <div className="onboard-head">
+              <span className="overline">{copy.downloads.guideOverline}</span>
+              <h3>{copy.downloads.guideTitle}</h3>
+              <p>{copy.downloads.guideLead}</p>
+            </div>
+            <div className="onboard-grid">
+              {copy.downloads.steps.map((step) => (
+                <article key={step.num} className="onboard-card">
+                  <span className="onboard-num">{step.num}</span>
+                  <h4>{step.title}</h4>
+                  <p>{step.desc}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="cross-callout">
+            <div>
+              <p>{copy.downloads.devLinkHint}</p>
+            </div>
+            <a
+              className="btn btn-secondary"
+              href={routeHref("developers")}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("developers");
+              }}
+            >
+              {copy.downloads.devLinkCta}
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="experience">
+        <div className="wrap">
+          <span className="overline">{copy.experience.overline}</span>
+          <h2>{copy.experience.title}</h2>
+          <p className="section-lead">{copy.experience.lead}</p>
+
+          <LiveExperienceStage lang={lang} />
+
+          <p className="concept">{copy.experience.concept}</p>
+
+          <div className="cross-callout">
+            <div>
+              <strong>{copy.experience.nextTitle}</strong>
+              <p>{copy.experience.nextDesc}</p>
+            </div>
+            <a
+              className="btn btn-primary"
+              href={routeHref("ideas")}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("ideas");
+              }}
+            >
+              {copy.experience.nextCta}
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function IdeasPage({ copy, lang }) {
+  return (
+    <>
+      <section className="page-head">
+        <div className="wrap">
+          <span className="overline">{copy.ideas.overline}</span>
+          <h1>{copy.ideas.title}</h1>
+          <p className="section-lead">{copy.ideas.lead}</p>
+        </div>
+      </section>
+
+      <section className="section alt is-compact-section" id="vision">
+        <div className="wrap">
+          <span className="overline">WHY FNB</span>
+          <h2>{copy.ideas.principlesTitle}</h2>
+          {copy.ideas.principlesLead ? (
+            <p className="section-lead">{copy.ideas.principlesLead}</p>
+          ) : null}
+          <div className="principles-grid">
+            {copy.ideas.principles.map((item, idx) => (
+              <article key={item.title} className="principle-card">
+                <span className="principle-num">{String(idx + 1).padStart(2, "0")}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="architecture">
+        <div className="wrap">
+          <span className="overline">{copy.ideas.archOverline}</span>
+          <h2>{copy.ideas.archTitle}</h2>
+          <p className="section-lead">{copy.ideas.archLead}</p>
+          <ArchitectureDiagram lang={lang} />
+        </div>
+      </section>
+
+      <section className="section alt" id="articles">
+        <div className="wrap">
+          <span className="overline">{copy.ideas.articlesOverline}</span>
+          <h2>{copy.ideas.articlesTitle}</h2>
+          <p className="section-lead">{copy.ideas.articlesLead}</p>
+          <div className="read-list">
+            {copy.ideas.articles.map((art) => (
+              <a key={art.num} className="read-item" href={art.href}>
+                <div className="read-main">
+                  <span className="read-num">{art.num}</span>
+                  <div>
+                    <strong>{art.title}</strong>
+                    <p>{art.desc}</p>
+                  </div>
+                </div>
+                <span className="arrow" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function DevelopersPage({ copy }) {
+  const dev = copy.developers;
+  const repoUrl = dev.guides[0].href.split("/blob/")[0];
+  const docsUrl = `${repoUrl}/blob/main/docs/README.md`;
+
+  return (
+    <>
+      <section className="page-head">
+        <div className="wrap">
+          <span className="overline">{dev.overline}</span>
+          <h1>{dev.title}</h1>
+          <p className="section-lead">{dev.lead}</p>
+        </div>
+      </section>
+
+      <section className="section alt" id="open-repo">
+        <div className="wrap">
+          <div className="dev-repo-card">
+            <div className="dev-repo-main">
+              <span className="dev-badge">{dev.repoBadge}</span>
+              <h2>{dev.repoTitle}</h2>
+              <p>{dev.repoDesc}</p>
+            </div>
+            <div className="dev-repo-actions">
+              <a
+                className="btn btn-primary"
+                href={repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {dev.repoPrimaryCta}
+              </a>
+              <a
+                className="btn btn-secondary"
+                href={docsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {dev.repoDocsCta}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="guides">
+        <div className="wrap">
+          <span className="overline">{dev.guidesOverline}</span>
+          <h2>{dev.guidesTitle}</h2>
+          <p className="section-lead">{dev.guidesLead}</p>
+
+          <div className="read-list">
+            {dev.guides.map((guide) => (
+              <a
+                key={guide.num}
+                className="read-item"
+                href={guide.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div className="read-main">
+                  <span className="read-num">{guide.num}</span>
+                  <div>
+                    <strong>{guide.title}</strong>
+                    <p>{guide.desc}</p>
+                  </div>
+                </div>
+                <span className="arrow" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section alt" id="community">
+        <div className="wrap">
+          <div className="forum-card">
+            <div className="forum-head">
+              <span className="overline">{dev.forumOverline}</span>
+              <span className="forum-pill">
+                <MessageSquarePlus size={13} />
+                <span>{dev.forumBadge}</span>
+              </span>
+            </div>
+            <h2>{dev.forumTitle}</h2>
+            <p>{dev.forumDesc}</p>
+
+            <div className="forum-channels">
+              {dev.forumChannels.map((ch) => {
+                const isExternal = ch.href.startsWith("http");
+                return (
+                  <a
+                    key={ch.label}
+                    className="forum-channel"
+                    href={ch.href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "noopener noreferrer" : undefined}
+                  >
+                    <div className="forum-channel-top">
+                      <strong>{ch.label}</strong>
+                      <ArrowUpRight size={15} />
+                    </div>
+                    <span>{ch.desc}</span>
+                  </a>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function DesktopSite({ route, lang, onNavigate, onChangeLang }) {
+  const copy = SITE_COPY[lang] || SITE_COPY.zh;
+  const emailChannel = copy.developers.forumChannels.find((ch) => !ch.href.startsWith("http"));
+
+  return (
+    <>
+      <a className="skip" href="#main">
+        {copy.skipToContent}
+      </a>
+      <header className="topbar">
+        <div className="wrap topinner">
+          <a
+            className="brand"
+            href={routeHref("home")}
+            aria-label="FNB"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate("home");
+            }}
+          >
+            <span className="mark">
+              <img src="/brand/fnb-mobile.svg" alt="" />
+            </span>
+            <span className="brandtype">
+              <strong>FNB</strong>
+              <small>{copy.brandSub}</small>
+            </span>
+          </a>
+
+          <div className="top-right">
+            <nav className="nav" aria-label="Main navigation">
+              {copy.nav.map((item) => {
+                const active = route === item.id;
+                return (
+                  <a
+                    key={item.id}
+                    href={routeHref(item.id)}
+                    className={`nav-link${active ? " is-active" : ""}`}
+                    aria-current={active ? "page" : undefined}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(item.id);
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </nav>
+            <LanguageSwitcher lang={lang} onChangeLang={onChangeLang} />
+          </div>
+        </div>
+      </header>
+
+      <main id="main" tabIndex="-1">
+        {route === "home" && <HomePage copy={copy} lang={lang} onNavigate={onNavigate} />}
+        {route === "ideas" && <IdeasPage copy={copy} lang={lang} />}
+        {route === "developers" && <DevelopersPage copy={copy} />}
+      </main>
+
+      <footer className="footer">
+        <div className="wrap">
+          <div className="foot">
+            <a
+              href={routeHref("home")}
+              className="brand"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate("home");
+              }}
+            >
+              <span className="mark">
+                <img src="/brand/fnb-mobile.svg" alt="" />
+              </span>
+              <span className="brandtype">
+                <strong>FNB</strong>
+                <small>{copy.brandSub}</small>
+              </span>
+            </a>
+            <div className="foot-links">
+              <nav aria-label="Footer navigation">
+                {copy.nav.map((item) => (
+                  <a
+                    key={item.id}
+                    href={routeHref(item.id)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate(item.id);
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                ))}
+                {emailChannel ? <a href={emailChannel.href}>{emailChannel.label}</a> : null}
+              </nav>
+
+            </div>
+          </div>
+          <div className="legal">{copy.footer.legal}</div>
+        </div>
+      </footer>
+    </>
+  );
+}
