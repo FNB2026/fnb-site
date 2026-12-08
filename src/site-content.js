@@ -66,10 +66,10 @@ export const SITE_COPY = {
       titleEm: "关系的中心。",
       intro:
         "FNB 是一套本地优先的个人记忆与关系系统。日常对话、原声、照片与地点都留在你自己掌控的设备里；AI 帮你整理线索，要不要记下来，永远等你点头。",
-      primaryCta: "立即下载 v0.3.6",
+      primaryCta: "立即下载 v0.3.7",
       demoCta: "直接在线体验",
       ideasCta: "了解背后理念",
-      fine: "FNB 桌面节点 v0.3.6 已开放公开下载 · 支持 macOS / Windows / Linux ↓",
+      fine: "FNB 桌面节点 v0.3.7 已开放公开下载 · 支持 macOS / Windows / Linux ↓",
       pills: [
         { label: "数据只留在你手里", detail: "存在你自己的电脑、旧手机或家庭主机" },
         { label: "每段记忆都有出处", detail: "原声、照片、地点与每次修改都留痕" },
@@ -275,10 +275,10 @@ export const SITE_COPY = {
       titleEm: "the center.",
       intro:
         "FNB is a local-first personal memory and relationship system. Your chats, voice notes, photos, and places stay on hardware you own. AI helps organize drafts — you always decide what stays.",
-      primaryCta: "Download v0.3.6",
+      primaryCta: "Download v0.3.7",
       demoCta: "Try Live Demo",
       ideasCta: "Read Our Ideas",
-      fine: "FNB Desktop Node v0.3.6 is live · Available for macOS, Windows & Linux ↓",
+      fine: "FNB Desktop Node v0.3.7 is live · Available for macOS, Windows & Linux ↓",
       pills: [
         { label: "Data stays with you", detail: "Stored on your own computer, spare phone, or home server" },
         { label: "Traceable memories", detail: "Voice, photos, places, and edits keep their source" },

@@ -72,7 +72,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "macos",
           platform: "Mac（macOS）",
           detail: "FNB 桌面节点 · 支持 Apple Silicon 与 Intel，可同时作为本地语音转写与整理算力。",
-          status: "v0.3.6 可下载",
+          status: "v0.3.7 可下载",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/macos",
@@ -86,7 +86,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "windows",
           platform: "Windows",
           detail: "FNB 桌面节点 · Windows 10 / 11 图形化安装与后台常驻（需本机 Docker 环境）。",
-          status: "v0.3.6 可下载",
+          status: "v0.3.7 可下载",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/windows",
@@ -100,7 +100,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "linux",
           platform: "Linux",
           detail: "FNB 桌面节点 · x86_64 / ARM64，适合常开家用主机与 NAS 环境。",
-          status: "v0.3.6 可下载",
+          status: "v0.3.7 可下载",
           equalActions: true,
           actions: [
             {
@@ -120,7 +120,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "pocket-node",
           platform: "旧手机节点（仅Android）",
           detail: "FNB 节点（旧手机版）· 把抽屉里的闲置安卓手机插上电，就是 24 小时私人节点，横放桌上是安静的桌面时钟与家庭相框。",
-          status: "v0.2.0 可下载",
+          status: "v0.3.0 可下载",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/pocket",
@@ -174,7 +174,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "macos",
           platform: "macOS",
           detail: "FNB Desktop Node for Apple Silicon & Intel — runs your local node and optional local AI compute.",
-          status: "v0.3.6 Live",
+          status: "v0.3.7 Live",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/macos",
@@ -188,7 +188,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "windows",
           platform: "Windows",
           detail: "FNB Desktop Node for Windows 10 / 11 with guided setup and background service (requires Docker).",
-          status: "v0.3.6 Live",
+          status: "v0.3.7 Live",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/windows",
@@ -202,7 +202,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "linux",
           platform: "Linux",
           detail: "FNB Desktop Node for x86_64 / ARM64 home servers and NAS setups.",
-          status: "v0.3.6 Live",
+          status: "v0.3.7 Live",
           equalActions: true,
           actions: [
             {
@@ -222,7 +222,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "pocket-node",
           platform: "Pocket Node (Android only)",
           detail: "Turn a spare Android phone into a silent 24/7 personal node that doubles as a calm desk clock and photo frame.",
-          status: "v0.2.0 Live",
+          status: "v0.3.0 Live",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/pocket",
@@ -242,30 +242,30 @@ const RECOMMEND_COPY = {
     badge: "当前设备推荐",
     macos: {
       title: "已识别你正在使用 macOS",
-      desc: "推荐直接下载 FNB 桌面节点 v0.3.6（支持 Apple Silicon 与 Intel）",
+      desc: "推荐直接下载 FNB 桌面节点 v0.3.7（支持 Apple Silicon 与 Intel）",
     },
     windows: {
       title: "已识别你正在使用 Windows",
-      desc: "推荐直接下载 FNB 桌面节点 v0.3.6 图形化安装包（支持 Windows 10 / 11）",
+      desc: "推荐直接下载 FNB 桌面节点 v0.3.7 图形化安装包（支持 Windows 10 / 11）",
     },
     linux: {
       title: "已识别你正在使用 Linux",
-      desc: "请按本机架构选择 amd64 或 arm64 安装包（v0.3.6）",
+      desc: "请按本机架构选择 amd64 或 arm64 安装包（v0.3.7）",
     },
   },
   en: {
     badge: "Recommended for you",
     macos: {
       title: "Detected macOS on this computer",
-      desc: "Recommended: FNB Desktop Node v0.3.6 (.dmg for Apple Silicon & Intel)",
+      desc: "Recommended: FNB Desktop Node v0.3.7 (.dmg for Apple Silicon & Intel)",
     },
     windows: {
       title: "Detected Windows on this computer",
-      desc: "Recommended: FNB Desktop Node v0.3.6 installer (.exe for Windows 10 / 11)",
+      desc: "Recommended: FNB Desktop Node v0.3.7 installer (.exe for Windows 10 / 11)",
     },
     linux: {
       title: "Detected Linux on this computer",
-      desc: "Choose amd64 or arm64 below for FNB Desktop Node v0.3.6",
+      desc: "Choose amd64 or arm64 below for FNB Desktop Node v0.3.7",
     },
   },
 };

@@ -59,7 +59,7 @@ const ARCH_COPY = {
         items: [
           "双端真机日常细节打磨与平板宽屏双列适配",
           "多人协作与多边对话的更细腻边界控制",
-          "FNB 桌面节点 v0.3.6 已开放下载，在线免注册社区论坛即将上线",
+          "FNB 桌面节点 v0.3.7 已开放下载，在线免注册社区论坛即将上线",
           "公开协议与双语开发者文档库持续完善",
         ],
       },
@@ -122,7 +122,7 @@ const ARCH_COPY = {
         items: [
           "Daily mobile polish and two-column tablet layout",
           "Finer boundaries for multi-party group spaces",
-          "Desktop Node v0.3.6 live; registration-free community forum opening soon",
+          "Desktop Node v0.3.7 live; registration-free community forum opening soon",
           "Bilingual open protocol and self-hosting documentation",
         ],
       },

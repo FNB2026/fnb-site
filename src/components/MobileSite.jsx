@@ -98,7 +98,7 @@ function MobileHomeView({ copy, lang, onNavigate }) {
             onClick={() => setDownloadTab("desktop")}
           >
             <span className="m-live-dot" aria-hidden="true" />
-            {lang === "en" ? "Desktop v0.3.6" : "桌面端 v0.3.6"}
+            {lang === "en" ? "Desktop v0.3.7" : "桌面端 v0.3.7"}
           </button>
           <button
             type="button"
