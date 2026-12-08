@@ -141,10 +141,10 @@
       dim: 'silent',
       note: 'Adopted in 2021; linked to vet visits and 9 household memories.',
       orbit: {
-        now: { a: -172, r: 0.86 },
-        '30d': { a: -170, r: 0.82 },
-        '1y': { a: -168, r: 0.72 },
-        '8y': { a: -165, r: 0.62 },
+        now: { a: -58, r: 0.86 },
+        '30d': { a: -60, r: 0.82 },
+        '1y': { a: -62, r: 0.74 },
+        '8y': { a: -64, r: 0.66 },
       },
     },
     {
