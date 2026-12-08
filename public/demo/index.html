@@ -12,24 +12,24 @@
 <body>
   <div class="stage">
     <!-- Desktop-only minimal floating controls outside the phone bezel -->
-    <div class="desktop-bar" aria-label="体验壳控制">
+    <div class="desktop-bar" aria-label="Demo controls">
       <div class="desktop-brand">
         <img class="brand-seal-mark" src="/brand/fnb-mobile.svg" alt="" width="24" height="24" />
         <span class="brand-seal-word">FNB</span>
-        <span class="brand-note">手机端 1:1 交互体验 · 无需下载</span>
+        <span class="brand-note" id="desktop-brand-note">手机端 1:1 交互体验 · 无需下载</span>
       </div>
       <div class="desktop-actions">
-        <button type="button" class="desktop-pill" id="desktop-theme-toggle" aria-label="切换宣纸白与砚台黑">
+        <button type="button" class="desktop-pill" id="desktop-theme-toggle" aria-label="Toggle theme">
           <span class="dot"></span>
           <span id="desktop-theme-label">宣纸白</span>
         </button>
-        <a class="desktop-pill desktop-link" href="https://www.fnbapp.net" target="_blank" rel="noopener">返回官网 ↗</a>
+        <a class="desktop-pill desktop-link" id="desktop-back-link" href="../" target="_top">返回官网 ↗</a>
       </div>
     </div>
 
-    <!-- Phone Viewport Shell (edge-to-edge 100dvh on mobile, 390x844 iPhone frame on desktop) -->
+    <!-- Phone Viewport Shell (edge-to-edge 100dvh on mobile / embed, 390x844 iPhone frame on standalone desktop) -->
     <div class="phone-frame" id="phone-frame">
-      <!-- Simulated iOS Status Bar (visible on desktop bezel only) -->
+      <!-- Simulated iOS Status Bar (visible on standalone desktop bezel only) -->
       <div class="status-bar" aria-hidden="true">
         <span class="status-time" id="status-time">9:41</span>
         <div class="dynamic-island"></div>
@@ -44,8 +44,8 @@
       <div class="app-shell" id="app-shell">
         <main class="tab-viewport" id="tab-viewport" role="main"></main>
 
-        <!-- Exact 4-Tab Bottom Dock (app/src/v2/TabBar.tsx + icons.tsx) -->
-        <nav class="tab-bar" id="tab-bar" role="tablist" aria-label="主导航">
+        <!-- Exact 4-Tab Bottom Dock -->
+        <nav class="tab-bar" id="tab-bar" role="tablist" aria-label="Main navigation">
           <button type="button" class="tab-item active" data-tab="flow" role="tab" aria-selected="true">
             <span class="tab-icon">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -54,7 +54,7 @@
                 <circle class="icon-accent" cx="12" cy="12" r="1.65" fill="currentColor" stroke="none" />
               </svg>
             </span>
-            <span class="tab-label">此刻</span>
+            <span class="tab-label" data-label-en="Moment">此刻</span>
           </button>
 
           <button type="button" class="tab-item" data-tab="node" role="tab" aria-selected="false">
@@ -66,7 +66,7 @@
                 <circle class="icon-accent" cx="12" cy="12.4" r="1.65" fill="currentColor" stroke="none" />
               </svg>
             </span>
-            <span class="tab-label">关系</span>
+            <span class="tab-label" data-label-en="Relations">关系</span>
           </button>
 
           <button type="button" class="tab-item" data-tab="block" role="tab" aria-selected="false">
@@ -78,7 +78,7 @@
                 <line class="icon-accent-stroke" x1="10.4" y1="14.0" x2="14.6" y2="14.0" />
               </svg>
             </span>
-            <span class="tab-label">记忆</span>
+            <span class="tab-label" data-label-en="Memory">记忆</span>
           </button>
 
           <button type="button" class="tab-item" data-tab="settings" role="tab" aria-selected="false">
@@ -89,14 +89,14 @@
                 <circle class="icon-accent" cx="12" cy="18.2" r="1.65" fill="currentColor" stroke="none" />
               </svg>
             </span>
-            <span class="tab-label">我的</span>
+            <span class="tab-label" data-label-en="Me">我的</span>
           </button>
         </nav>
 
-        <!-- Native-like Slide-in Subpage Stack (Chat Room / Block Detail / Node / Settings) -->
+        <!-- Native-like Slide-in Subpage Stack -->
         <div class="subpage-stack" id="subpage-stack" aria-live="polite"></div>
 
-        <!-- Bottom Action Sheet (GovernanceSheet / GreetingSheet / MonthPicker) -->
+        <!-- Bottom Action Sheet -->
         <div class="sheet-backdrop" id="sheet-backdrop" hidden>
           <div class="sheet-panel" id="sheet-panel" role="dialog" aria-modal="true"></div>
         </div>
@@ -105,11 +105,40 @@
         <div class="toast-host" id="toast-host" aria-live="polite"></div>
       </div>
 
-      <!-- Simulated Home Indicator (desktop bezel only) -->
+      <!-- Simulated Home Indicator -->
       <div class="home-indicator" aria-hidden="true"><span></span></div>
     </div>
   </div>
 
-  <script src="./demo.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var lang = params.get("lang") === "en" ? "en" : "zh";
+      var isEmbed = params.get("embed") === "1";
+
+      if (isEmbed) {
+        document.documentElement.classList.add("is-embed");
+        document.body.classList.add("is-embed");
+      }
+
+      if (lang === "en") {
+        document.documentElement.lang = "en";
+        document.title = "FNB · Interactive Mobile Demo";
+        var note = document.getElementById("desktop-brand-note");
+        if (note) note.textContent = "1:1 Interactive Mobile Demo · No install needed";
+        var themeLbl = document.getElementById("desktop-theme-label");
+        if (themeLbl) themeLbl.textContent = "Paper Day";
+        var backLink = document.getElementById("desktop-back-link");
+        if (backLink) backLink.textContent = "Back to site ↗";
+        document.querySelectorAll("[data-label-en]").forEach(function (el) {
+          el.textContent = el.getAttribute("data-label-en");
+        });
+      }
+
+      var script = document.createElement("script");
+      script.src = lang === "en" ? "./demo-en.js" : "./demo.js";
+      document.body.appendChild(script);
+    })();
+  </script>
 </body>
 </html>

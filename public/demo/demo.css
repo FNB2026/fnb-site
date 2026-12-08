@@ -1801,3 +1801,32 @@ button {
   color: var(--accent);
   font-weight: 700;
 }
+
+/* ==========================================================================
+   Embedded Homepage Phone Frame Mode (?embed=1)
+   ========================================================================== */
+
+html.is-embed,
+body.is-embed {
+  background: var(--canvas);
+}
+
+body.is-embed .stage {
+  padding: 0;
+  gap: 0;
+  height: 100%;
+}
+
+body.is-embed .desktop-bar,
+body.is-embed .status-bar,
+body.is-embed .home-indicator {
+  display: none;
+}
+
+body.is-embed .phone-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}

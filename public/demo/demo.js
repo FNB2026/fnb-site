@@ -1612,9 +1612,9 @@
 
         <div class="section-label">数据与迁移</div>
         <div class="leaf-group">
-          <button type="button" class="leaf-row no-lead" data-toast-msg="支持从本地微信 / QQ 历史账本无损导入，按时间线重建记忆">
+          <button type="button" class="leaf-row no-lead" data-toast-msg="支持从主流通讯 / 社交平台无损导入历史记忆，按时间线重建人物与事件脉络">
             <div class="leaf-body">
-              <div class="leaf-title">历史账本导入（微信 / QQ）</div>
+              <div class="leaf-title">历史记忆导入（主流通讯/社交平台）</div>
               <div class="leaf-sub">本地解析，重建多年人物与事件脉络</div>
             </div>
             <span class="leaf-chev">›</span>
