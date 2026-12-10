@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
+  Boxes,
   Clock,
   Download,
   Laptop,
@@ -99,7 +100,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
         {
           platformId: "linux",
           platform: "Linux",
-          detail: "FNB 桌面节点 · x86_64 / ARM64，适合常开家用主机与 NAS 环境。",
+          detail: "CLI 引导工具 · 自动生成并管理节点容器（需本机 Docker / Container Station）。",
           status: "v0.3.7 可下载",
           equalActions: true,
           installCommand: "curl -fsSL https://www.fnbapp.net/dl/latest/install.sh | sh",
@@ -117,6 +118,28 @@ const DOWNLOAD_GROUPS_BY_LANG = {
             },
           ],
           Icon: Terminal,
+        },
+        {
+          platformId: "docker",
+          platform: "Docker / 无头主机",
+          detail: "面向 Mac mini 无头服务器、Windows Server、Unraid、飞牛 / 群晖 / QNAP 等容器环境，无需桌面 GUI 壳；填好 .env 后 docker compose up -d 即可。",
+          status: "容器直装",
+          equalActions: true,
+          installCommand: "ghcr.io/fnb2026/fnb-api:latest",
+          installHint: "镜像地址（amd64 / arm64，可一键复制）",
+          actions: [
+            {
+              href: "https://www.fnbapp.net/dl/latest/docker-compose.yml",
+              label: "下载 compose 模板",
+              variant: "is-live",
+            },
+            {
+              href: "https://www.fnbapp.net/dl/docker/latest/env",
+              label: "下载 .env 示例",
+              variant: "is-live",
+            },
+          ],
+          Icon: Boxes,
         },
         {
           platformId: "pocket-node",
@@ -203,7 +226,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
         {
           platformId: "linux",
           platform: "Linux",
-          detail: "FNB Desktop Node for x86_64 / ARM64 home servers and NAS setups.",
+          detail: "CLI bootstrap tool · generates and manages node containers (requires local Docker / Container Station).",
           status: "v0.3.7 Live",
           equalActions: true,
           installCommand: "curl -fsSL https://www.fnbapp.net/dl/latest/install.sh | sh",
@@ -221,6 +244,28 @@ const DOWNLOAD_GROUPS_BY_LANG = {
             },
           ],
           Icon: Terminal,
+        },
+        {
+          platformId: "docker",
+          platform: "Docker / Headless Host",
+          detail: "For Mac mini headless servers, Windows Server, Unraid, Feiniu / Synology / QNAP container hosts. No desktop GUI required — fill in .env and run docker compose up -d.",
+          status: "Container ready",
+          equalActions: true,
+          installCommand: "ghcr.io/fnb2026/fnb-api:latest",
+          installHint: "Image reference (amd64 / arm64, click to copy)",
+          actions: [
+            {
+              href: "https://www.fnbapp.net/dl/latest/docker-compose.yml",
+              label: "Download compose",
+              variant: "is-live",
+            },
+            {
+              href: "https://www.fnbapp.net/dl/docker/latest/env",
+              label: "Download .env",
+              variant: "is-live",
+            },
+          ],
+          Icon: Boxes,
         },
         {
           platformId: "pocket-node",
