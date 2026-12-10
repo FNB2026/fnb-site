@@ -59,7 +59,7 @@ function MobileHomeView({ copy, lang, onNavigate }) {
               href="https://www.fnbapp.net/dl/latest/android"
             >
               <Download size={15} />
-              <span>{lang === "en" ? "Download Android APK · v1.0.2" : "立即下载 Android APK · v1.0.2"}</span>
+              <span>{lang === "en" ? "Download Android APK" : "立即下载 Android APK"}</span>
             </a>
           ) : (
             <a
