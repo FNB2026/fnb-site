@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { LiveExperienceStage } from "./LiveExperienceStage";
 import { getArchitectureCopy } from "./ArchitectureDiagram";
-import { getDownloadGroups } from "./DownloadShowcase";
+import { getDownloadGroups, detectMobilePlatform } from "./DownloadShowcase";
 import { SITE_COPY, routeHref } from "../site-content";
 
 const DOCK_ICONS = {
@@ -28,15 +28,17 @@ function scrollToId(id) {
 }
 
 function MobileHomeView({ copy, lang, onNavigate }) {
-  const [downloadTab, setDownloadTab] = useState("desktop");
+  const mobilePlatform = detectMobilePlatform();
+  const isAndroid = mobilePlatform === "android";
+  const [downloadTab, setDownloadTab] = useState(mobilePlatform ? "mobile" : "desktop");
   const groups = getDownloadGroups(lang);
   const mobileGroup = groups[0];
   const desktopGroup = groups[1];
   const activeGroup = downloadTab === "desktop" ? desktopGroup : mobileGroup;
-  const firstDownloadHref = desktopGroup?.items?.[0]?.actions?.[0]?.href || "";
-  const sha256Href = firstDownloadHref
-    ? `${firstDownloadHref.slice(0, firstDownloadHref.lastIndexOf("/"))}/sha256`
-    : "";
+  // 校验清单随当前下载线切换：移动端走 mobile/，桌面端走 latest/（桌面线）。
+  const sha256Href = downloadTab === "mobile"
+    ? "https://www.fnbapp.net/dl/mobile/latest/SHA256SUMS.txt"
+    : "https://www.fnbapp.net/dl/latest/sha256";
 
   return (
     <>
@@ -51,17 +53,31 @@ function MobileHomeView({ copy, lang, onNavigate }) {
         <p className="m-intro">{copy.hero.intro}</p>
 
         <div className="m-hero-actions">
-          <a
-            className="m-btn m-btn-primary"
-            href="#m-downloads"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToId("m-downloads");
-            }}
-          >
-            <Download size={15} />
-            <span>{copy.hero.primaryCta}</span>
-          </a>
+          {isAndroid ? (
+            <a
+              className="m-btn m-btn-primary"
+              href="https://www.fnbapp.net/dl/latest/android"
+            >
+              <Download size={15} />
+              <span>{lang === "en" ? "Download Android APK · v1.0.2" : "立即下载 Android APK · v1.0.2"}</span>
+            </a>
+          ) : (
+            <a
+              className="m-btn m-btn-primary"
+              href="#m-downloads"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToId("m-downloads");
+              }}
+            >
+              <Download size={15} />
+              <span>
+                {mobilePlatform
+                  ? (lang === "en" ? "See downloads" : "查看客户端下载")
+                  : copy.hero.primaryCta}
+              </span>
+            </a>
+          )}
           <a
             className="m-btn m-btn-secondary"
             href="#m-experience"
@@ -73,6 +89,14 @@ function MobileHomeView({ copy, lang, onNavigate }) {
             <span>{copy.hero.demoCta}</span>
           </a>
         </div>
+
+        {isAndroid ? (
+          <p className="m-hero-device">
+            {lang === "en"
+              ? "Android detected · v1.0.2 release build, tap to install directly."
+              : "已识别 Android 手机 · v1.0.2 正式包，点击即可下载安装。"}
+          </p>
+        ) : null}
 
         <div className="m-pill-grid">
           {copy.hero.pills.map((item) => (

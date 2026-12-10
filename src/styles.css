@@ -2049,6 +2049,13 @@ section,
   gap: 10px;
 }
 
+.m-hero-device {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
 .m-btn {
   display: inline-flex;
   align-items: center;

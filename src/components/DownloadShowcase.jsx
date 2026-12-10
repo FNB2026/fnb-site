@@ -31,6 +31,19 @@ export function detectDesktopPlatform() {
   return null;
 }
 
+/**
+ * 识别移动端平台（UA 级），用于首页首屏直接给出对应安装包入口。
+ * 桌面推荐仍由 detectDesktopPlatform 负责，二者互斥。
+ */
+export function detectMobilePlatform() {
+  if (typeof navigator === "undefined") return null;
+  const ua = (navigator.userAgent || "").toLowerCase();
+  if (ua.includes("android")) return "android";
+  if (ua.includes("iphone") || ua.includes("ipod")) return "ios";
+  if (ua.includes("ipad") || (ua.includes("macintosh") && navigator.maxTouchPoints > 1)) return "ipad";
+  return null;
+}
+
 /** 服务端核心镜像版本：与 server-images-release 的 docker/<ver>/ 产物保持一致。 */
 const CORE_DOCKER_VERSION = "0.3.2";
 
