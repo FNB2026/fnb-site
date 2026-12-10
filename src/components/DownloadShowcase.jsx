@@ -31,6 +31,9 @@ export function detectDesktopPlatform() {
   return null;
 }
 
+/** 服务端核心镜像版本：与 server-images-release 的 docker/<ver>/ 产物保持一致。 */
+const CORE_DOCKER_VERSION = "0.3.2";
+
 const DOWNLOAD_GROUPS_BY_LANG = {
   zh: [
     {
@@ -123,7 +126,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "docker",
           platform: "Docker / 无头主机",
           detail: "面向 Mac mini 无头服务器、Windows Server、Unraid、飞牛 / 群晖 / QNAP 等容器环境，无需桌面 GUI 壳；填好 .env 后 docker compose up -d 即可。",
-          status: "容器直装",
+          status: `核心 v${CORE_DOCKER_VERSION} 可下载`,
           equalActions: true,
           installCommand: "ghcr.io/fnb2026/fnb-api:latest",
           installHint: "镜像地址（amd64 / arm64，可一键复制）",
@@ -249,7 +252,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "docker",
           platform: "Docker / Headless Host",
           detail: "For Mac mini headless servers, Windows Server, Unraid, Feiniu / Synology / QNAP container hosts. No desktop GUI required — fill in .env and run docker compose up -d.",
-          status: "Container ready",
+          status: `Core v${CORE_DOCKER_VERSION} Live`,
           equalActions: true,
           installCommand: "ghcr.io/fnb2026/fnb-api:latest",
           installHint: "Image reference (amd64 / arm64, click to copy)",
