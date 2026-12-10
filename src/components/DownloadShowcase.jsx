@@ -53,8 +53,14 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "android",
           platform: "Android 手机",
           detail: "完整的此刻画布、语音记忆与位置记录，支持多节点自动切流。",
-          status: "真机自用验证中",
-          actionLabel: "即将开放",
+          status: "v1.0.0 可下载",
+          actions: [
+            {
+              href: "https://www.fnbapp.net/dl/latest/android",
+              label: "下载 Android (.apk)",
+              variant: "is-live",
+            },
+          ],
           Icon: Smartphone,
         },
         {
@@ -76,6 +82,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "macos",
           platform: "Mac（macOS）",
           detail: "FNB 桌面节点 · 支持 Apple Silicon 与 Intel，可同时作为本地语音转写与整理算力。",
+          size: "约 10.8 MB",
           status: "v0.3.7 可下载",
           actions: [
             {
@@ -89,7 +96,8 @@ const DOWNLOAD_GROUPS_BY_LANG = {
         {
           platformId: "windows",
           platform: "Windows",
-          detail: "FNB 桌面节点 · Windows 10 / 11 图形化安装与后台常驻（需本机 Docker 环境）。",
+          detail: "FNB 桌面节点 · Windows 10 / 11 图形化安装与后台常驻，默认内置免 Docker 本地引擎（SQLite + 本地存储），高级模式可选 Docker Compose。",
+          size: "约 7.5 MB",
           status: "v0.3.7 可下载",
           actions: [
             {
@@ -104,6 +112,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "pocket-node",
           platform: "旧手机节点（仅Android）",
           detail: "FNB 节点（旧手机版）· 把抽屉里的闲置安卓手机插上电，就是 24 小时私人节点，横放桌上是安静的桌面时钟与家庭相框。",
+          size: "约 24.2 MB",
           status: "v0.3.0 可下载",
           actions: [
             {
@@ -140,6 +149,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "linux",
           platform: "Linux",
           detail: "CLI 引导工具 · 自动生成并管理节点容器（需本机 Docker / Container Station）。",
+          size: "约 6.6–7.1 MB",
           status: "v0.3.7 可下载",
           equalActions: true,
           installCommand: "curl -fsSL https://www.fnbapp.net/dl/latest/install.sh | sh",
@@ -179,8 +189,14 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "android",
           platform: "Android",
           detail: "Full Moment Canvas, voice memories, and location notes with automatic failover across nodes.",
-          status: "In daily validation",
-          actionLabel: "Coming soon",
+          status: "v1.0.0 Live",
+          actions: [
+            {
+              href: "https://www.fnbapp.net/dl/latest/android",
+              label: "Download Android (.apk)",
+              variant: "is-live",
+            },
+          ],
           Icon: Smartphone,
         },
         {
@@ -202,6 +218,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "macos",
           platform: "macOS",
           detail: "FNB Desktop Node for Apple Silicon & Intel — runs your local node and optional local AI compute.",
+          size: "~10.8 MB",
           status: "v0.3.7 Live",
           actions: [
             {
@@ -215,7 +232,8 @@ const DOWNLOAD_GROUPS_BY_LANG = {
         {
           platformId: "windows",
           platform: "Windows",
-          detail: "FNB Desktop Node for Windows 10 / 11 with guided setup and background service (requires Docker).",
+          detail: "FNB Desktop Node for Windows 10 / 11 with guided setup and background service. Ships with a built-in Docker-free engine (SQLite + local storage); Docker Compose is optional in advanced mode.",
+          size: "~7.5 MB",
           status: "v0.3.7 Live",
           actions: [
             {
@@ -230,6 +248,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "pocket-node",
           platform: "Pocket Node (Android only)",
           detail: "Turn a spare Android phone into a silent 24/7 personal node that doubles as a calm desk clock and photo frame.",
+          size: "~24.2 MB",
           status: "v0.3.0 Live",
           actions: [
             {
@@ -266,6 +285,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "linux",
           platform: "Linux",
           detail: "CLI bootstrap tool · generates and manages node containers (requires local Docker / Container Station).",
+          size: "~6.6–7.1 MB",
           status: "v0.3.7 Live",
           equalActions: true,
           installCommand: "curl -fsSL https://www.fnbapp.net/dl/latest/install.sh | sh",
@@ -407,6 +427,7 @@ export function DownloadShowcase({ lang = "zh" }) {
                 platformId,
                 platform,
                 detail,
+                size,
                 status,
                 actionLabel,
                 actions,
@@ -436,6 +457,7 @@ export function DownloadShowcase({ lang = "zh" }) {
                     </div>
                     <h4>{platform}</h4>
                     <p>{detail}</p>
+                    {size ? <span className="download-size">{size}</span> : null}
                     <div className={`download-card-foot${equalActions ? " is-split" : ""}`}>
                       {actions ? (
                         actions.map(({ href, label, variant }) => (
