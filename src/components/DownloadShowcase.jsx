@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
   Clock,
   Download,
@@ -102,6 +102,8 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           detail: "FNB 桌面节点 · x86_64 / ARM64，适合常开家用主机与 NAS 环境。",
           status: "v0.3.7 可下载",
           equalActions: true,
+          installCommand: "curl -fsSL https://www.fnbapp.net/dl/latest/install.sh | sh",
+          installHint: "终端一键安装（自动识别 amd64 / arm64）",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/linux-amd64",
@@ -204,6 +206,8 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           detail: "FNB Desktop Node for x86_64 / ARM64 home servers and NAS setups.",
           status: "v0.3.7 Live",
           equalActions: true,
+          installCommand: "curl -fsSL https://www.fnbapp.net/dl/latest/install.sh | sh",
+          installHint: "One-line install (auto-detects amd64 / arm64)",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/linux-amd64",
@@ -250,7 +254,7 @@ const RECOMMEND_COPY = {
     },
     linux: {
       title: "已识别你正在使用 Linux",
-      desc: "请按本机架构选择 amd64 或 arm64 安装包（v0.3.7）",
+      desc: "选择 amd64 或 arm64 安装包，或直接使用下方命令一键安装（v0.3.7）",
     },
   },
   en: {
@@ -265,7 +269,7 @@ const RECOMMEND_COPY = {
     },
     linux: {
       title: "Detected Linux on this computer",
-      desc: "Choose amd64 or arm64 below for FNB Desktop Node v0.3.7",
+      desc: "Choose amd64 or arm64 below, or use the one-line install command (v0.3.7)",
     },
   },
 };
@@ -280,6 +284,30 @@ export function DownloadShowcase({ lang = "zh" }) {
   const groups = getDownloadGroups(lang);
   const isEn = lang === "en";
   const detectedOS = useMemo(() => detectDesktopPlatform(), []);
+  const [copiedInstallId, setCopiedInstallId] = useState(null);
+  const copyResetTimer = useRef(null);
+
+  useEffect(
+    () => () => {
+      if (copyResetTimer.current) clearTimeout(copyResetTimer.current);
+    },
+    [],
+  );
+
+  const copyInstallCommand = async (platformId, command) => {
+    try {
+      if (!navigator?.clipboard?.writeText) return;
+      await navigator.clipboard.writeText(command);
+      setCopiedInstallId(platformId);
+      if (copyResetTimer.current) clearTimeout(copyResetTimer.current);
+      copyResetTimer.current = setTimeout(() => {
+        copyResetTimer.current = null;
+        setCopiedInstallId((current) => (current === platformId ? null : current));
+      }, 1500);
+    } catch {
+      // 剪贴板权限被拒时保持「复制」态，不打断下载主流程。
+    }
+  };
 
   // Desktop page puts live Desktop downloads first, followed by Mobile clients
   const desktopGroup = groups.find((g) => g.id === "desktop") || groups[1];
@@ -327,7 +355,18 @@ export function DownloadShowcase({ lang = "zh" }) {
           </div>
           <div className="download-grid">
             {group.items.map(
-              ({ platformId, platform, detail, status, actionLabel, actions, equalActions, Icon }) => {
+              ({
+                platformId,
+                platform,
+                detail,
+                status,
+                actionLabel,
+                actions,
+                equalActions,
+                installCommand,
+                installHint,
+                Icon,
+              }) => {
                 const isRecommended = detectedOS && platformId === detectedOS;
                 return (
                   <article
@@ -364,6 +403,30 @@ export function DownloadShowcase({ lang = "zh" }) {
                         </button>
                       )}
                     </div>
+                    {installCommand ? (
+                      <div className="download-install">
+                        {installHint ? (
+                          <span className="download-install-hint">{installHint}</span>
+                        ) : null}
+                        <div className="download-install-row">
+                          <code title={installCommand}>{installCommand}</code>
+                          <button
+                            type="button"
+                            className={`download-copy-btn${copiedInstallId === platformId ? " is-copied" : ""}`}
+                            onClick={() => copyInstallCommand(platformId, installCommand)}
+                            aria-label={isEn ? "Copy install command" : "复制安装命令"}
+                          >
+                            {copiedInstallId === platformId
+                              ? isEn
+                                ? "Copied"
+                                : "已复制"
+                              : isEn
+                                ? "Copy"
+                                : "复制"}
+                          </button>
+                        </div>
+                      </div>
+                    ) : null}
                   </article>
                 );
               },
