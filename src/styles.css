@@ -1552,6 +1552,13 @@ button:focus-visible {
   flex: 1;
 }
 
+.download-size {
+  margin: -8px 0 14px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--faint);
+}
+
 .download-card-foot {
   display: flex;
   align-items: center;

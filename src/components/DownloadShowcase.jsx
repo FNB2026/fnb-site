@@ -53,7 +53,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "android",
           platform: "Android 手机",
           detail: "完整的此刻画布、语音记忆与位置记录，支持多节点自动切流。",
-          status: "v1.0.0 可下载",
+          status: "v1.0.1 可下载",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/android",
@@ -189,7 +189,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "android",
           platform: "Android",
           detail: "Full Moment Canvas, voice memories, and location notes with automatic failover across nodes.",
-          status: "v1.0.0 Live",
+          status: "v1.0.1 Live",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/android",
