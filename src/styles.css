@@ -1490,13 +1490,15 @@ button:focus-visible {
 
 .download-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* minmax(0, 1fr)：防止长命令 / 长镜像地址把某一列撑宽，保证两组 3 列边框严格对齐 */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
 .download-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   padding: 22px 20px;
   border-radius: 16px;
   background: var(--canvas);
