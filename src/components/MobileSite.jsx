@@ -505,7 +505,11 @@ export function MobileSite({ route, lang, onNavigate, onChangeLang }) {
 
         <footer className="m-footer">
           <div className="m-footer-links">
-
+            {copy.footer.links.map((link) => (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ))}
             {emailChannel ? <a href={emailChannel.href}>{emailChannel.label}</a> : null}
           </div>
           <div className="m-legal">{copy.footer.legal}</div>

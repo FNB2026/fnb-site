@@ -429,7 +429,13 @@ export function DesktopSite({ route, lang, onNavigate, onChangeLang }) {
                 ))}
                 {emailChannel ? <a href={emailChannel.href}>{emailChannel.label}</a> : null}
               </nav>
-
+              <nav aria-label={lang === "zh" ? "法务与账号" : "Legal and account"}>
+                {copy.footer.links.map((link) => (
+                  <a key={link.href} href={link.href}>
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
             </div>
           </div>
           <div className="legal">{copy.footer.legal}</div>

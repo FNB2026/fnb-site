@@ -252,6 +252,11 @@ export const SITE_COPY = {
     },
     footer: {
       legal: "© 2026 FNB · 关系，是人存在的方式。",
+      links: [
+        { label: "隐私政策", href: "/privacy" },
+        { label: "用户协议", href: "/terms" },
+        { label: "删除账号", href: "/account-deletion" },
+      ],
     },
   },
   en: {
@@ -461,6 +466,11 @@ export const SITE_COPY = {
     },
     footer: {
       legal: "© 2026 FNB · Relationships are how we exist.",
+      links: [
+        { label: "Privacy", href: "/privacy" },
+        { label: "Terms", href: "/terms" },
+        { label: "Delete Account", href: "/account-deletion" },
+      ],
     },
   },
 };
