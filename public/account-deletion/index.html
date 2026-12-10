@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>账号与数据删除说明｜FNB</title>
+<meta name="description" content="如何删除 FNB 账号与数据：应用内三步路径、7 天延迟删除、实际清理范围与不可恢复项，以及无法登录时的邮件申请方式。">
+<meta name="author" content="FNB">
+<meta name="theme-color" content="#F7F7F5">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="apple-touch-icon" href="/brand/fnb-mobile-512.png">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.fnbapp.net/account-deletion">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FNB">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="账号与数据删除说明">
+<meta property="og:url" content="https://www.fnbapp.net/account-deletion">
+<link rel="stylesheet" href="/styles/fnb-theme.css">
+<style>
+  .legal-top{padding:20px 24px;max-width:820px;margin:0 auto}
+  .legal-wrap{max-width:820px;margin:0 auto;padding:8px 24px 96px}
+  .legal-kicker{margin:0 0 10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brand-subtle)}
+  .legal-wrap h1{margin:0 0 12px;font-size:clamp(30px,4.4vw,44px);line-height:1.2;letter-spacing:-.01em;color:var(--brand-text)}
+  .legal-meta{margin:0 0 22px;font-size:14px;color:var(--brand-subtle)}
+  .legal-lead{margin:0 0 36px;font-size:17px;line-height:1.85;color:var(--brand-muted)}
+  .legal-wrap h2{margin:44px 0 12px;font-size:21px;line-height:1.4;color:var(--brand-text)}
+  .legal-wrap p{margin:0 0 14px;font-size:16px;line-height:1.9;color:var(--brand-muted)}
+  .legal-wrap ol,.legal-wrap ul{margin:0 0 16px;padding-left:22px}
+  .legal-wrap li{margin:0 0 10px;font-size:16px;line-height:1.85;color:var(--brand-muted)}
+  .legal-wrap strong{color:var(--brand-text);font-weight:600}
+  .legal-wrap code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;background:var(--brand-well);padding:2px 6px;border-radius:5px;color:var(--brand-text)}
+  .legal-note{margin:20px 0 28px;padding:16px 18px;background:var(--brand-surface-raised);border:1px solid var(--brand-line);border-radius:10px;font-size:15px;line-height:1.85;color:var(--brand-muted)}
+  .legal-foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--brand-line);font-size:14px;color:var(--brand-subtle);line-height:1.9}
+  .legal-foot a{color:var(--brand-primary);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="legal-top"><a class="site-back" href="/">← 返回 FNB 官网</a></header>
+<main class="legal-wrap">
+  <p class="legal-kicker">账号 · 数据</p>
+  <h1>账号与数据删除说明</h1>
+  <p class="legal-meta">适用于 FNB 移动客户端（iOS / Android）与自托管节点账号 · 更新于 2026-12-08</p>
+  <p class="legal-lead">FNB 不设中心化业务主库，因此「删除账号」由你在客户端发起，并在你自己的节点上完成数据清理与密钥擦除。</p>
+
+  <h2>一、在应用内删除（推荐，立即生效）</h2>
+  <ol>
+    <li>打开 FNB，进入 <strong>我的</strong>；</li>
+    <li>点击右上角 <strong>≡</strong>，选择 <strong>本机账号与安全</strong>；</li>
+    <li>点击 <strong>删除账户</strong>，完成三段确认并输入安全验证码后提交。</li>
+  </ol>
+  <p>提交成功后：所有已登录设备<strong>立即退出登录</strong>，会话令牌全部失效，账号进入 <strong>7 天延迟删除</strong>流程。延迟期内重新登录可撤回；7 天期满后，节点按策略删除该账号的记忆、消息、附件索引与关系数据，并擦除该账号的独立数据密钥（Per-User DEK v2）。密钥擦除后，即使存在历史密文副本也无法解密。</p>
+
+  <h2>二、无法登录时如何申请</h2>
+  <p>若你已无法登录（例如丢失全部已配对设备），请用注册邮箱发送邮件至 <a href="mailto:support@fnbapp.net">support@fnbapp.net</a>，标题注明「账号删除申请」，正文包含：</p>
+  <ul>
+    <li>注册邮箱地址；</li>
+    <li>你使用过的节点名称或域名（如不确定可留空）；</li>
+    <li>一句明确的删除意愿声明。</li>
+  </ul>
+  <p>我们会在核验你是该账号所有者后，为你开启 7 天延迟删除流程，并按同一策略清理数据与密钥。</p>
+
+  <h2>三、会被删除与不会删除的内容</h2>
+  <p><strong>会删除</strong>：账号资料（邮箱、显示名称、头像）、记忆条目与事件块、消息与对话、附件索引与节点内加密副本、关系与信任绑定、设备会话与令牌、该账号的独立数据密钥。</p>
+  <p><strong>不会由我们删除</strong>：你已经导出到本机或第三方存储的个人档案副本；你自行在节点之外保留的备份文件。这些数据在你的设备上，只有你能处理。</p>
+
+  <div class="legal-note">
+    <strong>自托管提醒</strong>：若你的数据同时存放在你自建的主备 / 多活节点上，删除账号后请确认各节点已完成同步删除；已离线较久的节点会在重新上线后追平删除指令。彻底下线的旧节点（例如已停用的旧手机 Pocket Node）中的数据，需要在设备上手动清除应用数据。
+  </div>
+
+  <h2>四、数据导出</h2>
+  <p>删除前如需保留内容，可在 <strong>我的 → ≡ → 导出全量数据</strong>（经安全验证码校验）导出可迁移的个人档案。导出完成后建议先确认文件可正常打开，再执行账号删除。</p>
+
+  <div class="legal-foot">
+    FNB · 官方网站 <a href="https://www.fnbapp.net">www.fnbapp.net</a><br>
+    相关文档：<a href="/privacy">隐私政策</a> · <a href="/terms">用户使用协议</a>
+  </div>
+</main>
+</body>
+</html>
