@@ -65,6 +65,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
         {
           platformId: "android",
           platform: "Android 手机",
+          qrSrc: "/qr/android.svg",
           detail: "完整的此刻画布、语音记忆与位置记录，支持多节点自动切流。",
           status: "v1.0.2 可下载",
           actions: [
@@ -124,6 +125,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
         {
           platformId: "pocket-node",
           platform: "旧手机节点（仅Android）",
+          qrSrc: "/qr/pocket.svg",
           detail: "FNB 节点（旧手机版）· 把抽屉里的闲置安卓手机插上电，就是 24 小时私人节点，横放桌上是安静的桌面时钟与家庭相框。",
           size: "约 24.2 MB",
           status: "v0.3.0 可下载",
@@ -201,6 +203,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
         {
           platformId: "android",
           platform: "Android",
+          qrSrc: "/qr/android.svg",
           detail: "Full Moment Canvas, voice memories, and location notes with automatic failover across nodes.",
           status: "v1.0.2 Live",
           actions: [
@@ -260,6 +263,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
         {
           platformId: "pocket-node",
           platform: "Pocket Node (Android only)",
+          qrSrc: "/qr/pocket.svg",
           detail: "Turn a spare Android phone into a silent 24/7 personal node that doubles as a calm desk clock and photo frame.",
           size: "~24.2 MB",
           status: "v0.3.0 Live",
@@ -361,9 +365,113 @@ export function getDownloadGroups(lang = "zh") {
   return DOWNLOAD_GROUPS_BY_LANG[lang] || DOWNLOAD_GROUPS_BY_LANG.zh;
 }
 
+/**
+ * 电脑端安卓安装包卡片的扫码浮层文案。
+ * 二维码为纯本地静态 SVG（public/qr/*.svg，纠错等级 M + 4 模块静区），零外部请求。
+ */
+const QR_POPOVER_COPY = {
+  zh: {
+    android: {
+      trigger: "扫码下载 Android 客户端",
+      title: "扫码下载 Android 客户端",
+      hint: "请用手机相机或系统浏览器扫码",
+    },
+    "pocket-node": {
+      trigger: "扫码下载旧手机节点",
+      title: "扫码下载旧手机节点",
+      hint: "请用手机相机或系统浏览器扫码",
+    },
+  },
+  en: {
+    android: {
+      trigger: "Scan to download Android APK",
+      title: "Scan to download Android APK",
+      hint: "Scan with phone camera or browser",
+    },
+    "pocket-node": {
+      trigger: "Scan to download Pocket Node",
+      title: "Scan to download Pocket Node",
+      hint: "Scan with phone camera or browser",
+    },
+  },
+};
+
+function DownloadQrTrigger({ id, src, copy }) {
+  const [pinned, setPinned] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
+  const rootRef = useRef(null);
+  const triggerRef = useRef(null);
+  const isOpen = pinned || hovered || keyboardFocus;
+
+  useEffect(() => {
+    if (!pinned) return undefined;
+
+    const onPointerDown = (event) => {
+      if (!rootRef.current?.contains(event.target)) setPinned(false);
+    };
+    const onKeyDown = (event) => {
+      if (event.key !== "Escape") return;
+      setPinned(false);
+      setHovered(false);
+      setKeyboardFocus(false);
+      triggerRef.current?.blur();
+    };
+
+    document.addEventListener("pointerdown", onPointerDown, true);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [pinned]);
+
+  const togglePinned = () => {
+    setPinned((current) => {
+      if (current) {
+        // 点击收起时同步清空悬停态，避免鼠标仍停在入口上导致浮层无法关闭
+        setHovered(false);
+        setKeyboardFocus(false);
+      }
+      return !current;
+    });
+  };
+
+  return (
+    <div
+      className={`download-qr${isOpen ? " is-open" : ""}${pinned ? " is-pinned" : ""}`}
+      ref={rootRef}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <button
+        type="button"
+        ref={triggerRef}
+        className="download-qr-trigger"
+        aria-label={copy.trigger}
+        aria-expanded={isOpen}
+        aria-controls={`qr-popover-${id}`}
+        onClick={togglePinned}
+        onFocus={(event) => {
+          if (event.currentTarget.matches(":focus-visible")) setKeyboardFocus(true);
+        }}
+        onBlur={() => setKeyboardFocus(false)}
+      >
+        <img src={src} alt="" width="26" height="26" decoding="async" />
+      </button>
+      <div className="download-qr-pop" id={`qr-popover-${id}`} role="dialog" aria-label={copy.title}>
+        <img className="download-qr-image" src={src} alt={copy.title} width="160" height="160" decoding="async" />
+        <strong>{copy.title}</strong>
+        <span className="download-qr-hint">{copy.hint}</span>
+      </div>
+    </div>
+  );
+}
+
 export function DownloadShowcase({ lang = "zh" }) {
   const groups = getDownloadGroups(lang);
   const isEn = lang === "en";
+  const qrCopy = QR_POPOVER_COPY[lang] || QR_POPOVER_COPY.zh;
   const detectedOS = useMemo(() => detectDesktopPlatform(), []);
   const [copiedInstallId, setCopiedInstallId] = useState(null);
   const copyResetTimer = useRef(null);
@@ -447,6 +555,7 @@ export function DownloadShowcase({ lang = "zh" }) {
                 equalActions,
                 installCommand,
                 installHint,
+                qrSrc,
                 Icon,
               }) => {
                 const isRecommended = detectedOS && platformId === detectedOS;
@@ -485,6 +594,13 @@ export function DownloadShowcase({ lang = "zh" }) {
                           <span>{actionLabel}</span>
                         </button>
                       )}
+                      {qrSrc && qrCopy[platformId] ? (
+                        <DownloadQrTrigger
+                          id={platformId}
+                          src={qrSrc}
+                          copy={qrCopy[platformId]}
+                        />
+                      ) : null}
                     </div>
                     {installCommand ? (
                       <div className="download-install">
@@ -529,7 +645,8 @@ export function DownloadShowcase({ lang = "zh" }) {
             >
               SHA256SUMS.txt ↗
             </a>
-            . Mobile clients are currently in daily real-device validation before public release.
+            . iOS and tablet clients are still in real-device validation and widescreen
+            adaptation, not yet open to the public.
           </>
         ) : (
           <>
@@ -541,7 +658,7 @@ export function DownloadShowcase({ lang = "zh" }) {
             >
               SHA256SUMS.txt ↗
             </a>{" "}
-            核对安装包完整性；移动端仍在双真机自用验证中，暂不对外开放。
+            核对安装包完整性；iOS 与平板客户端仍在真机验证与宽屏适配中，暂未对外开放。
           </>
         )}
       </p>
