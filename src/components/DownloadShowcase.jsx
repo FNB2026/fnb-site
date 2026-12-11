@@ -45,7 +45,7 @@ export function detectMobilePlatform() {
 }
 
 /** 服务端核心镜像版本：与 server-images-release 的 docker/<ver>/ 产物保持一致。 */
-const CORE_DOCKER_VERSION = "0.3.2";
+const CORE_DOCKER_VERSION = "0.3.3";
 
 const DOWNLOAD_GROUPS_BY_LANG = {
   zh: [
