@@ -93,8 +93,8 @@ function MobileHomeView({ copy, lang, onNavigate }) {
         {isAndroid ? (
           <p className="m-hero-device">
             {lang === "en"
-              ? "Android detected · v1.0.2 release build, tap to install directly."
-              : "已识别 Android 手机 · v1.0.2 正式包，点击即可下载安装。"}
+              ? "Android detected · v1.0.3 release build, tap to install directly."
+              : "已识别 Android 手机 · v1.0.3 正式包，点击即可下载安装。"}
           </p>
         ) : null}
 
