@@ -24,12 +24,12 @@ npm run preview
 
 截至 2026-12-06，本仓库的 GitHub Actions 构建 `main` 并将 `dist/` 发布到 `gh-pages`，GitHub Pages 从该分支根目录取站点文件。[Pages 工作流](.github/workflows/pages.yml)
 
-生产域名 `www.fnbapp.net` 由 Cloudflare 的 `fnb-site` Worker 承接，通过 Wrangler 部署 `dist/` 静态资源服务（未配置 Workers Builds 自动触发器）。凡主仓（`/Volumes/MacDev/fnb`）推进任一发布线（`node-launcher-v*` / `server-v*` / `mobile-v*` / `pocket-v*`），必须同步执行：**更新下载卡片版本与包体 → `npm run build` → `git push origin main`（同步 `gh-pages`）→ `npx --yes wrangler@3 deploy --assets dist --name fnb-site`（发布 `www.fnbapp.net`）→ 校验 `dist/index.html` 与线上生产首页 SHA-256 一致**，并同步主仓 `deploy/cloudflare/download-router.js` 与 `deploy/cloudflare/deploy.sh`：
+生产域名 `www.fnbapp.net` 由 Cloudflare 的 `fnb-site` Worker 承接，通过 Wrangler 部署 `dist/` 静态资源服务（未配置 Workers Builds 自动触发器）。凡主仓（`/Volumes/MacDev/fnb`）推进任一发布线（`node-launcher-v*` / `server-v*` / `mobile-v*` / `pocket-v*`），必须同步执行：**更新下载卡片版本与包体 → `npm run build` → `git push origin main`（同步 `gh-pages`）→ `npx --yes wrangler@3 deploy --assets dist --name fnb-site --compatibility-date 2026-12-13`（发布 `www.fnbapp.net`）→ 校验 `dist/index.html` 与线上生产首页 SHA-256 一致**，并同步主仓 `deploy/cloudflare/download-router.js` 与 `deploy/cloudflare/deploy.sh`：
 
 ```bash
 npm run build
 git push origin main
-npx --yes wrangler@3 deploy --assets dist --name fnb-site
+npx --yes wrangler@3 deploy --assets dist --name fnb-site --compatibility-date 2026-12-13
 shasum -a 256 dist/index.html
 curl -fsSL https://www.fnbapp.net/ | shasum -a 256
 ```
