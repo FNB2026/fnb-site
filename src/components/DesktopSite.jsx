@@ -4,6 +4,7 @@ import { HeroTopologyVisual } from "./HeroTopologyVisual";
 import { LiveExperienceStage } from "./LiveExperienceStage";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { DownloadShowcase } from "./DownloadShowcase";
+import { NetworkStatsPage } from "./NetworkStatsPage";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SITE_COPY, routeHref } from "../site-content";
 
@@ -392,6 +393,7 @@ export function DesktopSite({ route, lang, onNavigate, onChangeLang }) {
         {route === "home" && <HomePage copy={copy} lang={lang} onNavigate={onNavigate} />}
         {route === "ideas" && <IdeasPage copy={copy} lang={lang} />}
         {route === "developers" && <DevelopersPage copy={copy} />}
+        {route === "network" && <NetworkStatsPage lang={lang} />}
       </main>
 
       <footer className="footer">

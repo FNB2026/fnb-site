@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import {
+  Activity,
   ArrowUpRight,
   BookOpen,
   Clock,
@@ -12,12 +13,14 @@ import {
 import { LiveExperienceStage } from "./LiveExperienceStage";
 import { getArchitectureCopy } from "./ArchitectureDiagram";
 import { getDownloadGroups, detectMobilePlatform } from "./DownloadShowcase";
+import { NetworkStatsPage } from "./NetworkStatsPage";
 import { SITE_COPY, routeHref } from "../site-content";
 
 const DOCK_ICONS = {
   home: Home,
   ideas: BookOpen,
   developers: Terminal,
+  network: Activity,
 };
 
 function scrollToId(id) {
@@ -502,6 +505,7 @@ export function MobileSite({ route, lang, onNavigate, onChangeLang }) {
         )}
         {route === "ideas" && <MobileIdeasView copy={copy} lang={lang} />}
         {route === "developers" && <MobileDevelopersView copy={copy} />}
+        {route === "network" && <NetworkStatsPage lang={lang} />}
 
         <footer className="m-footer">
           <div className="m-footer-links">
