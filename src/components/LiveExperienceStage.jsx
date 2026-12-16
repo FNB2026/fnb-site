@@ -18,7 +18,7 @@ const DESKTOP_IM_DATA = {
     inputPlaceholder: "发条消息试试，按回车发送…",
     sendAria: "发送消息",
     memoryTag: "关联记忆草稿",
-    memoryAction: "已留存证据",
+    memoryAction: "已留存记录",
     openFullDemo: "独立窗口打开手机端体验 ↗",
     phoneLabel: "手机端 1:1 实机体验（直接点击操作）",
     desktopLabel: "桌面端 IM 交互效果",

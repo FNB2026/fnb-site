@@ -1,4 +1,4 @@
-export const ROUTES = ["home", "ideas", "developers", "network"];
+export const ROUTES = ["home", "ideas", "developers", "ops-network"];
 
 export function parseRouteFromHash(rawHash = "") {
   const cleaned = String(rawHash || "")
@@ -35,18 +35,21 @@ export function parseRouteFromHash(rawHash = "") {
   ) {
     return "developers";
   }
+  if (cleaned === "ops-network") {
+    return "ops-network";
+  }
   if (
     cleaned === "network" ||
     cleaned === "stats" ||
     cleaned === "beacon"
   ) {
-    return "network";
+    return "developers";
   }
   return "home";
 }
 
 export function routeHref(route) {
-  if (route === "network") return "#network";
+  if (route === "ops-network") return "#ops-network";
   return `#/${route}`;
 }
 
@@ -58,7 +61,7 @@ export const SITE_COPY = {
       home: "FNB — 让重要的人，重新成为关系的中心",
       ideas: "理念、架构与公开文章 — FNB",
       developers: "开发者与社区 — FNB",
-      network: "网络态势 · FNB",
+      "ops-network": "私有运营后台 — FNB",
     },
     skipToContent: "跳到内容",
     brandSub: "RELATIONSHIP OPERATING SYSTEM",
@@ -67,7 +70,6 @@ export const SITE_COPY = {
       { id: "home", label: "项目首页", mobileLabel: "首页" },
       { id: "ideas", label: "理念与架构", mobileLabel: "理念" },
       { id: "developers", label: "开发者与社区", mobileLabel: "开发者" },
-      { id: "network", label: "网络态势", mobileLabel: "网络" },
     ],
     hero: {
       eyebrow: "LOCAL-FIRST · HUMAN-CENTERED",
@@ -180,7 +182,7 @@ export const SITE_COPY = {
         {
           num: "04",
           title: "关系不是好友列表：AI 时代，我们需要重新发明 Relationship",
-          desc: "关系作为具有证据、时间、解释与治理边界的一等数字对象。",
+          desc: "关系作为具备来源、时间、解释与治理边界的一等数字对象。",
           href: "./articles/relationship-first-class.html",
         },
         {
@@ -259,57 +261,19 @@ export const SITE_COPY = {
           href: "mailto:yao@fnbapp.net",
         },
       ],
-    },
-    network: {
-      overline: "NETWORK PULSE · 自愿匿名信标",
-      title: "网络态势",
-      lead:
-        "这里只展示自愿开启匿名信标的 FNB 节点汇总态势：不采集 IP 地址、域名、公钥、账号或个人数据，也没有任何静默遥测。信标默认关闭，开启方式见页面底部说明。",
-      statusNote: "仅统计过去 30 天内至少发送过一次心跳的自愿节点。",
-      loading: "正在加载网络态势…",
-      kpis: {
-        active24h: { label: "24 小时在线节点", hint: "24 小时内上报过心跳" },
-        active7d: { label: "7 天活跃节点", hint: "7 天内上报过心跳" },
-        active30d: { label: "30 天活跃节点", hint: "30 天内上报过心跳" },
-        federationRatio: { label: "联邦互联节点占比", hint: "24 小时活跃节点中已建立联邦互联的比例" },
-      },
-      distributions: {
-        nodeClassTitle: "节点形态分布",
-        nodeClassLead: "按 7 天活跃节点统计",
-        versionTitle: "服务端版本与系统架构分布",
-        versionLead: "按 7 天活跃节点统计，展示前 6 名，其余归入 other",
-        versionLabel: "服务端版本",
-        osArchLabel: "系统架构",
-        empty: "暂无分布数据",
-        otherLabel: "其他",
-      },
-      nodeClassLabels: {
-        nas_server: "NAS 服务器",
-        desktop_native: "桌面端",
-        pocket_node: "旧手机节点",
-        other: "其他",
-      },
-      emptyTitle: "暂无统计数据",
-      emptyText: "当前尚无自愿上报节点，或统计接口暂不可达",
-      emptyHint: "请稍后再试，或检查当前网络连接。页面不会用任何模拟数据填充。",
-      transparency: {
-        title: "零静默遥测与隐私声明",
-        points: [
-          "匿名信标默认关闭；只有节点主人显式设置环境变量后，节点才会每 6 小时发送一次心跳。",
-          "上报内容严格限定为 6 个白名单字段：协议版本、匿名信标 ID（由本地随机盐单向哈希生成）、服务端版本、节点形态、系统架构、是否已建立联邦互联。",
-          "不采集、不存储、不展示 IP 地址、域名、公钥、节点名称、账号数量、记忆数量或任何个人数据。",
-          "聚合统计仅保留 30 天滚动窗口；超过 30 天未心跳的记录自动过期，官网只展示汇总结果。",
-        ],
-        enableTitle: "如何自愿开启",
-        enableDesc: "在节点环境变量或 .env 文件中设置以下配置后重启节点即可：",
-        envExample: "FNB_PUBLIC_BEACON=true",
-        disableNote: "如需关闭，删除该变量或设为 false。信标请求失败会被静默忽略，绝不影响节点主业务。",
-        updatedLabel: "最后更新时间",
+      networkCard: {
+        overline: "NETWORK PULSE · 匿名网络信标",
+        title: "正在运行的节点",
+        lead: "来自已开启匿名网络信标的 FNB 节点汇总，不采集 IP、域名、公钥与任何个人数据。",
+        active24h: "24 小时在线节点",
+        active7d: "7 天活跃节点",
+        active30d: "30 天活跃节点",
+        updatedLabel: "最后更新",
+        loading: "正在加载节点统计…",
+        emptyTitle: "暂无可展示的节点统计",
+        emptyText: "当前统计接口不可达，或尚未有节点上报。页面不会用任何模拟数据填充。",
         refresh: "刷新数据",
-        loadingShort: "加载中…",
-        unavailableTime: "暂不可用",
-        copy: "复制",
-        copied: "已复制",
+        privacyNote: "匿名在线计数默认开启，可在移动端「开发者选项」或环境变量 FNB_PUBLIC_BEACON=false 随时一键关闭；不采集 IP、域名、公钥与任何个人数据。",
       },
     },
     footer: {
@@ -326,7 +290,7 @@ export const SITE_COPY = {
       home: "FNB — Put the people who matter back at the center",
       ideas: "Ideas, Architecture & Essays — FNB",
       developers: "Developers & Community — FNB",
-      network: "Network · FNB",
+      "ops-network": "Private Ops Console — FNB",
     },
     skipToContent: "Skip to content",
     brandSub: "RELATIONSHIP OPERATING SYSTEM",
@@ -335,7 +299,6 @@ export const SITE_COPY = {
       { id: "home", label: "Project Home", mobileLabel: "Home" },
       { id: "ideas", label: "Ideas & Vision", mobileLabel: "Ideas" },
       { id: "developers", label: "Developers & Community", mobileLabel: "Devs" },
-      { id: "network", label: "Network", mobileLabel: "Network" },
     ],
     hero: {
       eyebrow: "LOCAL-FIRST · HUMAN-CENTERED",
@@ -527,57 +490,19 @@ export const SITE_COPY = {
           href: "mailto:yao@fnbapp.net",
         },
       ],
-    },
-    network: {
-      overline: "NETWORK PULSE · OPT-IN ANONYMOUS BEACON",
-      title: "Network",
-      lead:
-        "Aggregated status from FNB nodes that explicitly opted into the anonymous beacon: no IP addresses, domains, public keys, accounts, or personal data, and no silent telemetry. The beacon is off by default; see the notes at the bottom for how to enable it.",
-      statusNote: "Only opt-in nodes that sent at least one heartbeat in the last 30 days are counted.",
-      loading: "Loading network status…",
-      kpis: {
-        active24h: { label: "Nodes online (24h)", hint: "Reported a heartbeat within 24 hours" },
-        active7d: { label: "Active nodes (7d)", hint: "Reported a heartbeat within 7 days" },
-        active30d: { label: "Active nodes (30d)", hint: "Reported a heartbeat within 30 days" },
-        federationRatio: { label: "Federated node ratio", hint: "Share of 24h active nodes with federation enabled" },
-      },
-      distributions: {
-        nodeClassTitle: "Node form distribution",
-        nodeClassLead: "Counted among 7-day active nodes",
-        versionTitle: "Server version & OS/architecture distribution",
-        versionLead: "Counted among 7-day active nodes; top 6 shown, the rest grouped as other",
-        versionLabel: "Server version",
-        osArchLabel: "OS / architecture",
-        empty: "No distribution data yet",
-        otherLabel: "Other",
-      },
-      nodeClassLabels: {
-        nas_server: "NAS server",
-        desktop_native: "Desktop node",
-        pocket_node: "Spare-phone node",
-        other: "Other",
-      },
-      emptyTitle: "No stats yet",
-      emptyText: "No opt-in nodes have reported yet, or the stats endpoint is temporarily unreachable.",
-      emptyHint: "Please try again later or check your connection. This page never fills in simulated data.",
-      transparency: {
-        title: "Zero silent telemetry & privacy statement",
-        points: [
-          "The anonymous beacon is off by default. A node sends a heartbeat every 6 hours only after its owner explicitly enables the environment variable.",
-          "The payload is limited to 6 whitelisted fields: schema version, anonymous beacon ID (a one-way hash of a local random salt), server version, node form, OS/architecture, and whether federation is active.",
-          "We never collect, store, or display IP addresses, domains, public keys, node names, account counts, memory counts, or any personal data.",
-          "Aggregates use a rolling 30-day window; records with no heartbeat for 30 days expire automatically and only the summary is shown on this site.",
-        ],
-        enableTitle: "How to opt in",
-        enableDesc: "Set the following environment variable in your node configuration or .env file, then restart the node:",
-        envExample: "FNB_PUBLIC_BEACON=true",
-        disableNote: "To opt out, remove the variable or set it to false. Beacon failures are ignored silently and never affect core node operations.",
+      networkCard: {
+        overline: "NETWORK PULSE · ANONYMOUS BEACON",
+        title: "Nodes online",
+        lead: "Aggregated from FNB nodes with the anonymous network beacon enabled. No IP addresses, domains, public keys, or personal data are collected.",
+        active24h: "Online nodes (24h)",
+        active7d: "Active nodes (7d)",
+        active30d: "Active nodes (30d)",
         updatedLabel: "Last updated",
+        loading: "Loading node stats…",
+        emptyTitle: "No node stats available yet",
+        emptyText: "The stats endpoint is currently unreachable, or no node has reported yet. This page never fills in simulated data.",
         refresh: "Refresh",
-        loadingShort: "Loading…",
-        unavailableTime: "Unavailable",
-        copy: "Copy",
-        copied: "Copied",
+        privacyNote: "Anonymous online counts are on by default and can be turned off anytime in the mobile Developer Options or with FNB_PUBLIC_BEACON=false. We never collect IP addresses, domains, public keys, or personal data.",
       },
     },
     footer: {

@@ -263,7 +263,7 @@ function RelationshipScreen() {
               <span className="v2-meta">异步协作 · 不抢占此刻焦点</span>
             </div>
           </div>
-          <p className="v2-body">消息安静入箱，在方便时统一查看与回复，保留完整证据链。</p>
+          <p className="v2-body">消息安静入箱，在方便时统一查看与回复，保留完整来龙去脉。</p>
         </div>
       </div>
     </div>
@@ -304,7 +304,7 @@ function MemoryScreen() {
           </div>
         </div>
         <div className="v2-chip-row">
-          <span className="v2-pill-subtle">6 条证据 · 2 次修订记录</span>
+          <span className="v2-pill-subtle">6 条来源 · 2 次修订记录</span>
           <span className="v2-pill-accent">1 项待办</span>
         </div>
       </div>

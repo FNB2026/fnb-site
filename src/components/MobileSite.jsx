@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import {
-  Activity,
   ArrowUpRight,
   BookOpen,
   Clock,
@@ -13,14 +12,14 @@ import {
 import { LiveExperienceStage } from "./LiveExperienceStage";
 import { getArchitectureCopy } from "./ArchitectureDiagram";
 import { getDownloadGroups, detectMobilePlatform } from "./DownloadShowcase";
-import { NetworkStatsPage } from "./NetworkStatsPage";
+import { DeveloperNetworkCard } from "./DeveloperNetworkCard";
+import { NetworkAdminPage } from "./NetworkAdminPage";
 import { SITE_COPY, routeHref } from "../site-content";
 
 const DOCK_ICONS = {
   home: Home,
   ideas: BookOpen,
   developers: Terminal,
-  network: Activity,
 };
 
 function scrollToId(id) {
@@ -348,7 +347,7 @@ function MobileIdeasView({ copy, lang }) {
   );
 }
 
-function MobileDevelopersView({ copy }) {
+function MobileDevelopersView({ copy, lang }) {
   const dev = copy.developers;
   const repoUrl = dev.guides[0].href.split("/blob/")[0];
   const docsUrl = `${repoUrl}/blob/main/docs/README.md`;
@@ -385,6 +384,10 @@ function MobileDevelopersView({ copy }) {
             </a>
           </div>
         </div>
+      </section>
+
+      <section className="m-section">
+        <DeveloperNetworkCard lang={lang} />
       </section>
 
       <section className="m-section">
@@ -504,8 +507,8 @@ export function MobileSite({ route, lang, onNavigate, onChangeLang }) {
           <MobileHomeView copy={copy} lang={lang} onNavigate={onNavigate} />
         )}
         {route === "ideas" && <MobileIdeasView copy={copy} lang={lang} />}
-        {route === "developers" && <MobileDevelopersView copy={copy} />}
-        {route === "network" && <NetworkStatsPage lang={lang} />}
+        {route === "developers" && <MobileDevelopersView copy={copy} lang={lang} />}
+        {route === "ops-network" && <NetworkAdminPage lang={lang} />}
 
         <footer className="m-footer">
           <div className="m-footer-links">

@@ -4,7 +4,8 @@ import { HeroTopologyVisual } from "./HeroTopologyVisual";
 import { LiveExperienceStage } from "./LiveExperienceStage";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { DownloadShowcase } from "./DownloadShowcase";
-import { NetworkStatsPage } from "./NetworkStatsPage";
+import { DeveloperNetworkCard } from "./DeveloperNetworkCard";
+import { NetworkAdminPage } from "./NetworkAdminPage";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { SITE_COPY, routeHref } from "../site-content";
 
@@ -219,7 +220,7 @@ function IdeasPage({ copy, lang }) {
   );
 }
 
-function DevelopersPage({ copy }) {
+function DevelopersPage({ copy, lang }) {
   const dev = copy.developers;
   const repoUrl = dev.guides[0].href.split("/blob/")[0];
   const docsUrl = `${repoUrl}/blob/main/docs/README.md`;
@@ -292,6 +293,12 @@ function DevelopersPage({ copy }) {
               </a>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section" id="network-pulse-section">
+        <div className="wrap">
+          <DeveloperNetworkCard lang={lang} />
         </div>
       </section>
 
@@ -392,8 +399,8 @@ export function DesktopSite({ route, lang, onNavigate, onChangeLang }) {
       <main id="main" tabIndex="-1">
         {route === "home" && <HomePage copy={copy} lang={lang} onNavigate={onNavigate} />}
         {route === "ideas" && <IdeasPage copy={copy} lang={lang} />}
-        {route === "developers" && <DevelopersPage copy={copy} />}
-        {route === "network" && <NetworkStatsPage lang={lang} />}
+        {route === "developers" && <DevelopersPage copy={copy} lang={lang} />}
+        {route === "ops-network" && <NetworkAdminPage lang={lang} />}
       </main>
 
       <footer className="footer">
