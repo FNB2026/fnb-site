@@ -353,44 +353,43 @@ function MobileDevelopersView({ copy, lang }) {
   const docsUrl = `${repoUrl}/blob/main/docs/README.md`;
 
   return (
-    <>
+    <div className="m-dev-page">
       <section className="m-page-head">
         <span className="overline">{dev.overline}</span>
         <h1>{dev.title}</h1>
         <p>{dev.lead}</p>
       </section>
 
-      <section className="m-section is-surface">
-        <div className="m-dev-repo">
-          <span className="dev-badge">{dev.repoBadge}</span>
-          <h3>{dev.repoTitle}</h3>
-          <p>{dev.repoDesc}</p>
-          <div className="m-dev-actions">
-            <a
-              className="m-btn m-btn-primary"
-              href={repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {dev.repoPrimaryCta}
-            </a>
-            <a
-              className="m-btn m-btn-secondary"
-              href={docsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {dev.repoDocsCta}
-            </a>
+      <section className="m-section is-surface m-dev-hero-section">
+        <div className="m-dev-hero-stack">
+          <div className="m-dev-repo">
+            <span className="dev-badge">{dev.repoBadge}</span>
+            <h3>{dev.repoTitle}</h3>
+            <p>{dev.repoDesc}</p>
+            <div className="m-dev-actions">
+              <a
+                className="m-btn m-btn-primary"
+                href={repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {dev.repoPrimaryCta}
+              </a>
+              <a
+                className="m-btn m-btn-secondary"
+                href={docsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {dev.repoDocsCta}
+              </a>
+            </div>
           </div>
+          <DeveloperNetworkCard lang={lang} />
         </div>
       </section>
 
-      <section className="m-section">
-        <DeveloperNetworkCard lang={lang} />
-      </section>
-
-      <section className="m-section">
+      <section className="m-section m-dev-guides-section">
         <span className="overline">{dev.guidesOverline}</span>
         <h2>{dev.guidesTitle}</h2>
         <p className="m-lead">{dev.guidesLead}</p>
@@ -417,7 +416,7 @@ function MobileDevelopersView({ copy, lang }) {
         </div>
       </section>
 
-      <section className="m-section is-surface">
+      <section className="m-section is-surface m-dev-community-section">
         <div className="m-forum-card">
           <div className="forum-head">
             <span className="overline">{dev.forumOverline}</span>
@@ -451,7 +450,7 @@ function MobileDevelopersView({ copy, lang }) {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 

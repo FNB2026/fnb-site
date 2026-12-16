@@ -111,10 +111,9 @@ export function DeveloperNetworkCard({ lang = "zh" }) {
   return (
     <section className="dev-network-card" id="network-pulse" aria-label={copy.title}>
       <div className="dev-network-head">
-        <div>
+        <div className="dev-network-title-row">
           <span className="overline">{copy.overline}</span>
-          <h2>{copy.title}</h2>
-          <p className="section-lead">{copy.lead}</p>
+          <h3>{copy.title}</h3>
         </div>
         <div className="dev-network-meta">
           {updatedText ? (
@@ -143,29 +142,29 @@ export function DeveloperNetworkCard({ lang = "zh" }) {
 
       {status === "ready" && stats ? (
         <div className="dev-network-kpi-grid">
-          <article className="network-kpi-card is-accent">
+          <article className="network-kpi-card dev-network-kpi is-accent">
             <div className="network-kpi-top">
               <span>{copy.active24h}</span>
               <span className="network-kpi-icon">
-                <Activity size={16} strokeWidth={1.9} />
+                <Activity size={15} strokeWidth={1.9} />
               </span>
             </div>
             <div className="network-kpi-value">{formatNumber(stats.active_24h, lang)}</div>
           </article>
-          <article className="network-kpi-card">
+          <article className="network-kpi-card dev-network-kpi">
             <div className="network-kpi-top">
               <span>{copy.active7d}</span>
               <span className="network-kpi-icon">
-                <Server size={16} strokeWidth={1.9} />
+                <Server size={15} strokeWidth={1.9} />
               </span>
             </div>
             <div className="network-kpi-value">{formatNumber(stats.active_7d, lang)}</div>
           </article>
-          <article className="network-kpi-card">
+          <article className="network-kpi-card dev-network-kpi">
             <div className="network-kpi-top">
               <span>{copy.active30d}</span>
               <span className="network-kpi-icon">
-                <Layers size={16} strokeWidth={1.9} />
+                <Layers size={15} strokeWidth={1.9} />
               </span>
             </div>
             <div className="network-kpi-value">{formatNumber(stats.active_30d, lang)}</div>

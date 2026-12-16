@@ -226,7 +226,7 @@ function DevelopersPage({ copy, lang }) {
   const docsUrl = `${repoUrl}/blob/main/docs/README.md`;
 
   return (
-    <>
+    <div className="dev-page">
       <section className="page-head">
         <div className="wrap">
           <span className="overline">{dev.overline}</span>
@@ -235,8 +235,8 @@ function DevelopersPage({ copy, lang }) {
         </div>
       </section>
 
-      <section className="section alt" id="open-repo">
-        <div className="wrap">
+      <section className="section alt dev-hero-band" id="open-repo">
+        <div className="wrap dev-hero-stack">
           <div className="dev-repo-card">
             <div className="dev-repo-main">
               <span className="dev-badge">{dev.repoBadge}</span>
@@ -262,10 +262,11 @@ function DevelopersPage({ copy, lang }) {
               </a>
             </div>
           </div>
+          <DeveloperNetworkCard lang={lang} />
         </div>
       </section>
 
-      <section className="section" id="guides">
+      <section className="section dev-guides-section" id="guides">
         <div className="wrap">
           <span className="overline">{dev.guidesOverline}</span>
           <h2>{dev.guidesTitle}</h2>
@@ -296,13 +297,7 @@ function DevelopersPage({ copy, lang }) {
         </div>
       </section>
 
-      <section className="section" id="network-pulse-section">
-        <div className="wrap">
-          <DeveloperNetworkCard lang={lang} />
-        </div>
-      </section>
-
-      <section className="section alt" id="community">
+      <section className="section alt dev-community-section" id="community">
         <div className="wrap">
           <div className="forum-card">
             <div className="forum-head">
@@ -338,7 +333,7 @@ function DevelopersPage({ copy, lang }) {
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
