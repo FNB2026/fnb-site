@@ -5,11 +5,13 @@ import {
   Clock,
   Download,
   Home,
+  Layers,
   MessageSquarePlus,
   ShieldCheck,
   Terminal,
 } from "lucide-react";
 import { LiveExperienceStage } from "./LiveExperienceStage";
+import { ParadigmComparison } from "./ParadigmComparison";
 import { getArchitectureCopy } from "./ArchitectureDiagram";
 import { getDownloadGroups, detectMobilePlatform } from "./DownloadShowcase";
 import { DeveloperNetworkCard } from "./DeveloperNetworkCard";
@@ -18,6 +20,7 @@ import { SITE_COPY, routeHref } from "../site-content";
 
 const DOCK_ICONS = {
   home: Home,
+  features: Layers,
   ideas: BookOpen,
   developers: Terminal,
 };
@@ -205,53 +208,77 @@ function MobileHomeView({ copy, lang, onNavigate }) {
         <p className="m-lead">{copy.experience.mobileLead}</p>
 
         <LiveExperienceStage lang={lang} mobileOnly />
+      </section>
 
-        <div className="m-callout">
-          <p>{copy.downloads.devLinkHint}</p>
-          <a
-            className="m-btn m-btn-secondary"
-            href={routeHref("developers")}
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigate("developers");
-            }}
-          >
-            {copy.downloads.devLinkCta}
-          </a>
+      <section className="m-section is-surface" id="m-highlights">
+        <span className="overline">{copy.homeHighlights.overline}</span>
+        <h2>{copy.homeHighlights.title}</h2>
+        <p className="m-lead">{copy.homeHighlights.lead}</p>
+
+        <div className="m-stack">
+          {copy.homeHighlights.items.map((item) => (
+            <a
+              key={item.route}
+              className="m-hl-card"
+              href={routeHref(item.route)}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(item.route);
+              }}
+            >
+              <span className="home-hl-tag">{item.tag}</span>
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+              <span className="home-hl-cta">{item.cta}</span>
+            </a>
+          ))}
         </div>
       </section>
     </>
   );
 }
 
-function MobileIdeasView({ copy, lang }) {
+function MobileFeaturesView({ copy, lang, onNavigate }) {
   const [archTab, setArchTab] = useState("pillars");
   const arch = getArchitectureCopy(lang);
+  const feat = copy.features;
 
   return (
     <>
       <section className="m-page-head">
-        <span className="overline">{copy.ideas.overline}</span>
-        <h1>{copy.ideas.title}</h1>
-        <p>{copy.ideas.lead}</p>
+        <span className="overline">{feat.overline}</span>
+        <h1>{feat.title}</h1>
+        <p>{feat.lead}</p>
       </section>
 
-      <section className="m-section is-surface">
-        <h2>{copy.ideas.principlesTitle}</h2>
-        <div className="m-principles">
-          {copy.ideas.principles.map((item) => (
-            <div key={item.title} className="m-principle">
-              <strong>{item.title}</strong>
+      <section className="m-section is-surface" id="m-paradigm">
+        <span className="overline">{copy.comparison.overline}</span>
+        <h2>{copy.comparison.title}</h2>
+        <p className="m-lead">{copy.comparison.mobileLead || copy.comparison.lead}</p>
+
+        <ParadigmComparison copy={copy.comparison} mobile />
+      </section>
+
+      <section className="m-section" id="m-capabilities">
+        <span className="overline">{feat.capOverline}</span>
+        <h2>{feat.capTitle}</h2>
+        <p className="m-lead">{feat.capLead}</p>
+
+        <div className="m-stack">
+          {feat.capabilities.map((item) => (
+            <article key={item.num} className="m-cap-card">
+              <span className="cap-num">{item.num}</span>
+              <h4>{item.title}</h4>
               <p>{item.desc}</p>
-            </div>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="m-section">
-        <span className="overline">{copy.ideas.archOverline}</span>
-        <h2>{copy.ideas.archTitle}</h2>
-        <p className="m-lead">{copy.ideas.archLead}</p>
+      <section className="m-section is-surface" id="m-architecture">
+        <span className="overline">{feat.archOverline}</span>
+        <h2>{feat.archTitle}</h2>
+        <p className="m-lead">{feat.archLead}</p>
 
         <div className="m-segmented is-three" role="tablist" aria-label="Architecture tabs">
           <button
@@ -286,7 +313,7 @@ function MobileIdeasView({ copy, lang }) {
         {archTab === "pillars" && (
           <div className="m-stack">
             {arch.pillars.map(({ tag, title, desc, Icon }) => (
-              <article key={tag} className="m-card">
+              <article key={tag} className="m-card m-card-canvas">
                 <div className="m-card-top">
                   <span className="tile-label">{tag}</span>
                   <span className="arch-pillar-icon">
@@ -301,7 +328,7 @@ function MobileIdeasView({ copy, lang }) {
         )}
 
         {archTab === "landed" && (
-          <div className="m-card">
+          <div className="m-card m-card-canvas">
             <span className="milestone-pill is-pos">{arch.milestones[0].status}</span>
             <ul className="m-list">
               {arch.milestones[0].items.map((text) => (
@@ -312,7 +339,7 @@ function MobileIdeasView({ copy, lang }) {
         )}
 
         {archTab === "progress" && (
-          <div className="m-card">
+          <div className="m-card m-card-canvas">
             <span className="milestone-pill is-accent">{arch.milestones[1].status}</span>
             <ul className="m-list">
               {arch.milestones[1].items.map((text) => (
@@ -321,9 +348,95 @@ function MobileIdeasView({ copy, lang }) {
             </ul>
           </div>
         )}
+
+        {arch.federation ? (
+          <div className="m-fed-block" id="m-federation">
+            <div className="m-subhead">
+              <span className="overline">{arch.federation.overline}</span>
+              <h3>{arch.federation.title}</h3>
+              <p className="m-fed-lead">{arch.federation.lead}</p>
+            </div>
+            <div className="m-stack">
+              {arch.federation.layers.map(({ step, tag, title, desc, Icon }) => (
+                <article key={step} className="m-fed-card m-card-canvas">
+                  <div className="m-fed-top">
+                    <span className="fed-step">
+                      {step} · {tag}
+                    </span>
+                    <span className="fed-icon">
+                      <Icon size={14} strokeWidth={1.85} />
+                    </span>
+                  </div>
+                  <h4>{title}</h4>
+                  <p>{desc}</p>
+                </article>
+              ))}
+            </div>
+            <p className="m-fed-note">{arch.federation.note}</p>
+          </div>
+        ) : null}
+
+        <div className="m-callout">
+          <p>{feat.nextDesc}</p>
+          <a
+            className="m-btn m-btn-secondary"
+            href={routeHref("ideas")}
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate("ideas");
+            }}
+          >
+            {feat.nextCta}
+          </a>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function MobileIdeasView({ copy }) {
+  return (
+    <>
+      <section className="m-page-head">
+        <span className="overline">{copy.ideas.overline}</span>
+        <h1>{copy.ideas.title}</h1>
+        <p>{copy.ideas.lead}</p>
       </section>
 
-      <section className="m-section is-surface">
+      <section className="m-section is-surface" id="m-vision">
+        <h2>{copy.ideas.principlesTitle}</h2>
+        <div className="m-principles">
+          {copy.ideas.principles.map((item) => (
+            <div key={item.title} className="m-principle">
+              <strong>{item.title}</strong>
+              <p>{item.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="m-section" id="m-future">
+        <span className="overline">{copy.ideas.futureOverline}</span>
+        <h2>{copy.ideas.futureTitle}</h2>
+        <p className="m-lead">{copy.ideas.futureLead}</p>
+
+        <div className="m-stack">
+          {copy.ideas.futureHorizons.map((item) => (
+            <article key={item.stage} className="m-horizon-card">
+              <span className="horizon-stage">{item.stage}</span>
+              <h4>{item.title}</h4>
+              <p>{item.desc}</p>
+            </article>
+          ))}
+        </div>
+
+        <blockquote className="m-vision-quote">
+          <p>{copy.ideas.manifestoQuote}</p>
+          <cite>{copy.ideas.manifestoSource}</cite>
+        </blockquote>
+      </section>
+
+      <section className="m-section is-surface" id="m-articles">
         <span className="overline">{copy.ideas.articlesOverline}</span>
         <h2>{copy.ideas.articlesTitle}</h2>
         <p className="m-lead">{copy.ideas.articlesLead}</p>
@@ -505,7 +618,10 @@ export function MobileSite({ route, lang, onNavigate, onChangeLang }) {
         {route === "home" && (
           <MobileHomeView copy={copy} lang={lang} onNavigate={onNavigate} />
         )}
-        {route === "ideas" && <MobileIdeasView copy={copy} lang={lang} />}
+        {route === "features" && (
+          <MobileFeaturesView copy={copy} lang={lang} onNavigate={onNavigate} />
+        )}
+        {route === "ideas" && <MobileIdeasView copy={copy} />}
         {route === "developers" && <MobileDevelopersView copy={copy} lang={lang} />}
         {route === "ops-network" && <NetworkAdminPage lang={lang} />}
 

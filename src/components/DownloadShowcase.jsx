@@ -58,7 +58,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "ios",
           platform: "iPhone（iOS）",
           detail: "随手记录对话、原声、照片与地点，离线也能安心写，联网自动同步回家里节点。",
-          status: "真机自用验证中",
+          status: "TestFlight 内测验证中",
           actionLabel: "即将开放",
           Icon: Smartphone,
         },
@@ -66,7 +66,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "android",
           platform: "Android 手机",
           qrSrc: "/qr/android.svg",
-          detail: "完整的此刻画布、语音记忆与位置记录，支持多节点自动切流。",
+          detail: "完整的此刻画布、AI 智能相册、语音记忆与局域网自动发现，支持多节点自动切流。",
           status: "v1.0.4 可下载 · 更新于 2026-12-17",
           actions: [
             {
@@ -196,7 +196,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "ios",
           platform: "iPhone (iOS)",
           detail: "Capture chats, voice notes, photos, and places offline-first, syncing back to your home node.",
-          status: "In daily validation",
+          status: "TestFlight beta testing",
           actionLabel: "Coming soon",
           Icon: Smartphone,
         },
@@ -204,7 +204,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "android",
           platform: "Android",
           qrSrc: "/qr/android.svg",
-          detail: "Full Moment Canvas, voice memories, and location notes with automatic failover across nodes.",
+          detail: "Full Flow canvas, AI Photo Album, voice memories, and LAN auto-discovery with automatic failover across nodes.",
           status: "v1.0.4 Live · Updated 2026-12-17",
           actions: [
             {
@@ -645,7 +645,7 @@ export function DownloadShowcase({ lang = "zh" }) {
             >
               SHA256SUMS.txt ↗
             </a>
-            . iOS and tablet clients are still in real-device validation and widescreen
+            . iOS is in TestFlight beta validation and tablet layouts are in widescreen
             adaptation, not yet open to the public.
           </>
         ) : (
@@ -658,7 +658,7 @@ export function DownloadShowcase({ lang = "zh" }) {
             >
               SHA256SUMS.txt ↗
             </a>{" "}
-            核对安装包完整性；iOS 与平板客户端仍在真机验证与宽屏适配中，暂未对外开放。
+            核对安装包完整性；iOS 正在 TestFlight 内测验证，平板客户端仍在宽屏适配中，暂未对外开放。
           </>
         )}
       </p>

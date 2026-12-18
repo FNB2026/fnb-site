@@ -2,6 +2,7 @@ import React from "react";
 import { ArrowUpRight, MessageSquarePlus } from "lucide-react";
 import { HeroTopologyVisual } from "./HeroTopologyVisual";
 import { LiveExperienceStage } from "./LiveExperienceStage";
+import { ParadigmComparison } from "./ParadigmComparison";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { DownloadShowcase } from "./DownloadShowcase";
 import { DeveloperNetworkCard } from "./DeveloperNetworkCard";
@@ -54,13 +55,13 @@ function HomePage({ copy, lang, onNavigate }) {
               </a>
               <a
                 className="btn btn-secondary"
-                href={routeHref("ideas")}
+                href={routeHref("features")}
                 onClick={(e) => {
                   e.preventDefault();
-                  onNavigate("ideas");
+                  onNavigate("features");
                 }}
               >
-                {copy.hero.ideasCta}
+                {copy.hero.featuresCta}
               </a>
             </div>
             <p className="hero-fine">
@@ -131,11 +132,90 @@ function HomePage({ copy, lang, onNavigate }) {
           <LiveExperienceStage lang={lang} />
 
           <p className="concept">{copy.experience.concept}</p>
+        </div>
+      </section>
+
+      <section className="section alt is-compact-section" id="highlights">
+        <div className="wrap">
+          <span className="overline">{copy.homeHighlights.overline}</span>
+          <h2>{copy.homeHighlights.title}</h2>
+          <p className="section-lead">{copy.homeHighlights.lead}</p>
+
+          <div className="home-highlights-grid">
+            {copy.homeHighlights.items.map((item) => (
+              <a
+                key={item.route}
+                className="home-hl-card"
+                href={routeHref(item.route)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(item.route);
+                }}
+              >
+                <span className="home-hl-tag">{item.tag}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+                <span className="home-hl-cta">{item.cta}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function FeaturesPage({ copy, lang, onNavigate }) {
+  const feat = copy.features;
+  return (
+    <>
+      <section className="page-head">
+        <div className="wrap">
+          <span className="overline">{feat.overline}</span>
+          <h1>{feat.title}</h1>
+          <p className="section-lead">{feat.lead}</p>
+        </div>
+      </section>
+
+      <section className="section alt is-compact-section" id="paradigm">
+        <div className="wrap">
+          <span className="overline">{copy.comparison.overline}</span>
+          <h2>{copy.comparison.title}</h2>
+          <p className="section-lead">{copy.comparison.lead}</p>
+
+          <ParadigmComparison copy={copy.comparison} />
+        </div>
+      </section>
+
+      <section className="section is-compact-section" id="capabilities">
+        <div className="wrap">
+          <span className="overline">{feat.capOverline}</span>
+          <h2>{feat.capTitle}</h2>
+          <p className="section-lead">{feat.capLead}</p>
+
+          <div className="cap-grid">
+            {feat.capabilities.map((item) => (
+              <article key={item.num} className="cap-card">
+                <span className="cap-num">{item.num}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section alt" id="architecture">
+        <div className="wrap">
+          <span className="overline">{feat.archOverline}</span>
+          <h2>{feat.archTitle}</h2>
+          <p className="section-lead">{feat.archLead}</p>
+          <ArchitectureDiagram lang={lang} />
 
           <div className="cross-callout">
             <div>
-              <strong>{copy.experience.nextTitle}</strong>
-              <p>{copy.experience.nextDesc}</p>
+              <strong>{feat.nextTitle}</strong>
+              <p>{feat.nextDesc}</p>
             </div>
             <a
               className="btn btn-primary"
@@ -145,7 +225,7 @@ function HomePage({ copy, lang, onNavigate }) {
                 onNavigate("ideas");
               }}
             >
-              {copy.experience.nextCta}
+              {feat.nextCta}
             </a>
           </div>
         </div>
@@ -154,7 +234,7 @@ function HomePage({ copy, lang, onNavigate }) {
   );
 }
 
-function IdeasPage({ copy, lang }) {
+function IdeasPage({ copy }) {
   return (
     <>
       <section className="page-head">
@@ -184,12 +264,26 @@ function IdeasPage({ copy, lang }) {
         </div>
       </section>
 
-      <section className="section" id="architecture">
+      <section className="section is-compact-section" id="future">
         <div className="wrap">
-          <span className="overline">{copy.ideas.archOverline}</span>
-          <h2>{copy.ideas.archTitle}</h2>
-          <p className="section-lead">{copy.ideas.archLead}</p>
-          <ArchitectureDiagram lang={lang} />
+          <span className="overline">{copy.ideas.futureOverline}</span>
+          <h2>{copy.ideas.futureTitle}</h2>
+          <p className="section-lead">{copy.ideas.futureLead}</p>
+
+          <div className="horizon-grid">
+            {copy.ideas.futureHorizons.map((item) => (
+              <article key={item.stage} className="horizon-card">
+                <span className="horizon-stage">{item.stage}</span>
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </article>
+            ))}
+          </div>
+
+          <blockquote className="vision-quote">
+            <p>{copy.ideas.manifestoQuote}</p>
+            <cite>{copy.ideas.manifestoSource}</cite>
+          </blockquote>
         </div>
       </section>
 
@@ -393,7 +487,8 @@ export function DesktopSite({ route, lang, onNavigate, onChangeLang }) {
 
       <main id="main" tabIndex="-1">
         {route === "home" && <HomePage copy={copy} lang={lang} onNavigate={onNavigate} />}
-        {route === "ideas" && <IdeasPage copy={copy} lang={lang} />}
+        {route === "features" && <FeaturesPage copy={copy} lang={lang} onNavigate={onNavigate} />}
+        {route === "ideas" && <IdeasPage copy={copy} />}
         {route === "developers" && <DevelopersPage copy={copy} lang={lang} />}
         {route === "ops-network" && <NetworkAdminPage lang={lang} />}
       </main>
