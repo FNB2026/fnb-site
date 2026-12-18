@@ -67,7 +67,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platform: "Android 手机",
           qrSrc: "/qr/android.svg",
           detail: "完整的此刻画布、AI 智能相册、语音记忆与局域网自动发现，支持多节点自动切流。",
-          status: "v1.0.4 可下载 · 更新于 2026-12-17",
+          status: "v1.0.5 可下载 · 更新于 2026-12-18",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/android",
@@ -205,7 +205,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platform: "Android",
           qrSrc: "/qr/android.svg",
           detail: "Full Flow canvas, AI Photo Album, voice memories, and LAN auto-discovery with automatic failover across nodes.",
-          status: "v1.0.4 Live · Updated 2026-12-17",
+          status: "v1.0.5 Live · Updated 2026-12-18",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/android",
