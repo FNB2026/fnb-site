@@ -45,7 +45,7 @@ export function detectMobilePlatform() {
 }
 
 /** 服务端核心镜像版本：与 server-images-release 的 docker/<ver>/ 产物保持一致。 */
-const CORE_DOCKER_VERSION = "0.3.12";
+const CORE_DOCKER_VERSION = "0.3.13";
 
 const DOWNLOAD_GROUPS_BY_LANG = {
   zh: [
@@ -67,7 +67,8 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platform: "Android 手机",
           qrSrc: "/qr/android.svg",
           detail: "完整的此刻画布、AI 智能相册、语音记忆与局域网自动发现，支持多节点自动切流。",
-          status: "v1.0.5 可下载 · 更新于 2026-12-18",
+          size: "约 186.1 MB",
+          status: "v1.0.6 可下载 · 更新于 2026-12-19",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/android",
@@ -142,7 +143,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "docker",
           platform: "Docker / 无头主机",
           detail: "面向 Mac mini 无头服务器、Windows Server、Unraid、飞牛 / 群晖 / QNAP 等容器环境，无需桌面 GUI 壳；填好 .env 后 docker compose up -d 即可。",
-          status: `核心 v${CORE_DOCKER_VERSION} 可下载 · 更新于 2026-12-18`,
+          status: `核心 v${CORE_DOCKER_VERSION} 可下载 · 更新于 2026-12-19`,
           equalActions: true,
           installCommand: "ghcr.io/fnb2026/fnb-api:latest",
           installHint: "镜像地址（amd64 / arm64，可一键复制）",
@@ -205,7 +206,8 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platform: "Android",
           qrSrc: "/qr/android.svg",
           detail: "Full Flow canvas, AI Photo Album, voice memories, and LAN auto-discovery with automatic failover across nodes.",
-          status: "v1.0.5 Live · Updated 2026-12-18",
+          size: "~186.1 MB",
+          status: "v1.0.6 Live · Updated 2026-12-19",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/android",
@@ -280,7 +282,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "docker",
           platform: "Docker / Headless Host",
           detail: "For Mac mini headless servers, Windows Server, Unraid, Feiniu / Synology / QNAP container hosts. No desktop GUI required — fill in .env and run docker compose up -d.",
-          status: `Core v${CORE_DOCKER_VERSION} Live · Updated 2026-12-18`,
+          status: `Core v${CORE_DOCKER_VERSION} Live · Updated 2026-12-19`,
           equalActions: true,
           installCommand: "ghcr.io/fnb2026/fnb-api:latest",
           installHint: "Image reference (amd64 / arm64, click to copy)",
