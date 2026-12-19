@@ -284,6 +284,19 @@ export const SITE_COPY = {
       devLinkHint: "准备在 Linux / NAS 上自行部署，或接入本地大模型与语音转写？",
       devLinkCta: "查看开发者文档与部署指南 →",
     },
+    faq: {
+      overline: "FAQ · 常见问题",
+      title: "家庭主机升级与日常使用",
+      lead: "这里收录最常被问到的问题；更多排查说明可查看支持页与诊断指南。",
+      items: [
+        {
+          q: "为什么通过手机远程升级家庭主机有时需要几分钟？期间服务会中断吗？",
+          a: "升级前主机会先自动完成一次本地数据备份，再从官方发布源校验签名并拉取新版本，通常需要 2–5 分钟；如果当前家庭宽带较慢、网络存在 IPv6 回退等待或历史数据量较大，耗时可能达到 10 分钟左右，属于正常现象。备份与下载期间原有服务始终正常运行，仅在最后切换重启的十几秒会短暂离线；若切换或自检异常，主机会自动退回原版本，不会丢失数据。",
+        },
+      ],
+      supportCta: "查看技术支持与常见问题 →",
+      supportHref: "/support/",
+    },
     ideas: {
       overline: "IDEAS & VISION · 理念与愿景",
       title: "把关系、记忆和决定权，交还给人",
@@ -675,6 +688,19 @@ export const SITE_COPY = {
       ],
       devLinkHint: "Deploying on Linux / NAS with Docker, or attaching local Ollama / ASR compute?",
       devLinkCta: "Open Developer Docs & Guides →",
+    },
+    faq: {
+      overline: "FAQ",
+      title: "Home-host upgrades and everyday use",
+      lead: "Quick answers to the questions we hear most; find more troubleshooting notes on the support page and diagnostics guide.",
+      items: [
+        {
+          q: "Why can a remote home-host upgrade take several minutes, and will my service stay offline the whole time?",
+          a: "Before switching versions, your home host automatically creates a local data backup, verifies the official signature, and downloads the new release. This typically takes 2–5 minutes—or up to ~10 minutes on slower home networks, IPv6 fallback paths, or large archives—which is normal. Your existing service remains available throughout backup and download; downtime is limited to roughly 10–15 seconds during the final restart, and any failed health check automatically rolls back to the previous working version without data loss.",
+        },
+      ],
+      supportCta: "See support & troubleshooting →",
+      supportHref: "/support/",
     },
     ideas: {
       overline: "IDEAS & VISION",

@@ -234,6 +234,27 @@ function MobileHomeView({ copy, lang, onNavigate }) {
           ))}
         </div>
       </section>
+
+      {copy.faq ? (
+        <section className="m-section" id="m-faq">
+          <span className="overline">{copy.faq.overline}</span>
+          <h2>{copy.faq.title}</h2>
+          <p className="m-lead">{copy.faq.lead}</p>
+
+          <div className="m-stack">
+            {copy.faq.items.map((item) => (
+              <article key={item.q} className="m-faq-card">
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
+              </article>
+            ))}
+          </div>
+
+          <p className="m-faq-more">
+            <a href={copy.faq.supportHref}>{copy.faq.supportCta}</a>
+          </p>
+        </section>
+      ) : null}
     </>
   );
 }

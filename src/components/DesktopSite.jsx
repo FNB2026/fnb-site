@@ -161,6 +161,31 @@ function HomePage({ copy, lang, onNavigate }) {
           </div>
         </div>
       </section>
+
+      {copy.faq ? (
+        <section className="section" id="faq">
+          <div className="wrap">
+            <span className="overline">{copy.faq.overline}</span>
+            <h2>{copy.faq.title}</h2>
+            <p className="section-lead">{copy.faq.lead}</p>
+
+            <div className="read-list faq-list">
+              {copy.faq.items.map((item) => (
+                <article key={item.q} className="read-item faq-item">
+                  <div className="faq-main">
+                    <strong>{item.q}</strong>
+                    <p>{item.a}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <p className="faq-more">
+              <a href={copy.faq.supportHref}>{copy.faq.supportCta}</a>
+            </p>
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

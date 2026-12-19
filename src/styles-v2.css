@@ -2854,6 +2854,81 @@
   color: var(--muted);
 }
 
+/* ── Home FAQ ── */
+.faq-list {
+  margin-top: 28px;
+}
+
+.faq-item {
+  align-items: flex-start;
+  padding: 26px 8px;
+}
+
+.faq-item:hover {
+  background: transparent;
+  padding-inline: 8px;
+}
+
+.faq-main {
+  max-width: 860px;
+}
+
+.faq-item strong {
+  display: block;
+  font-size: 17px;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.faq-item p {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.82;
+  color: var(--ink-3);
+}
+
+.faq-more {
+  margin: 20px 0 0;
+  font-size: 14px;
+  font-weight: 660;
+}
+
+.faq-more a {
+  color: var(--accent);
+}
+
+.m-faq-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.m-faq-card h3 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.m-faq-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.72;
+  color: var(--muted);
+}
+
+.m-faq-more {
+  margin: 14px 0 0;
+  font-size: 13px;
+  font-weight: 660;
+}
+
+.m-faq-more a {
+  color: var(--accent);
+}
+
 @media (max-width: 980px) {
   .fed-grid,
   .home-highlights-grid,
