@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+
+  /* FNB App V2 「此刻画布」瓷白墨色设计令牌 */
+  --brand-bg: #F7F7F5;
+  --brand-surface: #FFFFFF;
+  --brand-surface-raised: #FAF9F7;
+  --brand-well: #F2F1EC;
+  --brand-text: #111315;
+  --brand-muted: #525860;
+  --brand-subtle: #7C828B;
+  --brand-line: #E6E5E0;
+  --brand-line-strong: #D6D4CC;
+  --brand-primary: #D9532F;
+  --brand-primary-strong: #BF4524;
+  --brand-secondary: #2B5B84;
+  --brand-ai: #5A4396;
+  --brand-positive: #236B4C;
+
+  --brand-glass: rgba(250, 249, 247, 0.9);
+  --brand-panel: #FFFFFF;
+  --brand-primary-soft: #FFF3EE;
+  --brand-secondary-soft: #EAF1F8;
+  --brand-selection: rgba(217, 83, 47, 0.16);
+
+  /* Legacy article aliases. Keep article HTML independent from theme naming. */
+  --bg: var(--brand-bg);
+  --bg2: var(--brand-surface);
+  --ink: var(--brand-text);
+  --muted: var(--brand-muted);
+  --rule: var(--brand-line);
+  --accent: var(--brand-primary);
+  --accent2: var(--brand-secondary);
+  --paper: var(--brand-panel);
+}
