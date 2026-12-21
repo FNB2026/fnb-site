@@ -293,6 +293,14 @@ export const SITE_COPY = {
           q: "为什么通过手机远程升级家庭主机有时需要几分钟？期间服务会中断吗？",
           a: "升级前主机会先自动完成一次本地数据备份，再从官方发布源校验签名并拉取新版本，通常需要 2–5 分钟；如果当前家庭宽带较慢、网络存在 IPv6 回退等待或历史数据量较大，耗时可能达到 10 分钟左右，属于正常现象。备份与下载期间原有服务始终正常运行，仅在最后切换重启的十几秒会短暂离线；若切换或自检异常，主机会自动退回原版本，不会丢失数据。",
         },
+        {
+          q: "FNB 和常用的笔记软件或个人知识库有什么区别？需要把笔记都搬过来吗？",
+          a: "不需要搬家，FNB 不是块级文档编辑器，也不会替代你顺手的外部笔记工具。笔记与个人知识库更适合沉淀行业资料、技术方案与深度写作，而 FNB 专注保存亲历的对话、语音、照片、关系与事件脉络。FNB 通过只读汇流接入外部知识库，坚持「原文只读、意义可编」：绝不修改你的原始文档，未确认的资料会收纳在独立的「知识库」视图中，不打扰日常记忆时间流；需要时你可以将其作为原始出处关联到具体事件脉络中，也可以把沉淀成熟的脉络以「单向新建文档、绝不覆盖」的方式导出回外部笔记工具继续排版。",
+        },
+        {
+          q: "外部 AI 助手接入 FNB 后，如何同时安全使用我的记忆与个人知识库？",
+          a: "你只需为外部 AI 助手配置 FNB 的统一授权接口，即可在一次查询中同时检索个人亲历记忆与已汇流的外部知识库，无需在多个工具间反复配置零散权限。所有访问均由你的个人主机充当统一权限管家，支持按只读作用域、排除标签、最高敏感级别、时间窗口与出站屏蔽词逐条把关，并记录脱敏审计日志；你可以随时在手机端一键吊销任意令牌。",
+        },
       ],
       supportCta: "查看技术支持与常见问题 →",
       supportHref: "/support/",
@@ -697,6 +705,14 @@ export const SITE_COPY = {
         {
           q: "Why can a remote home-host upgrade take several minutes, and will my service stay offline the whole time?",
           a: "Before switching versions, your home host automatically creates a local data backup, verifies the official signature, and downloads the new release. This typically takes 2–5 minutes—or up to ~10 minutes on slower home networks, IPv6 fallback paths, or large archives—which is normal. Your existing service remains available throughout backup and download; downtime is limited to roughly 10–15 seconds during the final restart, and any failed health check automatically rolls back to the previous working version without data loss.",
+        },
+        {
+          q: "How is FNB different from a note-taking app or personal knowledge base? Do I need to migrate my notes?",
+          a: "No migration is required. FNB is not a block-level document editor and does not replace your external note-taking tools. Personal knowledge bases excel at industry research, technical specs, and long-form writing, whereas FNB focuses on lived personal context—conversations, voice, photos, relationships, and event timelines. FNB ingests external knowledge bases read-only (immutable originals, editable meaning): it never overwrites your source notes, keeps unconfirmed reference entries in a dedicated Knowledge Base view separate from your personal timeline, lets you link notes as original references inside your memory threads, and exports mature summaries back as one-way new drafts without overwriting existing documents.",
+        },
+        {
+          q: "How do external AI assistants safely access both my personal memories and knowledge base through FNB?",
+          a: "Connect your external AI assistant to FNB once and it can query both your personal memories and ingested external knowledge bases in a single pass—no fragmented permissions across separate tools. Your personal host acts as the unified permission steward, enforcing read-only scopes, excluded tags, sensitivity ceilings, time windows, and outbound blocklists with redacted audit logs, and any token can be revoked instantly from your phone.",
         },
       ],
       supportCta: "See support & troubleshooting →",
