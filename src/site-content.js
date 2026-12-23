@@ -434,7 +434,7 @@ export const SITE_COPY = {
         },
         {
           num: "05",
-          title: "常见问题与诊断指南",
+          title: "故障诊断与排障手册",
           desc: "语音转写卡住与重试恢复、Worker 历史注册记录说明、本机容器与端口冲突、以及健康检查与隧道诊断。",
           href: `${FNB_OPEN_BASE}/blob/main/docs/guide/05-diagnostics.zh-CN.md`,
         },
