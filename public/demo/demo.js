@@ -370,7 +370,7 @@
         { kind: '触发', text: '整理新居入住前的搬家预算。' },
         { kind: '事实', text: '已留存 A 公司 4.2 米厢货基础报价（¥480）与 B 公司（¥520）。' },
       ],
-      gapNote: '证据不足（诚实留白）：原始记录中缺少 C 公司书面报价及拆装/楼层附加费条款。FNB 拒绝补全或猜测缺失金额，待补充原件后再继续推演。',
+      gapNote: '原始依据不足（诚实留白）：原始记录中缺少 C 公司书面报价及拆装/楼层附加费条款。FNB 拒绝补全或猜测缺失金额，待补充原件后再继续推演。',
     },
     'blk-old-note': {
       id: 'blk-old-note',
@@ -1772,7 +1772,7 @@
             <div class="spine-node">
               <div class="spine-kind">${esc(node.kind)}</div>
               <div class="spine-text">${esc(node.text)}</div>
-              ${node.roomId ? `<button type="button" class="spine-evidence" data-jump-room="${esc(node.roomId)}">回溯原始对话证据 ›</button>` : ''}
+              ${node.roomId ? `<button type="button" class="spine-evidence" data-jump-room="${esc(node.roomId)}">回溯原始对话出处 ›</button>` : ''}
             </div>
           `).join('')}
         </div>
@@ -1904,7 +1904,7 @@
           </div>
           <div class="leaf-row no-lead">
             <div class="leaf-body">
-              <div class="leaf-title">证据不足时保持诚实留白</div>
+              <div class="leaf-title">原始依据不足时保持诚实留白</div>
               <div class="leaf-sub">AI 提炼逻辑链绝不编造缺失数字或承诺，每一条结论都可回溯原对话。</div>
             </div>
           </div>
