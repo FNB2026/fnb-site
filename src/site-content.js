@@ -301,6 +301,10 @@ export const SITE_COPY = {
           q: "外部 AI 助手接入 FNB 后，如何同时安全使用我的记忆与个人知识库？",
           a: "你只需为外部 AI 助手配置 FNB 的统一授权接口，即可在一次查询中同时检索个人亲历记忆与已汇流的外部知识库，无需在多个工具间反复配置零散权限。所有访问均由你的个人主机充当统一权限管家，支持按只读作用域、排除标签、最高敏感级别、时间窗口与出站屏蔽词逐条把关，并记录脱敏审计日志；你可以随时在手机端一键吊销任意令牌。",
         },
+        {
+          q: "把家里电脑或旧手机做成 24 小时节点，会不会被偷偷拿去跑 PCDN、挖矿，或变成公共算力池？",
+          a: "绝对不会。FNB 在架构层面写死了三条硬红线——反 PCDN、反挖矿、反开放式公共算力池与公共中继：第一，反 PCDN：节点不会接入任何公开做种网络或变卖你的家庭上行宽带；可选的亲友圈安装包互助分发仅限经官方签名的正式版本，且带严格容量与限速上限，随时可一键关闭，绝不会在公网分发大模型或陌生人文件。第二，反挖矿：FNB 不发币、不挖矿，也不会消耗你家里设备的电量与硬盘去做全网共识或收益挂机。第三，反开放式公共算力池与公共中继：你的家庭主机、电脑算力与旧手机节点只为你自己和明确授权的亲友圈服务，绝不向陌生人开放算力共享、明文推理或公共流量中继。",
+        },
       ],
       supportCta: "查看技术支持与常见问题 →",
       supportHref: "/support/",
@@ -713,6 +717,10 @@ export const SITE_COPY = {
         {
           q: "How do external AI assistants safely access both my personal memories and knowledge base through FNB?",
           a: "Connect your external AI assistant to FNB once and it can query both your personal memories and ingested external knowledge bases in a single pass—no fragmented permissions across separate tools. Your personal host acts as the unified permission steward, enforcing read-only scopes, excluded tags, sensitivity ceilings, time windows, and outbound blocklists with redacted audit logs, and any token can be revoked instantly from your phone.",
+        },
+        {
+          q: "Will my home computer or spare-phone node ever be used for PCDN, crypto mining, or an open public compute pool?",
+          a: "Never. FNB enforces three hard architectural boundaries—no PCDN, no mining, and no open public compute or relay pools. First, no PCDN: your node never joins public seeding networks or resells your home upload bandwidth; optional peer-assisted package delivery is strictly limited to officially signed releases among trusted peers, with strict storage and bandwidth caps and an instant off switch. Second, no mining: FNB has no token, never mines cryptocurrency, and never burns your hardware on yield schemes or global consensus. Third, no open public compute or relay pools: your home host, attached local compute, and spare-phone node serve only you and your explicitly authorized close circle—never strangers' inference jobs or open public traffic relays.",
         },
       ],
       supportCta: "See support & troubleshooting →",
