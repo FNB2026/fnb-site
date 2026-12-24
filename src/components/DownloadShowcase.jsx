@@ -106,8 +106,8 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "macos",
           platform: "Mac（macOS）",
           detail: "FNB 桌面节点 · 支持 Apple Silicon 与 Intel，可同时作为本地语音转写与整理算力。",
-          size: "约 57.2 MB",
-          status: "v0.3.13 可下载 · 更新于 2026-12-24",
+          size: "约 62.0 MB",
+          status: "v0.3.14 可下载 · 更新于 2026-12-25",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/macos",
@@ -121,8 +121,8 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "windows",
           platform: "Windows",
           detail: "FNB 桌面节点 · Windows 10 / 11 图形化安装与后台常驻，默认内置免 Docker 本地引擎（SQLite + 本地存储），高级模式可选 Docker Compose。",
-          size: "约 28.5 MB",
-          status: "v0.3.13 可下载 · 更新于 2026-12-24",
+          size: "约 30.7 MB",
+          status: "v0.3.14 可下载 · 更新于 2026-12-25",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/windows",
@@ -174,8 +174,8 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "linux",
           platform: "Linux",
           detail: "CLI 引导工具 · 自动生成并管理节点容器（需本机 Docker / Container Station）。",
-          size: "约 12.9 MB",
-          status: "v0.3.13 可下载 · 更新于 2026-12-24",
+          size: "约 13.4 MB",
+          status: "v0.3.14 可下载 · 更新于 2026-12-25",
           equalActions: true,
           installCommand: "curl -fsSL https://www.fnbapp.net/dl/latest/install.sh | sh",
           installHint: "终端一键安装（自动识别 amd64 / arm64）",
@@ -253,8 +253,8 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "macos",
           platform: "macOS",
           detail: "FNB Desktop Node for Apple Silicon & Intel — runs your local node and optional local AI compute.",
-          size: "~57.2 MB",
-          status: "v0.3.13 Live · Updated 2026-12-24",
+          size: "~62.0 MB",
+          status: "v0.3.14 Live · Updated 2026-12-25",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/macos",
@@ -268,8 +268,8 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "windows",
           platform: "Windows",
           detail: "FNB Desktop Node for Windows 10 / 11 with guided setup and background service. Ships with a built-in Docker-free engine (SQLite + local storage); Docker Compose is optional in advanced mode.",
-          size: "~28.5 MB",
-          status: "v0.3.13 Live · Updated 2026-12-24",
+          size: "~30.7 MB",
+          status: "v0.3.14 Live · Updated 2026-12-25",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/windows",
@@ -321,8 +321,8 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "linux",
           platform: "Linux",
           detail: "CLI bootstrap tool · generates and manages node containers (requires local Docker / Container Station).",
-          size: "~12.9 MB",
-          status: "v0.3.13 Live · Updated 2026-12-24",
+          size: "~13.4 MB",
+          status: "v0.3.14 Live · Updated 2026-12-25",
           equalActions: true,
           installCommand: "curl -fsSL https://www.fnbapp.net/dl/latest/install.sh | sh",
           installHint: "One-line install (auto-detects amd64 / arm64)",
@@ -350,30 +350,30 @@ const RECOMMEND_COPY = {
     badge: "当前设备推荐",
     macos: {
       title: "已识别你正在使用 macOS",
-      desc: "推荐直接下载 FNB 桌面节点 v0.3.13（支持 Apple Silicon 与 Intel）",
+      desc: "推荐直接下载 FNB 桌面节点 v0.3.14（支持 Apple Silicon 与 Intel）",
     },
     windows: {
       title: "已识别你正在使用 Windows",
-      desc: "推荐直接下载 FNB 桌面节点 v0.3.13 图形化安装包（支持 Windows 10 / 11）",
+      desc: "推荐直接下载 FNB 桌面节点 v0.3.14 图形化安装包（支持 Windows 10 / 11）",
     },
     linux: {
       title: "已识别你正在使用 Linux",
-      desc: "选择 amd64 或 arm64 安装包，或直接使用下方命令一键安装（v0.3.13）",
+      desc: "选择 amd64 或 arm64 安装包，或直接使用下方命令一键安装（v0.3.14）",
     },
   },
   en: {
     badge: "Recommended for you",
     macos: {
       title: "Detected macOS on this computer",
-      desc: "Recommended: FNB Desktop Node v0.3.13 (.dmg for Apple Silicon & Intel)",
+      desc: "Recommended: FNB Desktop Node v0.3.14 (.dmg for Apple Silicon & Intel)",
     },
     windows: {
       title: "Detected Windows on this computer",
-      desc: "Recommended: FNB Desktop Node v0.3.13 installer (.exe for Windows 10 / 11)",
+      desc: "Recommended: FNB Desktop Node v0.3.14 installer (.exe for Windows 10 / 11)",
     },
     linux: {
       title: "Detected Linux on this computer",
-      desc: "Choose amd64 or arm64 below, or use the one-line install command (v0.3.13)",
+      desc: "Choose amd64 or arm64 below, or use the one-line install command (v0.3.14)",
     },
   },
 };
