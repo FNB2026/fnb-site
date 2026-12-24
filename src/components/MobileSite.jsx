@@ -111,8 +111,8 @@ function MobileHomeView({ copy, lang, onNavigate }) {
         {isAndroid ? (
           <p className="m-hero-device">
             {lang === "en"
-              ? "Android detected · v1.0.10 release build, tap to install directly."
-              : "已识别 Android 手机 · v1.0.10 正式包，点击即可下载安装。"}
+              ? "Android detected · v1.0.12 release build, tap to install directly."
+              : "已识别 Android 手机 · v1.0.12 正式包，点击即可下载安装。"}
           </p>
         ) : null}
 
@@ -140,7 +140,7 @@ function MobileHomeView({ copy, lang, onNavigate }) {
             onClick={() => setDownloadTab("desktop")}
           >
             <span className="m-live-dot" aria-hidden="true" />
-            {lang === "en" ? "Desktop v0.3.11" : "桌面端 v0.3.11"}
+            {lang === "en" ? "Desktop v0.3.13" : "桌面端 v0.3.13"}
           </button>
           <button
             type="button"
