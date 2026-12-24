@@ -1102,8 +1102,84 @@
 .download-card-foot.is-split .download-btn {
   justify-content: center;
   width: 100%;
+  min-width: 0;
   padding-inline: 10px;
   white-space: nowrap;
+}
+
+.download-btn svg,
+.google-play-icon {
+  flex: 0 0 auto;
+}
+
+.google-play-icon {
+  display: block;
+}
+
+.download-btn.is-live.is-play {
+  border-color: var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.download-btn.is-live.is-play:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.download-card-foot.is-split.has-qr {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.download-card-foot.is-split.has-qr .download-qr {
+  margin-left: 0;
+  align-self: center;
+}
+
+@media (max-width: 1215px) {
+  .download-card-foot.is-split.has-qr {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .download-card-foot.is-split.has-qr .download-qr {
+    grid-column: 1 / -1;
+    justify-self: end;
+  }
+}
+
+@media (min-width: 981px) and (max-width: 1080px), (max-width: 359px) {
+  .download-card-foot.is-split .download-btn {
+    padding-inline: 6px;
+    gap: 4px;
+    font-size: 11px;
+  }
+}
+
+.m-play-link {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.2;
+  transition: border-color 0.16s, color 0.16s, background 0.16s;
+}
+
+.m-play-link:hover {
+  border-color: var(--ink);
+  background: var(--surface-alt);
+  color: var(--ink);
 }
 
 /* ── Compact 2x2 Principles Grid (Ideas Page) ──────────────────────────── */

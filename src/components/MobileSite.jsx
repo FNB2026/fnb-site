@@ -14,6 +14,7 @@ import { LiveExperienceStage } from "./LiveExperienceStage";
 import { ParadigmComparison } from "./ParadigmComparison";
 import { getArchitectureCopy } from "./ArchitectureDiagram";
 import { getDownloadGroups, detectMobilePlatform } from "./DownloadShowcase";
+import { GooglePlayIcon } from "./StoreIcons";
 import { DeveloperNetworkCard } from "./DeveloperNetworkCard";
 import { NetworkAdminPage } from "./NetworkAdminPage";
 import { SITE_COPY, routeHref } from "../site-content";
@@ -96,10 +97,22 @@ function MobileHomeView({ copy, lang, onNavigate }) {
         </div>
 
         {isAndroid ? (
+          <a
+            className="m-play-link"
+            href="https://play.google.com/store/apps/details?id=net.fnbapp.mobile"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <GooglePlayIcon size={14} />
+            <span>{lang === "en" ? "Get on Google Play" : "Google Play 获取"}</span>
+          </a>
+        ) : null}
+
+        {isAndroid ? (
           <p className="m-hero-device">
             {lang === "en"
-              ? "Android detected · v1.0.9 release build, tap to install directly."
-              : "已识别 Android 手机 · v1.0.9 正式包，点击即可下载安装。"}
+              ? "Android detected · v1.0.10 release build, tap to install directly."
+              : "已识别 Android 手机 · v1.0.10 正式包，点击即可下载安装。"}
           </p>
         ) : null}
 
@@ -127,7 +140,7 @@ function MobileHomeView({ copy, lang, onNavigate }) {
             onClick={() => setDownloadTab("desktop")}
           >
             <span className="m-live-dot" aria-hidden="true" />
-            {lang === "en" ? "Desktop v0.3.10" : "桌面端 v0.3.10"}
+            {lang === "en" ? "Desktop v0.3.11" : "桌面端 v0.3.11"}
           </button>
           <button
             type="button"
@@ -154,9 +167,19 @@ function MobileHomeView({ copy, lang, onNavigate }) {
                 <p>{detail}</p>
                 <div className={`download-card-foot${equalActions ? " is-split" : ""}`}>
                   {actions ? (
-                    actions.map(({ href, label, variant }) => (
-                      <a key={href} className={`download-btn ${variant}`} href={href}>
-                        <Download size={13} />
+                    actions.map(({ href, label, variant, external, icon }) => (
+                      <a
+                        key={href}
+                        className={`download-btn ${variant}`}
+                        href={href}
+                        target={external ? "_blank" : undefined}
+                        rel={external ? "noopener noreferrer" : undefined}
+                      >
+                        {icon === "google-play" ? (
+                          <GooglePlayIcon size={14} />
+                        ) : (
+                          <Download size={13} />
+                        )}
                         <span>{label}</span>
                       </a>
                     ))
