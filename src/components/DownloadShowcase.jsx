@@ -137,8 +137,8 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platform: "旧手机节点（仅Android）",
           qrSrc: "/qr/pocket.svg",
           detail: "FNB 节点（旧手机版）· 把抽屉里的闲置安卓手机插上电，就是 24 小时私人节点，横放桌上是安静的桌面时钟与家庭相框。",
-          size: "约 26.2 MB",
-          status: "v0.3.13 可下载 · 更新于 2026-12-24",
+          size: "约 28.0 MB",
+          status: "v0.3.14 可下载 · 更新于 2026-12-24",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/pocket",
@@ -284,8 +284,8 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platform: "Pocket Node (Android only)",
           qrSrc: "/qr/pocket.svg",
           detail: "Turn a spare Android phone into a silent 24/7 personal node that doubles as a calm desk clock and photo frame.",
-          size: "~26.2 MB",
-          status: "v0.3.13 Live · Updated 2026-12-24",
+          size: "~28.0 MB",
+          status: "v0.3.14 Live · Updated 2026-12-24",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/pocket",
