@@ -46,7 +46,7 @@ export function detectMobilePlatform() {
 }
 
 /** 服务端核心镜像版本：与 server-images-release 的 docker/<ver>/ 产物保持一致。 */
-const CORE_DOCKER_VERSION = "0.3.23";
+const CORE_DOCKER_VERSION = "0.3.24";
 
 const DOWNLOAD_GROUPS_BY_LANG = {
   zh: [
@@ -83,7 +83,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           ],
           detail: "完整的此刻画布、AI 智能相册、语音记忆与局域网自动发现，支持多节点自动切流。",
           size: "约 186.5 MB",
-          status: "v1.0.12 可下载 · 更新于 2026-12-24",
+          status: "v1.0.13 可下载 · 更新于 2026-12-25",
           equalActions: true,
           actions: [
             {
@@ -121,7 +121,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platform: "Mac（macOS）",
           detail: "FNB 桌面节点 · 支持 Apple Silicon 与 Intel，可同时作为本地语音转写与整理算力。",
           size: "约 62.0 MB",
-          status: "v0.3.15 可下载 · 更新于 2026-12-25",
+          status: "v0.3.16 可下载 · 更新于 2026-12-25",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/macos",
@@ -136,7 +136,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platform: "Windows",
           detail: "FNB 桌面节点 · Windows 10 / 11 图形化安装与后台常驻，默认内置免 Docker 本地引擎（SQLite + 本地存储），高级模式可选 Docker Compose。",
           size: "约 30.7 MB",
-          status: "v0.3.15 可下载 · 更新于 2026-12-25",
+          status: "v0.3.16 可下载 · 更新于 2026-12-25",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/windows",
@@ -152,7 +152,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           qrSrc: "/qr/pocket.svg",
           detail: "FNB 节点（旧手机版）· 把抽屉里的闲置安卓手机插上电，就是 24 小时私人节点，横放桌上是安静的桌面时钟与家庭相框。",
           size: "约 28.0 MB",
-          status: "v0.3.14 可下载 · 更新于 2026-12-24",
+          status: "v0.3.15 可下载 · 更新于 2026-12-25",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/pocket",
@@ -189,7 +189,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platform: "Linux",
           detail: "CLI 引导工具 · 自动生成并管理节点容器（需本机 Docker / Container Station）。",
           size: "约 13.4 MB",
-          status: "v0.3.15 可下载 · 更新于 2026-12-25",
+          status: "v0.3.16 可下载 · 更新于 2026-12-25",
           equalActions: true,
           installCommand: "curl -fsSL https://www.fnbapp.net/dl/latest/install.sh | sh",
           installHint: "终端一键安装（自动识别 amd64 / arm64）",
@@ -244,7 +244,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           ],
           detail: "Full Flow canvas, AI Photo Album, voice memories, and LAN auto-discovery with automatic failover across nodes.",
           size: "~186.5 MB",
-          status: "v1.0.12 Live · Updated 2026-12-24",
+          status: "v1.0.13 Live · Updated 2026-12-25",
           equalActions: true,
           actions: [
             {
@@ -282,7 +282,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platform: "macOS",
           detail: "FNB Desktop Node for Apple Silicon & Intel — runs your local node and optional local AI compute.",
           size: "~62.0 MB",
-          status: "v0.3.15 Live · Updated 2026-12-25",
+          status: "v0.3.16 Live · Updated 2026-12-25",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/macos",
@@ -297,7 +297,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platform: "Windows",
           detail: "FNB Desktop Node for Windows 10 / 11 with guided setup and background service. Ships with a built-in Docker-free engine (SQLite + local storage); Docker Compose is optional in advanced mode.",
           size: "~30.7 MB",
-          status: "v0.3.15 Live · Updated 2026-12-25",
+          status: "v0.3.16 Live · Updated 2026-12-25",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/windows",
@@ -313,7 +313,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           qrSrc: "/qr/pocket.svg",
           detail: "Turn a spare Android phone into a silent 24/7 personal node that doubles as a calm desk clock and photo frame.",
           size: "~28.0 MB",
-          status: "v0.3.14 Live · Updated 2026-12-24",
+          status: "v0.3.15 Live · Updated 2026-12-25",
           actions: [
             {
               href: "https://www.fnbapp.net/dl/latest/pocket",
@@ -350,7 +350,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platform: "Linux",
           detail: "CLI bootstrap tool · generates and manages node containers (requires local Docker / Container Station).",
           size: "~13.4 MB",
-          status: "v0.3.15 Live · Updated 2026-12-25",
+          status: "v0.3.16 Live · Updated 2026-12-25",
           equalActions: true,
           installCommand: "curl -fsSL https://www.fnbapp.net/dl/latest/install.sh | sh",
           installHint: "One-line install (auto-detects amd64 / arm64)",
@@ -378,30 +378,30 @@ const RECOMMEND_COPY = {
     badge: "当前设备推荐",
     macos: {
       title: "已识别你正在使用 macOS",
-      desc: "推荐直接下载 FNB 桌面节点 v0.3.15（支持 Apple Silicon 与 Intel）",
+      desc: "推荐直接下载 FNB 桌面节点 v0.3.16（支持 Apple Silicon 与 Intel）",
     },
     windows: {
       title: "已识别你正在使用 Windows",
-      desc: "推荐直接下载 FNB 桌面节点 v0.3.15 图形化安装包（支持 Windows 10 / 11）",
+      desc: "推荐直接下载 FNB 桌面节点 v0.3.16 图形化安装包（支持 Windows 10 / 11）",
     },
     linux: {
       title: "已识别你正在使用 Linux",
-      desc: "选择 amd64 或 arm64 安装包，或直接使用下方命令一键安装（v0.3.15）",
+      desc: "选择 amd64 或 arm64 安装包，或直接使用下方命令一键安装（v0.3.16）",
     },
   },
   en: {
     badge: "Recommended for you",
     macos: {
       title: "Detected macOS on this computer",
-      desc: "Recommended: FNB Desktop Node v0.3.15 (.dmg for Apple Silicon & Intel)",
+      desc: "Recommended: FNB Desktop Node v0.3.16 (.dmg for Apple Silicon & Intel)",
     },
     windows: {
       title: "Detected Windows on this computer",
-      desc: "Recommended: FNB Desktop Node v0.3.15 installer (.exe for Windows 10 / 11)",
+      desc: "Recommended: FNB Desktop Node v0.3.16 installer (.exe for Windows 10 / 11)",
     },
     linux: {
       title: "Detected Linux on this computer",
-      desc: "Choose amd64 or arm64 below, or use the one-line install command (v0.3.15)",
+      desc: "Choose amd64 or arm64 below, or use the one-line install command (v0.3.16)",
     },
   },
 };
