@@ -46,7 +46,7 @@ export function detectMobilePlatform() {
 }
 
 /** 服务端核心镜像版本：与 server-images-release 的 docker/<ver>/ 产物保持一致。 */
-const CORE_DOCKER_VERSION = "0.3.22";
+const CORE_DOCKER_VERSION = "0.3.23";
 
 const DOWNLOAD_GROUPS_BY_LANG = {
   zh: [
@@ -67,6 +67,20 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "android",
           platform: "Android 手机",
           qrSrc: "/qr/android.svg",
+          qrItems: [
+            {
+              key: "apk",
+              src: "/qr/android.svg",
+              title: "APK 直装",
+              hint: "手机浏览器扫码下载",
+            },
+            {
+              key: "play",
+              src: "/qr/google-play.svg",
+              title: "Google Play",
+              hint: "扫码直达应用商店",
+            },
+          ],
           detail: "完整的此刻画布、AI 智能相册、语音记忆与局域网自动发现，支持多节点自动切流。",
           size: "约 186.5 MB",
           status: "v1.0.12 可下载 · 更新于 2026-12-24",
@@ -152,7 +166,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "docker",
           platform: "Docker / 无头主机",
           detail: "面向 Mac mini 无头服务器、Windows Server、Unraid、飞牛 / 群晖 / QNAP 等容器环境，无需桌面 GUI 壳；填好 .env 后 docker compose up -d 即可。",
-          status: `核心 v${CORE_DOCKER_VERSION} 可下载 · 更新于 2026-12-24`,
+          status: `核心 v${CORE_DOCKER_VERSION} 可下载 · 更新于 2026-12-25`,
           equalActions: true,
           installCommand: "ghcr.io/fnb2026/fnb-api:latest",
           installHint: "镜像地址（amd64 / arm64，可一键复制）",
@@ -213,7 +227,21 @@ const DOWNLOAD_GROUPS_BY_LANG = {
         {
           platformId: "android",
           platform: "Android",
-          qrSrc: "/qr/android.svg",
+          qrSrc: "/qr/google-play.svg",
+          qrItems: [
+            {
+              key: "play",
+              src: "/qr/google-play.svg",
+              title: "Google Play",
+              hint: "Open in Play Store",
+            },
+            {
+              key: "apk",
+              src: "/qr/android.svg",
+              title: "Direct APK",
+              hint: "Scan with browser",
+            },
+          ],
           detail: "Full Flow canvas, AI Photo Album, voice memories, and LAN auto-discovery with automatic failover across nodes.",
           size: "~186.5 MB",
           status: "v1.0.12 Live · Updated 2026-12-24",
@@ -299,7 +327,7 @@ const DOWNLOAD_GROUPS_BY_LANG = {
           platformId: "docker",
           platform: "Docker / Headless Host",
           detail: "For Mac mini headless servers, Windows Server, Unraid, Feiniu / Synology / QNAP container hosts. No desktop GUI required — fill in .env and run docker compose up -d.",
-          status: `Core v${CORE_DOCKER_VERSION} Live · Updated 2026-12-24`,
+          status: `Core v${CORE_DOCKER_VERSION} Live · Updated 2026-12-25`,
           equalActions: true,
           installCommand: "ghcr.io/fnb2026/fnb-api:latest",
           installHint: "Image reference (amd64 / arm64, click to copy)",
@@ -415,13 +443,14 @@ const QR_POPOVER_COPY = {
   },
 };
 
-function DownloadQrTrigger({ id, src, copy }) {
+function DownloadQrTrigger({ id, src, items, copy }) {
   const [pinned, setPinned] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [keyboardFocus, setKeyboardFocus] = useState(false);
   const rootRef = useRef(null);
   const triggerRef = useRef(null);
   const isOpen = pinned || hovered || keyboardFocus;
+  const isDual = Array.isArray(items) && items.length > 1;
 
   useEffect(() => {
     if (!pinned) return undefined;
@@ -458,7 +487,7 @@ function DownloadQrTrigger({ id, src, copy }) {
 
   return (
     <div
-      className={`download-qr${isOpen ? " is-open" : ""}${pinned ? " is-pinned" : ""}`}
+      className={`download-qr${isOpen ? " is-open" : ""}${pinned ? " is-pinned" : ""}${isDual ? " is-dual" : ""}`}
       ref={rootRef}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -478,10 +507,36 @@ function DownloadQrTrigger({ id, src, copy }) {
       >
         <img src={src} alt="" width="26" height="26" decoding="async" />
       </button>
-      <div className="download-qr-pop" id={`qr-popover-${id}`} role="dialog" aria-label={copy.title}>
-        <img className="download-qr-image" src={src} alt={copy.title} width="160" height="160" decoding="async" />
-        <strong>{copy.title}</strong>
-        <span className="download-qr-hint">{copy.hint}</span>
+      <div
+        className={`download-qr-pop${isDual ? " is-dual" : ""}`}
+        id={`qr-popover-${id}`}
+        role="dialog"
+        aria-label={copy.title}
+      >
+        {isDual ? (
+          <div className="download-qr-dual">
+            {items.map((item) => (
+              <div key={item.key} className="download-qr-col">
+                <img
+                  className="download-qr-image is-compact"
+                  src={item.src}
+                  alt={item.title}
+                  width="136"
+                  height="136"
+                  decoding="async"
+                />
+                <strong>{item.title}</strong>
+                <span className="download-qr-hint">{item.hint}</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <>
+            <img className="download-qr-image" src={src} alt={copy.title} width="160" height="160" decoding="async" />
+            <strong>{copy.title}</strong>
+            <span className="download-qr-hint">{copy.hint}</span>
+          </>
+        )}
       </div>
     </div>
   );
@@ -575,6 +630,7 @@ export function DownloadShowcase({ lang = "zh" }) {
                 installCommand,
                 installHint,
                 qrSrc,
+                qrItems,
                 Icon,
               }) => {
                 const isRecommended = detectedOS && platformId === detectedOS;
@@ -630,6 +686,7 @@ export function DownloadShowcase({ lang = "zh" }) {
                         <DownloadQrTrigger
                           id={platformId}
                           src={qrSrc}
+                          items={qrItems}
                           copy={qrCopy[platformId]}
                         />
                       ) : null}
