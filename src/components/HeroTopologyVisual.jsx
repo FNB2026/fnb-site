@@ -1,40 +1,8 @@
 import React from "react";
+import { getSiteCopy } from "../site-content";
 
-const TOPO_COPY = {
-  zh: {
-    aria: "FNB 本地优先与关系拓扑示意图：以人为中心，连接生活记录、亲疏关系、本机算力与多设备加密备份",
-    centerSub: "人本中心",
-    tlOver: "MOMENT → MEMORY",
-    tlTitle: "生活记录与记忆沉淀",
-    trOver: "RELATIONSHIPS",
-    trTitle: "亲疏边界由你决定",
-    blOver: "LOCAL COMPUTE",
-    blTitle: "Mac / Windows 本机算力",
-    brOver: "LOCAL-FIRST",
-    brTitle: "多设备加密互备",
-    foot1: "LOCAL-FIRST",
-    foot2: "HUMAN-CENTERED",
-    foot3: "END-TO-END ENCRYPTED",
-  },
-  en: {
-    aria: "FNB local-first relationship topology: human-centered core connecting daily moments, relationship boundaries, local compute, and encrypted multi-device sync",
-    centerSub: "HUMAN CORE",
-    tlOver: "MOMENT → MEMORY",
-    tlTitle: "Daily life to lasting memory",
-    trOver: "RELATIONSHIPS",
-    trTitle: "Boundaries set by you",
-    blOver: "LOCAL COMPUTE",
-    blTitle: "Mac / Windows local AI",
-    brOver: "LOCAL-FIRST",
-    brTitle: "Encrypted home backup",
-    foot1: "LOCAL-FIRST",
-    foot2: "HUMAN-CENTERED",
-    foot3: "END-TO-END ENCRYPTED",
-  },
-};
-
-export function HeroTopologyVisual({ lang = "zh" }) {
-  const c = TOPO_COPY[lang] || TOPO_COPY.zh;
+export function HeroTopologyVisual({ lang = "zh-Hans" }) {
+  const c = getSiteCopy(lang).heroTopology;
 
   return (
     <div className="topology-panel" role="img" aria-label={c.aria}>

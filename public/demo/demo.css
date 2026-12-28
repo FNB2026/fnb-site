@@ -109,7 +109,8 @@ body {
   height: 100%;
   background: var(--stage-bg);
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-family: var(--demo-font-sans, -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif);
+  line-height: var(--demo-line-height, 1.5);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
 }
@@ -462,11 +463,11 @@ button {
 
 .avatar-cluster .avatar {
   border: 1.5px solid var(--surface);
-  margin-left: -8px;
+  margin-inline-start: -8px;
 }
 
 .avatar-cluster .avatar:first-child {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 
 .status-dot {
@@ -538,7 +539,7 @@ button {
   content: "";
   position: absolute;
   top: 2px;
-  left: 2px;
+  inset-inline-start: 2px;
   width: 16px;
   height: 16px;
   border-radius: 50%;
@@ -577,7 +578,7 @@ button {
   align-items: center;
   gap: 11px;
   padding: 11px 13px;
-  text-align: left;
+  text-align: start;
   position: relative;
   transition: background 0.12s ease;
 }
@@ -586,14 +587,14 @@ button {
   content: "";
   position: absolute;
   top: 0;
-  left: 54px;
-  right: 13px;
+  inset-inline-start: 54px;
+  inset-inline-end: 13px;
   height: 1px;
   background: var(--hairline);
 }
 
 .leaf-row.no-lead + .leaf-row.no-lead::before {
-  left: 13px;
+  inset-inline-start: 13px;
 }
 
 .leaf-row:active {
@@ -735,7 +736,7 @@ button {
   gap: 9px;
   padding: 7px 6px;
   border-radius: 10px;
-  text-align: left;
+  text-align: start;
 }
 
 .search-hit:active {
@@ -845,7 +846,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  text-align: left;
+  text-align: start;
   position: relative;
   transition: background 0.12s ease, transform 0.12s ease;
 }
@@ -855,7 +856,7 @@ button {
 }
 
 .tile-card.important {
-  border-left: 3px solid var(--accent);
+  border-inline-start: 3px solid var(--accent);
 }
 
 .tile-head {
@@ -972,8 +973,8 @@ button {
 }
 
 .trail-list {
-  border-left: 2px solid var(--hairline-strong);
-  padding-left: 9px;
+  border-inline-start: 2px solid var(--hairline-strong);
+  padding-inline-start: 9px;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -1125,7 +1126,7 @@ button {
 .copresent-label {
   font-size: 11px;
   color: var(--faint);
-  padding-left: 2px;
+  padding-inline-start: 2px;
 }
 
 .copresent-row {
@@ -1372,7 +1373,7 @@ button {
   display: flex;
   align-items: center;
   gap: 9px;
-  text-align: left;
+  text-align: start;
 }
 
 .chitchat-title {
@@ -1426,7 +1427,7 @@ button {
   border: 1px solid var(--hairline);
   border-radius: 14px;
   padding: 12px;
-  text-align: left;
+  text-align: start;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -1613,7 +1614,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  text-align: left;
+  text-align: start;
 }
 
 .chat-composer {
@@ -1640,7 +1641,7 @@ button {
 /* Block Detail — 6-Primitive VerticalLogicSpine */
 .logic-spine {
   position: relative;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -1652,7 +1653,7 @@ button {
   position: absolute;
   top: 6px;
   bottom: 6px;
-  left: 5px;
+  inset-inline-start: 5px;
   width: 1.5px;
   background: var(--hairline-strong);
 }
@@ -1668,7 +1669,7 @@ button {
 .spine-node::before {
   content: "";
   position: absolute;
-  left: -17px;
+  inset-inline-start: -17px;
   top: 13px;
   width: 9px;
   height: 9px;
@@ -1755,7 +1756,7 @@ button {
   min-height: 42px;
   padding: 8px 10px;
   border-radius: 10px;
-  text-align: left;
+  text-align: start;
   font-size: 13.5px;
   color: var(--ink2);
   display: flex;
@@ -1774,8 +1775,7 @@ button {
 
 .toast-host {
   position: absolute;
-  left: 16px;
-  right: 16px;
+  inset-inline: 16px;
   bottom: 74px;
   display: flex;
   justify-content: center;
@@ -1830,3 +1830,107 @@ body.is-embed .phone-frame {
   border: none;
   box-shadow: none;
 }
+
+/* ── Multilingual Progress Box & RTL / Hebrew LTR Exceptions ─────────── */
+.demo-progress-box {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+
+.demo-progress-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.demo-progress-meta {
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.demo-progress-track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--well, #F2F1EC);
+  overflow: hidden;
+}
+
+.demo-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--positive, #236B4C);
+  transition: width 0.25s ease;
+}
+
+html[dir="rtl"] .subpage {
+  animation-name: slideInLeft;
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+html[dir="rtl"] .leaf-chev,
+html[dir="rtl"] .back-btn {
+  unicode-bidi: isolate;
+}
+
+/* Hebrew exception: linear progress, media scrubbers & sliders stay LTR */
+html[lang="he"] .demo-progress-track,
+html[lang="he"] .voice-strip,
+html[lang="he"] .time-slider {
+  direction: ltr;
+}
+
+html[dir="rtl"] .section-label,
+html[dir="rtl"] .draft-unit-kicker,
+html[dir="rtl"] .spine-kind,
+html[dir="rtl"] .copresent-label {
+  letter-spacing: 0;
+}
+
+html[lang="ko"] body {
+  word-break: keep-all;
+}
+
+html[lang="my"] .tab-label,
+html[lang="my"] .pill-btn,
+html[lang="my"] .filter-pill,
+html[lang="my"] .stratum-chip,
+html[lang="th"] .tab-label,
+html[lang="th"] .pill-btn,
+html[lang="hi"] .tab-label,
+html[lang="hi"] .pill-btn,
+html[lang="vi"] .tab-label,
+html[lang="vi"] .pill-btn {
+  line-height: var(--demo-line-height, 1.65);
+  padding-block: 0.22em;
+}
+
+.tab-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tile-card,
+.leaf-body,
+.draft-unit-body,
+.demo-progress-box {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+

@@ -55,7 +55,7 @@
                 <circle class="icon-accent" cx="12" cy="12" r="1.65" fill="currentColor" stroke="none" />
               </svg>
             </span>
-            <span class="tab-label" data-label-en="Moment">此刻</span>
+            <span class="tab-label" data-tab-label="flow">此刻</span>
           </button>
 
           <button type="button" class="tab-item" data-tab="node" role="tab" aria-selected="false">
@@ -67,7 +67,7 @@
                 <circle class="icon-accent" cx="12" cy="12.4" r="1.65" fill="currentColor" stroke="none" />
               </svg>
             </span>
-            <span class="tab-label" data-label-en="Relations">关系</span>
+            <span class="tab-label" data-tab-label="node">关系</span>
           </button>
 
           <button type="button" class="tab-item" data-tab="block" role="tab" aria-selected="false">
@@ -79,7 +79,7 @@
                 <line class="icon-accent-stroke" x1="10.4" y1="14.0" x2="14.6" y2="14.0" />
               </svg>
             </span>
-            <span class="tab-label" data-label-en="Memory">记忆</span>
+            <span class="tab-label" data-tab-label="block">记忆</span>
           </button>
 
           <button type="button" class="tab-item" data-tab="settings" role="tab" aria-selected="false">
@@ -90,7 +90,7 @@
                 <circle class="icon-accent" cx="12" cy="18.2" r="1.65" fill="currentColor" stroke="none" />
               </svg>
             </span>
-            <span class="tab-label" data-label-en="Me">我的</span>
+            <span class="tab-label" data-tab-label="settings">我的</span>
           </button>
         </nav>
 
@@ -114,32 +114,12 @@
   <script>
     (function () {
       var params = new URLSearchParams(window.location.search);
-      var lang = params.get("lang") === "en" ? "en" : "zh";
-      var isEmbed = params.get("embed") === "1";
-
-      if (isEmbed) {
+      if (params.get("embed") === "1") {
         document.documentElement.classList.add("is-embed");
         document.body.classList.add("is-embed");
       }
-
-      if (lang === "en") {
-        document.documentElement.lang = "en";
-        document.title = "FNB · Interactive Mobile Demo";
-        var note = document.getElementById("desktop-brand-note");
-        if (note) note.textContent = "1:1 Interactive Mobile Demo · No install needed";
-        var themeLbl = document.getElementById("desktop-theme-label");
-        if (themeLbl) themeLbl.textContent = "Paper Day";
-        var backLink = document.getElementById("desktop-back-link");
-        if (backLink) backLink.textContent = "Back to site ↗";
-        document.querySelectorAll("[data-label-en]").forEach(function (el) {
-          el.textContent = el.getAttribute("data-label-en");
-        });
-      }
-
-      var script = document.createElement("script");
-      script.src = lang === "en" ? "./demo-en.js" : "./demo.js";
-      document.body.appendChild(script);
     })();
   </script>
+  <script src="./demo.js" defer></script>
 </body>
 </html>

@@ -41,10 +41,12 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--canvas);
-  font-family:
+  font-family: var(
+    --locale-font-sans,
     -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
-    "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-  line-height: 1.7;
+    "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif
+  );
+  line-height: var(--locale-line-height, 1.7);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -75,11 +77,11 @@ button:focus-visible {
 
 .skip {
   position: absolute;
-  left: -9999px;
+  inset-inline-start: -9999px;
 }
 
 .skip:focus {
-  left: 16px;
+  inset-inline-start: 16px;
   top: 12px;
   z-index: 100;
   background: var(--surface);
@@ -507,7 +509,7 @@ button:focus-visible {
 .phone-tab-dot {
   position: absolute;
   top: -2px;
-  right: -4px;
+  inset-inline-end: -4px;
   width: 5px;
   height: 5px;
   border-radius: 999px;
@@ -701,7 +703,7 @@ button:focus-visible {
 }
 
 .v2-meta {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: inline-flex;
   align-items: center;
   gap: 1px;
@@ -949,7 +951,7 @@ button:focus-visible {
 }
 
 .v2-avatar-stack span + span {
-  margin-left: -7px;
+  margin-inline-start: -7px;
 }
 
 .v2-mem-title-col {
@@ -960,7 +962,7 @@ button:focus-visible {
 }
 
 .v2-mem-title-col .v2-meta {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 
 .v2-mem-timeline {
@@ -1017,7 +1019,7 @@ button:focus-visible {
 }
 
 .v2-gov-head .v2-meta {
-  margin-left: 0;
+  margin-inline-start: 0;
 }
 
 .v2-gov-icon {
@@ -1032,7 +1034,7 @@ button:focus-visible {
 }
 
 .v2-online-dot {
-  margin-left: auto;
+  margin-inline-start: auto;
   width: 8px;
   height: 8px;
   border-radius: 999px;
@@ -1096,7 +1098,7 @@ button:focus-visible {
 }
 
 .v2-gov-row-body .v2-meta {
-  margin-left: 0;
+  margin-inline-start: 0;
   display: block;
 }
 
@@ -1170,7 +1172,7 @@ button:focus-visible {
 }
 
 .showcase-card {
-  text-align: left;
+  text-align: start;
   padding: 22px 20px;
   border-radius: 16px;
   background: var(--canvas);
@@ -1239,14 +1241,14 @@ button:focus-visible {
 .showcase-points li {
   font-size: 11.5px;
   color: var(--ink-3);
-  padding-left: 12px;
+  padding-inline-start: 12px;
   position: relative;
 }
 
 .showcase-points li::before {
   content: "";
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 7px;
   width: 4px;
   height: 4px;
@@ -1322,7 +1324,7 @@ button:focus-visible {
 }
 
 .arch-status-dot {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-style: normal;
   font-size: 10px;
   padding: 2px 7px;
@@ -1371,12 +1373,12 @@ button:focus-visible {
 .arch-line::after {
   content: "";
   position: absolute;
-  right: 0;
+  inset-inline-end: 0;
   top: -3px;
   width: 6px;
   height: 6px;
   border-top: 1.5px solid var(--ink-3);
-  border-right: 1.5px solid var(--ink-3);
+  border-inline-end: 1.5px solid var(--ink-3);
   transform: rotate(45deg);
 }
 
@@ -1459,7 +1461,7 @@ button:focus-visible {
 
 .milestone-card ul {
   margin: 0;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   color: var(--ink-3);
   font-size: 13px;
   line-height: 1.85;
@@ -1612,7 +1614,7 @@ button:focus-visible {
 .download-qr {
   position: relative;
   flex: 0 0 auto;
-  margin-left: auto;
+  margin-inline-start: auto;
   display: inline-flex;
 }
 
@@ -1620,8 +1622,8 @@ button:focus-visible {
 .download-qr::after {
   content: "";
   position: absolute;
-  left: -186px;
-  right: -12px;
+  inset-inline-start: -186px;
+  inset-inline-end: -12px;
   bottom: 100%;
   height: 14px;
   z-index: 59;
@@ -1664,7 +1666,7 @@ button:focus-visible {
 
 .download-qr-pop {
   position: absolute;
-  right: -2px;
+  inset-inline-end: -2px;
   bottom: calc(100% + 12px);
   z-index: 60;
   width: 212px;
@@ -1703,19 +1705,19 @@ button:focus-visible {
 .download-qr-pop::after {
   content: "";
   position: absolute;
-  right: 13px;
+  inset-inline-end: 13px;
   bottom: -6px;
   width: 12px;
   height: 12px;
   background: var(--surface);
-  border-right: 1px solid var(--hairline-strong);
+  border-inline-end: 1px solid var(--hairline-strong);
   border-bottom: 1px solid var(--hairline-strong);
-  border-bottom-right-radius: 2px;
+  border-end-end-radius: 2px;
   transform: rotate(45deg);
 }
 
 .download-qr.is-dual::after {
-  left: -322px;
+  inset-inline-start: -322px;
 }
 
 .download-qr-pop.is-dual {
@@ -1745,7 +1747,7 @@ button:focus-visible {
 .download-qr-col + .download-qr-col::before {
   content: "";
   position: absolute;
-  left: -7px;
+  inset-inline-start: -7px;
   top: 8px;
   bottom: 8px;
   width: 1px;
@@ -2065,7 +2067,7 @@ section,
   }
 
   .arch-line::after {
-    right: -2.5px;
+    inset-inline-end: -2.5px;
     top: auto;
     bottom: 0;
     transform: rotate(135deg);
@@ -2447,7 +2449,7 @@ section,
 
 .m-list {
   margin: 12px 0 0;
-  padding-left: 18px;
+  padding-inline-start: 18px;
   font-size: 13px;
   line-height: 1.8;
   color: var(--ink-3);
@@ -2570,8 +2572,7 @@ section,
 
 .m-dock {
   position: fixed;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   bottom: 0;
   z-index: 50;
   display: grid;
@@ -2609,7 +2610,7 @@ section,
 .m-dock-dot {
   position: absolute;
   top: -2px;
-  right: -5px;
+  inset-inline-end: -5px;
   width: 5px;
   height: 5px;
   border-radius: 999px;

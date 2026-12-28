@@ -183,7 +183,7 @@ function normalizeAdminStats(raw) {
 
 function formatNumber(value, lang) {
   try {
-    return new Intl.NumberFormat(lang === "en" ? "en-US" : "zh-CN").format(value);
+    return new Intl.NumberFormat(lang === "zh-Hans" || lang === "zh" ? "zh-CN" : lang).format(value);
   } catch {
     return String(value);
   }

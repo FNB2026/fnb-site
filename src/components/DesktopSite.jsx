@@ -9,7 +9,7 @@ import { DeveloperNetworkCard } from "./DeveloperNetworkCard";
 import { NetworkAdminPage } from "./NetworkAdminPage";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { CnBeianBar } from "./CnBeianBar";
-import { SITE_COPY, routeHref } from "../site-content";
+import { getLocaleMeta, getSiteCopy, routeHref } from "../site-content";
 
 function scrollToId(id) {
   const el = document.getElementById(id);
@@ -458,7 +458,9 @@ function DevelopersPage({ copy, lang }) {
 }
 
 export function DesktopSite({ route, lang, onNavigate, onChangeLang }) {
-  const copy = SITE_COPY[lang] || SITE_COPY.zh;
+  const copy = getSiteCopy(lang);
+  const meta = getLocaleMeta(lang);
+  const isFallback = meta.coverage !== "full";
   const emailChannel = copy.developers.forumChannels.find((ch) => !ch.href.startsWith("http"));
 
   return (
@@ -512,6 +514,14 @@ export function DesktopSite({ route, lang, onNavigate, onChangeLang }) {
       </header>
 
       <main id="main" tabIndex="-1">
+        {isFallback ? (
+          <div className="locale-fallback-bar" role="status">
+            <div className="wrap">
+              <strong>{meta.nativeName}</strong>
+              <span>{copy.switcher.fallbackBanner}</span>
+            </div>
+          </div>
+        ) : null}
         {route === "home" && <HomePage copy={copy} lang={lang} onNavigate={onNavigate} />}
         {route === "features" && <FeaturesPage copy={copy} lang={lang} onNavigate={onNavigate} />}
         {route === "ideas" && <IdeasPage copy={copy} />}
@@ -554,7 +564,7 @@ export function DesktopSite({ route, lang, onNavigate, onChangeLang }) {
                 ))}
                 {emailChannel ? <a href={emailChannel.href}>{emailChannel.label}</a> : null}
               </nav>
-              <nav aria-label={lang === "zh" ? "法务与账号" : "Legal and account"}>
+              <nav aria-label={copy.footer.legalNavAria || "Legal and account"}>
                 {copy.footer.links.map((link) => (
                   <a key={link.href} href={link.href}>
                     {link.label}

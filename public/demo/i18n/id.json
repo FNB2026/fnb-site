@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "code": "id",
+    "htmlLang": "id",
+    "dir": "ltr",
+    "minLineHeight": 1.5,
+    "fontStack": "\"Plus Jakarta Sans\", \"Inter\", -apple-system, BlinkMacSystemFont, Roboto, sans-serif",
+    "ltrProgress": false
+  },
+  "chrome": {
+    "pageTitle": "FNB · Demo Seluler Interaktif",
+    "desktopBrandNote": "Demo seluler 1:1 · Tanpa instalasi",
+    "themeDay": "Kertas terang",
+    "themeNight": "Tinta gelap",
+    "themeSystem": "Sistem",
+    "backToSite": "Kembali ke situs ↗",
+    "tabs": { "flow": "Saat Ini", "node": "Relasi", "block": "Memori", "settings": "Saya" },
+    "progressLabel": "Penataan lokal {pct}%",
+    "progressPct": 68,
+    "voiceStatus": "Ditranskripsi langsung di perangkat ini, tidak dikirim ke awan"
+  },
+  "ui": {
+    "meShort": "Saya",
+    "meName": "Saya",
+    "justNow": "Baru saja",
+    "back": "‹ Kembali",
+    "cancel": "Batal",
+    "searchPlaceholder": "Memori & pencarian",
+    "composerPlaceholder": "Cari atau catat saat ini…",
+    "draftConfirm": "Simpan",
+    "pulseNodesTitle": "Node saya",
+    "pulseAiTitle": "AI & komputasi"
+  }
+}

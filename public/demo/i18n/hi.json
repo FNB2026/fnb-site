@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "code": "hi",
+    "htmlLang": "hi",
+    "dir": "ltr",
+    "minLineHeight": 1.65,
+    "fontStack": "\"Noto Sans Devanagari\", \"Kohinoor Devanagari\", \"Inter\", sans-serif",
+    "ltrProgress": false
+  },
+  "chrome": {
+    "pageTitle": "FNB · इंटरैक्टिव मोबाइल डेमो",
+    "desktopBrandNote": "1:1 मोबाइल डेमो · बिना इंस्टॉल किए",
+    "themeDay": "कागज़ उजला",
+    "themeNight": "स्याही गहरा",
+    "themeSystem": "सिस्टम",
+    "backToSite": "वेबसाइट पर लौटें ↗",
+    "tabs": { "flow": "अभी", "node": "संबंध", "block": "स्मृति", "settings": "मैं" },
+    "progressLabel": "स्थानीय व्यवस्थितीकरण {pct}%",
+    "progressPct": 68,
+    "voiceStatus": "इसी डिवाइस पर स्थानीय रूप से लिखा गया, कभी क्लाउड पर नहीं भेजा जाता"
+  },
+  "ui": {
+    "meShort": "मैं",
+    "meName": "मैं",
+    "justNow": "अभी",
+    "back": "‹ वापस",
+    "cancel": "रद्द करें",
+    "searchPlaceholder": "स्मृति और खोज",
+    "composerPlaceholder": "खोजें या अभी दर्ज करें…",
+    "draftConfirm": "सहेजें",
+    "pulseNodesTitle": "मेरे नोड",
+    "pulseAiTitle": "AI और गणना"
+  }
+}

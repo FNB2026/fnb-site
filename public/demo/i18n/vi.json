@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "code": "vi",
+    "htmlLang": "vi",
+    "dir": "ltr",
+    "minLineHeight": 1.55,
+    "fontStack": "\"Be Vietnam Pro\", \"Plus Jakarta Sans\", \"Inter\", \"Noto Sans\", sans-serif",
+    "ltrProgress": false
+  },
+  "chrome": {
+    "pageTitle": "FNB · Bản trải nghiệm di động",
+    "desktopBrandNote": "Bản di động 1:1 · Không cần cài đặt",
+    "themeDay": "Giấy sáng",
+    "themeNight": "Mực tối",
+    "themeSystem": "Hệ thống",
+    "backToSite": "Về trang chủ ↗",
+    "tabs": { "flow": "Lúc này", "node": "Kết nối", "block": "Ký ức", "settings": "Tôi" },
+    "progressLabel": "Đang sắp xếp cục bộ {pct}%",
+    "progressPct": 68,
+    "voiceStatus": "Chuyển giọng nói ngay trên thiết bị, không gửi lên mạng"
+  },
+  "ui": {
+    "meShort": "Tôi",
+    "meName": "Tôi",
+    "justNow": "Vừa xong",
+    "back": "‹ Quay lại",
+    "cancel": "Hủy",
+    "searchPlaceholder": "Ký ức & tìm kiếm",
+    "composerPlaceholder": "Tìm kiếm hoặc ghi lại lúc này…",
+    "draftConfirm": "Lưu lại",
+    "pulseNodesTitle": "Nút của tôi",
+    "pulseAiTitle": "AI & tính toán"
+  }
+}

@@ -23,7 +23,8 @@ import { GooglePlayIcon } from "./StoreIcons";
 import { DeveloperNetworkCard } from "./DeveloperNetworkCard";
 import { NetworkAdminPage } from "./NetworkAdminPage";
 import { CnBeianBar } from "./CnBeianBar";
-import { SITE_COPY, routeHref } from "../site-content";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { getLocaleMeta, getSiteCopy, routeHref } from "../site-content";
 
 const DOCK_ICONS = {
   home: Home,
@@ -72,7 +73,7 @@ function MobileHomeView({ copy, lang, onNavigate }) {
                 href="https://www.fnbapp.net/dl/latest/android"
               >
                 <Download size={15} />
-                <span>{lang === "en" ? "Android APK" : "下载 Android APK"}</span>
+                <span>{copy.mobileUi.androidApk}</span>
               </a>
               <a
                 className="m-btn m-btn-play"
@@ -81,7 +82,7 @@ function MobileHomeView({ copy, lang, onNavigate }) {
                 rel="noopener noreferrer"
               >
                 <GooglePlayIcon size={15} />
-                <span>{lang === "en" ? "Google Play" : "Google Play 获取"}</span>
+                <span>{copy.mobileUi.googlePlay}</span>
               </a>
             </div>
             <a
@@ -95,9 +96,7 @@ function MobileHomeView({ copy, lang, onNavigate }) {
               <span>{copy.hero.demoCta}</span>
             </a>
             <p className="m-hero-device">
-              {lang === "en"
-                ? `Android detected · v${MOBILE_RELEASE_VERSION} release build, tap to install directly.`
-                : `已识别 Android 手机 · v${MOBILE_RELEASE_VERSION} 正式包，点击即可下载安装。`}
+              {copy.mobileUi.androidDetected.replace("{ver}", MOBILE_RELEASE_VERSION)}
             </p>
           </>
         ) : (
@@ -113,7 +112,7 @@ function MobileHomeView({ copy, lang, onNavigate }) {
               <Download size={15} />
               <span>
                 {mobilePlatform
-                  ? (lang === "en" ? "See downloads" : "查看客户端下载")
+                  ? copy.mobileUi.seeDownloads
                   : copy.hero.primaryCta}
               </span>
             </a>
@@ -154,9 +153,7 @@ function MobileHomeView({ copy, lang, onNavigate }) {
             onClick={() => setDownloadTab("desktop")}
           >
             <span className="m-live-dot" aria-hidden="true" />
-            {lang === "en"
-              ? `Desktop v${DESKTOP_RELEASE_VERSION}`
-              : `桌面端 v${DESKTOP_RELEASE_VERSION}`}
+            {copy.mobileUi.desktopTab.replace("{ver}", DESKTOP_RELEASE_VERSION)}
           </button>
           <button
             type="button"
@@ -165,7 +162,7 @@ function MobileHomeView({ copy, lang, onNavigate }) {
             className={`m-seg-btn${downloadTab === "mobile" ? " is-active" : ""}`}
             onClick={() => setDownloadTab("mobile")}
           >
-            {lang === "en" ? "Mobile App" : "移动端 App"}
+            {copy.mobileUi.mobileTab}
           </button>
         </div>
 
@@ -215,7 +212,7 @@ function MobileHomeView({ copy, lang, onNavigate }) {
           <p className="m-dl-note">
             <ShieldCheck size={14} />
             <span>
-              {lang === "en" ? "Checksums: " : "校验清单见 "}
+              {copy.mobileUi.checksumsPrefix}
               <a href={sha256Href} target="_blank" rel="noopener noreferrer">
                 SHA256SUMS.txt ↗
               </a>
@@ -348,7 +345,7 @@ function MobileFeaturesView({ copy, lang, onNavigate }) {
             className={`m-seg-btn${archTab === "pillars" ? " is-active" : ""}`}
             onClick={() => setArchTab("pillars")}
           >
-            {lang === "en" ? "Core Design" : "三大支柱"}
+            {copy.mobileUi.archTabs.pillars}
           </button>
           <button
             type="button"
@@ -357,7 +354,7 @@ function MobileFeaturesView({ copy, lang, onNavigate }) {
             className={`m-seg-btn${archTab === "landed" ? " is-active" : ""}`}
             onClick={() => setArchTab("landed")}
           >
-            {lang === "en" ? "Ready" : "已就绪"}
+            {copy.mobileUi.archTabs.landed}
           </button>
           <button
             type="button"
@@ -366,7 +363,7 @@ function MobileFeaturesView({ copy, lang, onNavigate }) {
             className={`m-seg-btn${archTab === "progress" ? " is-active" : ""}`}
             onClick={() => setArchTab("progress")}
           >
-            {lang === "en" ? "Next" : "推进中"}
+            {copy.mobileUi.archTabs.progress}
           </button>
         </div>
 
@@ -628,7 +625,9 @@ function MobileDevelopersView({ copy, lang }) {
 }
 
 export function MobileSite({ route, lang, onNavigate, onChangeLang }) {
-  const copy = SITE_COPY[lang] || SITE_COPY.zh;
+  const copy = getSiteCopy(lang);
+  const meta = getLocaleMeta(lang);
+  const isFallback = meta.coverage !== "full";
   const emailChannel = copy.developers.forumChannels.find((ch) => !ch.href.startsWith("http"));
 
   return (
@@ -653,28 +652,17 @@ export function MobileSite({ route, lang, onNavigate, onChangeLang }) {
         </a>
 
         <div className="m-top-actions">
-          <div className="lang-switch m-lang-switch" role="group" aria-label="Language switcher">
-            <button
-              type="button"
-              className={`lang-btn${lang === "zh" ? " is-active" : ""}`}
-              aria-pressed={lang === "zh"}
-              onClick={() => onChangeLang("zh")}
-            >
-              中
-            </button>
-            <button
-              type="button"
-              className={`lang-btn${lang === "en" ? " is-active" : ""}`}
-              aria-pressed={lang === "en"}
-              onClick={() => onChangeLang("en")}
-            >
-              EN
-            </button>
-          </div>
+          <LanguageSwitcher lang={lang} onChangeLang={onChangeLang} compact />
         </div>
       </header>
 
       <main className="m-main" id="main" tabIndex="-1">
+        {isFallback ? (
+          <div className="locale-fallback-bar is-mobile" role="status">
+            <strong>{meta.nativeName}</strong>
+            <span>{copy.switcher.fallbackBanner}</span>
+          </div>
+        ) : null}
         {route === "home" && (
           <MobileHomeView copy={copy} lang={lang} onNavigate={onNavigate} />
         )}

@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "code": "fa",
+    "htmlLang": "fa",
+    "dir": "rtl",
+    "minLineHeight": 1.7,
+    "fontStack": "\"Vazirmatn\", \"IBM Plex Sans Arabic\", \"Noto Sans Arabic\", sans-serif",
+    "ltrProgress": false
+  },
+  "chrome": {
+    "pageTitle": "FNB · نسخه آزمایشی موبایل",
+    "desktopBrandNote": "تجربه تعاملی 1:1 موبایل · بدون نصب",
+    "themeDay": "کاغذ روشن",
+    "themeNight": "جوهر تیره",
+    "themeSystem": "سیستم",
+    "backToSite": "بازگشت به سایت ↗",
+    "tabs": { "flow": "اکنون", "node": "پیوندها", "block": "حافظه", "settings": "من" },
+    "progressLabel": "مرتب‌سازی محلی {pct}٪",
+    "progressPct": 68,
+    "voiceStatus": "متن‌نگاری فقط روی همین دستگاه انجام می‌شود و به اینترنت نمی‌رود"
+  },
+  "ui": {
+    "meShort": "من",
+    "meName": "من",
+    "justNow": "همین حالا",
+    "back": "‹ بازگشت",
+    "cancel": "لغو",
+    "searchPlaceholder": "حافظه و جست‌وجو",
+    "composerPlaceholder": "جست‌وجو یا ثبت لحظه…",
+    "draftConfirm": "ذخیره",
+    "pulseNodesTitle": "گره‌های من",
+    "pulseAiTitle": "هوش و پردازش"
+  }
+}

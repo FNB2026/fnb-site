@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Activity, Layers, RefreshCw, Server, ShieldCheck } from "lucide-react";
-import { SITE_COPY } from "../site-content";
+import { getLocaleMeta, getSiteCopy } from "../site-content";
 
 const STATS_URL = import.meta.env.VITE_NETWORK_STATS_URL || "/api/network/stats";
 const FETCH_TIMEOUT_MS = 8000;
@@ -21,7 +21,7 @@ function normalizePublicStats(raw) {
 
 function formatNumber(value, lang) {
   try {
-    return new Intl.NumberFormat(lang === "en" ? "en-US" : "zh-CN").format(value);
+    return new Intl.NumberFormat(getLocaleMeta(lang).htmlLang).format(value);
   } catch {
     return String(value);
   }
@@ -32,7 +32,7 @@ function formatUpdatedAt(value, lang) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
   try {
-    return date.toLocaleString(lang === "en" ? "en-US" : "zh-CN", {
+    return date.toLocaleString(getLocaleMeta(lang).htmlLang, {
       year: "numeric",
       month: "2-digit",
       day: "2-digit",
@@ -44,8 +44,8 @@ function formatUpdatedAt(value, lang) {
   }
 }
 
-export function DeveloperNetworkCard({ lang = "zh" }) {
-  const copy = (SITE_COPY[lang] || SITE_COPY.zh).developers.networkCard;
+export function DeveloperNetworkCard({ lang = "zh-Hans" }) {
+  const copy = getSiteCopy(lang).developers.networkCard;
   const [status, setStatus] = useState("loading");
   const [stats, setStats] = useState(null);
   const [tick, setTick] = useState(0);
@@ -119,7 +119,7 @@ export function DeveloperNetworkCard({ lang = "zh" }) {
           {updatedText ? (
             <span className="network-updated">
               {copy.updatedLabel}
-              {lang === "en" ? ": " : "："}
+              {copy.labelSep || ": "}
               {updatedText}
             </span>
           ) : null}
