@@ -7,6 +7,10 @@
 
 # FNB official website
 
+<p align="center">
+  <b>简体中文</b> | <a href="./docs/i18n/README.en.md">English</a> | <a href="./docs/i18n/README.ja.md">日本語</a> | <a href="./docs/i18n/README.ar.md">العربية</a>
+</p>
+
 FNB 官网介绍产品愿景、四个入口的产品构想、研发状态和公开研究。
 
 ## 本地开发与预览
