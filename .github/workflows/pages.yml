@@ -12,40 +12,51 @@ permissions:
 
 concurrency:
   group: pages-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  validate:
-    name: Validate site build
-    if: github.event_name == 'pull_request'
+  build:
     runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.digest.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: node --test scripts/tests/*.test.mjs
       - run: npm run build
-      - name: Verify article files in the build
+      - id: digest
+        run: echo "sha=$(sha256sum dist/index.html | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Verify static files
         run: |
-          for file in public/articles/*.html public/styles/*.css; do
-            cmp "$file" "dist/${file#public/}" || exit 1
+          for file in public/articles/*.html public/styles/*.css public/{privacy,terms,account-deletion,support}/index.html public/brand/mps-beian-badge.png; do
+            cmp "$file" "dist/${file#public/}"
           done
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: website
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
 
   publish:
+    needs: build
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     permissions:
       contents: write
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/download-artifact@v4
         with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
+          name: website
+          path: dist
       - name: Publish gh-pages branch
         run: |
           cd dist
@@ -57,3 +68,74 @@ jobs:
           git push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  deploy-net:
+    needs: build
+    outputs:
+      published: ${{ steps.worker.outputs.published }}
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: website
+          path: dist
+      - name: Publish production Worker using the existing Wrangler CLI
+        id: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo "::notice::Skipping .net Worker. Configure CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID. gh-pages runs independently."
+            exit 0
+          fi
+          npx --yes wrangler@3.114.17 deploy --assets dist --name fnb-site --compatibility-date 2026-12-13
+          echo "published=true" >> "$GITHUB_OUTPUT"
+
+  deploy-cn:
+    needs: build
+    outputs:
+      published: ${{ steps.caddy.outputs.published }}
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: website
+          path: dist
+      - name: Publish restricted Caddy release
+        id: caddy
+        env:
+          CN_DEPLOY_HOST: ${{ secrets.CN_DEPLOY_HOST }}
+          CN_DEPLOY_USER: ${{ secrets.CN_DEPLOY_USER }}
+          CN_DEPLOY_PATH: ${{ secrets.CN_DEPLOY_PATH }}
+          CN_DEPLOY_SSH_KEY: ${{ secrets.CN_DEPLOY_SSH_KEY }}
+          CN_DEPLOY_KNOWN_HOSTS: ${{ secrets.CN_DEPLOY_KNOWN_HOSTS }}
+        run: node scripts/deploy-cn.mjs
+
+  smoke:
+    needs: [build, publish, deploy-net, deploy-cn]
+    if: ${{ !cancelled() && needs.build.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/smoke-check-release.mjs
+        env:
+          NET_INDEX_SHA256: ${{ needs.deploy-net.outputs.published == 'true' && needs.build.outputs.digest || '' }}
+          CN_INDEX_SHA256: ${{ needs.deploy-cn.outputs.published == 'true' && needs.build.outputs.digest || '' }}

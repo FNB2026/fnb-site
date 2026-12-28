@@ -1159,27 +1159,85 @@
   }
 }
 
-.m-play-link {
+.m-hero-actions.is-android-pair {
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.m-hero-actions.is-android-pair .m-btn {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  gap: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.m-btn-play {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  transition: border-color 0.16s, background 0.16s, color 0.16s;
+}
+
+.m-btn-play:hover,
+.m-btn-play:active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.m-hero-demo-link {
   margin-top: 10px;
+  width: 100%;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  min-height: 36px;
+  justify-content: center;
+  gap: 6px;
   padding: 0 14px;
   border-radius: 999px;
   border: 1px solid var(--hairline-strong);
   background: var(--surface);
   color: var(--ink-2);
-  font-size: 12.5px;
-  font-weight: 650;
-  line-height: 1.2;
+  font-size: 13px;
+  font-weight: 600;
   transition: border-color 0.16s, color 0.16s, background 0.16s;
 }
 
-.m-play-link:hover {
+.m-hero-demo-link:hover,
+.m-hero-demo-link:active {
   border-color: var(--ink);
   background: var(--surface-alt);
   color: var(--ink);
+}
+
+.m-dl-card .download-card-foot.is-split {
+  gap: 8px;
+  align-items: stretch;
+}
+
+.m-dl-card .download-card-foot.is-split .download-btn {
+  min-height: 40px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  line-height: 1.2;
+  gap: 5px;
+}
+
+@media (max-width: 390px) {
+  .m-hero-actions.is-android-pair .m-btn {
+    padding: 0 8px;
+    font-size: 12.5px;
+    gap: 5px;
+  }
+
+  .m-dl-card .download-card-foot.is-split .download-btn {
+    padding: 8px 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
 }
 
 /* ── Compact 2x2 Principles Grid (Ideas Page) ──────────────────────────── */
@@ -3013,4 +3071,55 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ── China Mainland ICP & Public Security Filing Footer Bar ────────────── */
+.cn-beian-bar {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.cn-beian-bar.is-compact {
+  margin-top: 10px;
+  padding-top: 10px;
+  font-size: 11px;
+  gap: 4px 8px;
+}
+
+.cn-beian-bar a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.16s;
+}
+
+.cn-beian-bar a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.cn-beian-sep {
+  opacity: 0.45;
+}
+
+.cn-beian-mps {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cn-beian-mps img {
+  display: block;
+  width: 14px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
 

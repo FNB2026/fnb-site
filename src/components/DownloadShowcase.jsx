@@ -45,6 +45,10 @@ export function detectMobilePlatform() {
   return null;
 }
 
+/** 桌面端与移动端最新版本常量：供移动端 Tab 等处复用，避免硬编码漂移。 */
+export const DESKTOP_RELEASE_VERSION = "0.3.16";
+export const MOBILE_RELEASE_VERSION = "1.0.13";
+
 /** 服务端核心镜像版本：与 server-images-release 的 docker/<ver>/ 产物保持一致。 */
 const CORE_DOCKER_VERSION = "0.3.24";
 

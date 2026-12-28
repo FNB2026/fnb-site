@@ -8,6 +8,7 @@ import { DownloadShowcase } from "./DownloadShowcase";
 import { DeveloperNetworkCard } from "./DeveloperNetworkCard";
 import { NetworkAdminPage } from "./NetworkAdminPage";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { CnBeianBar } from "./CnBeianBar";
 import { SITE_COPY, routeHref } from "../site-content";
 
 function scrollToId(id) {
@@ -563,6 +564,7 @@ export function DesktopSite({ route, lang, onNavigate, onChangeLang }) {
             </div>
           </div>
           <div className="legal">{copy.footer.legal}</div>
+          <CnBeianBar />
         </div>
       </footer>
     </>

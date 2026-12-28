@@ -13,10 +13,16 @@ import {
 import { LiveExperienceStage } from "./LiveExperienceStage";
 import { ParadigmComparison } from "./ParadigmComparison";
 import { getArchitectureCopy } from "./ArchitectureDiagram";
-import { getDownloadGroups, detectMobilePlatform } from "./DownloadShowcase";
+import {
+  DESKTOP_RELEASE_VERSION,
+  MOBILE_RELEASE_VERSION,
+  getDownloadGroups,
+  detectMobilePlatform,
+} from "./DownloadShowcase";
 import { GooglePlayIcon } from "./StoreIcons";
 import { DeveloperNetworkCard } from "./DeveloperNetworkCard";
 import { NetworkAdminPage } from "./NetworkAdminPage";
+import { CnBeianBar } from "./CnBeianBar";
 import { SITE_COPY, routeHref } from "../site-content";
 
 const DOCK_ICONS = {
@@ -58,16 +64,44 @@ function MobileHomeView({ copy, lang, onNavigate }) {
         </h1>
         <p className="m-intro">{copy.hero.intro}</p>
 
-        <div className="m-hero-actions">
-          {isAndroid ? (
+        {isAndroid ? (
+          <>
+            <div className="m-hero-actions is-android-pair">
+              <a
+                className="m-btn m-btn-primary"
+                href="https://www.fnbapp.net/dl/latest/android"
+              >
+                <Download size={15} />
+                <span>{lang === "en" ? "Android APK" : "下载 Android APK"}</span>
+              </a>
+              <a
+                className="m-btn m-btn-play"
+                href="https://play.google.com/store/apps/details?id=net.fnbapp.mobile"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <GooglePlayIcon size={15} />
+                <span>{lang === "en" ? "Google Play" : "Google Play 获取"}</span>
+              </a>
+            </div>
             <a
-              className="m-btn m-btn-primary"
-              href="https://www.fnbapp.net/dl/latest/android"
+              className="m-hero-demo-link"
+              href="#m-experience"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToId("m-experience");
+              }}
             >
-              <Download size={15} />
-              <span>{lang === "en" ? "Download Android APK" : "立即下载 Android APK"}</span>
+              <span>{copy.hero.demoCta}</span>
             </a>
-          ) : (
+            <p className="m-hero-device">
+              {lang === "en"
+                ? `Android detected · v${MOBILE_RELEASE_VERSION} release build, tap to install directly.`
+                : `已识别 Android 手机 · v${MOBILE_RELEASE_VERSION} 正式包，点击即可下载安装。`}
+            </p>
+          </>
+        ) : (
+          <div className="m-hero-actions">
             <a
               className="m-btn m-btn-primary"
               href="#m-downloads"
@@ -83,38 +117,18 @@ function MobileHomeView({ copy, lang, onNavigate }) {
                   : copy.hero.primaryCta}
               </span>
             </a>
-          )}
-          <a
-            className="m-btn m-btn-secondary"
-            href="#m-experience"
-            onClick={(e) => {
-              e.preventDefault();
-              scrollToId("m-experience");
-            }}
-          >
-            <span>{copy.hero.demoCta}</span>
-          </a>
-        </div>
-
-        {isAndroid ? (
-          <a
-            className="m-play-link"
-            href="https://play.google.com/store/apps/details?id=net.fnbapp.mobile"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <GooglePlayIcon size={14} />
-            <span>{lang === "en" ? "Get on Google Play" : "Google Play 获取"}</span>
-          </a>
-        ) : null}
-
-        {isAndroid ? (
-          <p className="m-hero-device">
-            {lang === "en"
-              ? "Android detected · v1.0.13 release build, tap to install directly."
-              : "已识别 Android 手机 · v1.0.13 正式包，点击即可下载安装。"}
-          </p>
-        ) : null}
+            <a
+              className="m-btn m-btn-secondary"
+              href="#m-experience"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToId("m-experience");
+              }}
+            >
+              <span>{copy.hero.demoCta}</span>
+            </a>
+          </div>
+        )}
 
         <div className="m-pill-grid">
           {copy.hero.pills.map((item) => (
@@ -140,7 +154,9 @@ function MobileHomeView({ copy, lang, onNavigate }) {
             onClick={() => setDownloadTab("desktop")}
           >
             <span className="m-live-dot" aria-hidden="true" />
-            {lang === "en" ? "Desktop v0.3.13" : "桌面端 v0.3.13"}
+            {lang === "en"
+              ? `Desktop v${DESKTOP_RELEASE_VERSION}`
+              : `桌面端 v${DESKTOP_RELEASE_VERSION}`}
           </button>
           <button
             type="button"
@@ -679,6 +695,7 @@ export function MobileSite({ route, lang, onNavigate, onChangeLang }) {
             {emailChannel ? <a href={emailChannel.href}>{emailChannel.label}</a> : null}
           </div>
           <div className="m-legal">{copy.footer.legal}</div>
+          <CnBeianBar compact />
         </footer>
       </main>
 
