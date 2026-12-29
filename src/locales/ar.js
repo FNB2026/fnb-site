@@ -38,10 +38,10 @@ export const ar = {
     titleEm: "المركز.",
     intro:
       "FNB نظام محلي أولاً للذاكرة الشخصية والعلاقات. محادثاتك وتسجيلاتك وصورك وأماكنك تبقى على أجهزتك الخاصة. يساعدك الذكاء الاصطناعي في إعداد المسودات، والقرار لك دائماً.",
-    primaryCta: "تنزيل v0.3.17",
+    primaryCta: "تنزيل v0.3.18",
     demoCta: "جرّب العرض الحي",
     featuresCta: "المزايا والبنية",
-    fine: "عقدة سطح المكتب FNB v0.3.17 متاحة الآن · macOS وWindows وLinux ↓",
+    fine: "عقدة سطح المكتب FNB v0.3.18 متاحة الآن · macOS وWindows وLinux ↓",
     pills: [
       { label: "بياناتك تبقى معك", detail: "على حاسوبك أو هاتفك الاحتياطي أو خادمك المنزلي" },
       { label: "مصدر واضح لكل ذكرى", detail: "الصوت والصور والأماكن والتعديلات محفوظة بأصلها" },
@@ -229,19 +229,19 @@ export const ar = {
         groupLabel: "سطح المكتب والعقد",
         groupTitle: "FNB Desktop Node وPocket Node",
         items: [
-          { platformId: "macos", platform: "macOS", detail: "يدعم Apple Silicon وIntel مع تفريغ صوتي محلي اختياري.", size: "~68.9 MB", status: "v0.3.17 متاح · 2026-12-28", actions: [{ label: "macOS (.dmg)" }] },
-          { platformId: "windows", platform: "Windows", detail: "لـ Windows 10 / 11 بمحرك مدمج دون الحاجة إلى Docker (مع خيار Compose).", size: "~33.7 MB", status: "v0.3.17 متاح · 2026-12-28", actions: [{ label: "Windows (.exe)" }] },
+          { platformId: "macos", platform: "macOS", detail: "يدعم Apple Silicon وIntel مع تفريغ صوتي محلي اختياري.", size: "~69.3 MB", status: "v0.3.18 متاح · 2026-12-29", actions: [{ label: "macOS (.dmg)" }] },
+          { platformId: "windows", platform: "Windows", detail: "لـ Windows 10 / 11 بمحرك مدمج دون الحاجة إلى Docker (مع خيار Compose).", size: "~33.9 MB", status: "v0.3.18 متاح · 2026-12-29", actions: [{ label: "Windows (.exe)" }] },
           { platformId: "pocket-node", platform: "Pocket Node (Android)", detail: "يحوّل هاتف Android احتياطياً إلى عقدة صامتة تعمل 24/7.", size: "~28.2 MB", status: "v0.3.16 متاح · 2026-12-28", actions: [{ label: "Android (.apk)" }] },
           { platformId: "docker", platform: "Docker / خادم", detail: "للخوادم وأجهزة NAS دون واجهة رسومية. املأ .env وشغّل docker compose up -d.", status: "Core v0.3.25 · 2026-12-28", installHint: "عنوان الصورة (amd64 / arm64)", actions: [{ label: "compose.yml" }, { label: ".env" }] },
-          { platformId: "linux", platform: "Linux", detail: "أداة CLI لإنشاء وإدارة حاويات العقدة.", size: "~13.4 MB", status: "v0.3.17 متاح · 2026-12-28", installHint: "تثبيت بسطر واحد (amd64 / arm64)", actions: [{ label: "amd64" }, { label: "arm64" }] },
+          { platformId: "linux", platform: "Linux", detail: "أداة CLI لإنشاء وإدارة حاويات العقدة.", size: "~13.4 MB", status: "v0.3.18 متاح · 2026-12-29", installHint: "تثبيت بسطر واحد (amd64 / arm64)", actions: [{ label: "amd64" }, { label: "arm64" }] },
         ],
       },
     ],
     recommend: {
       badge: "موصى به لك",
-      macos: { title: "تم رصد macOS", desc: "نوصي بتنزيل FNB Desktop Node v0.3.17 (.dmg)" },
-      windows: { title: "تم رصد Windows", desc: "نوصي بتنزيل FNB Desktop Node v0.3.17 (.exe)" },
-      linux: { title: "تم رصد Linux", desc: "اختر amd64 / arm64 أو أمر التثبيت السريع (v0.3.17)" },
+      macos: { title: "تم رصد macOS", desc: "نوصي بتنزيل FNB Desktop Node v0.3.18 (.dmg)" },
+      windows: { title: "تم رصد Windows", desc: "نوصي بتنزيل FNB Desktop Node v0.3.18 (.exe)" },
+      linux: { title: "تم رصد Linux", desc: "اختر amd64 / arm64 أو أمر التثبيت السريع (v0.3.18)" },
     },
     qr: {
       android: { trigger: "رمز QR لتطبيق Android", title: "رمز QR لتطبيق Android", hint: "امسح بكاميرا الهاتف" },
@@ -309,14 +309,14 @@ export const ar = {
       },
       {
         id: "mingyuan", name: "ديفيد تشين", short: "DC", av: "av0", role: "تطوير · عقدتان", time: "13:20", unread: 0,
-        preview: "المزامنة مستقرة. إطلاق v0.3.17 الليلة.",
+        preview: "المزامنة مستقرة. إطلاق v0.3.18 الليلة.",
         memoryTitle: "النسخ الليلي وعزل العقدة",
         memoryNote: "نسخ تلقائي 03:30 · قرص محلي",
         autoReply: "تمام، سأحدّث قائمة التحقق من الإصدار.",
         messages: [
           { id: "m1", me: false, sender: "ديفيد تشين", time: "11:40", text: "تحققت من العقدة الاحتياطية والنسخ الليلي." },
           { id: "m2", me: true, sender: "أنا", time: "12:05", text: "رائع، العقدة الرئيسية تبقى معزولة دائماً." },
-          { id: "m3", me: false, sender: "ديفيد تشين", time: "13:20", text: "جاهزون لإصدار v0.3.17 مساء اليوم." },
+          { id: "m3", me: false, sender: "ديفيد تشين", time: "13:20", text: "جاهزون لإصدار v0.3.18 مساء اليوم." },
         ],
       },
       {

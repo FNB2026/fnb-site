@@ -38,10 +38,10 @@ export const hi = {
     titleEm: "फिर केंद्र में रखें।",
     intro:
       "FNB एक लोकल-फ़र्स्ट व्यक्तिगत स्मृति और संबंध प्रणाली है। आपकी बातचीत, वॉइस नोट्स, फ़ोटो और स्थान आपके अपने हार्डवेयर पर रहते हैं। AI मसौदे सजाने में मदद करता है — क्या सहेजना है, यह फ़ैसला हमेशा आपका होता है।",
-    primaryCta: "v0.3.17 डाउनलोड करें",
+    primaryCta: "v0.3.18 डाउनलोड करें",
     demoCta: "लाइव डेमो देखें",
     featuresCta: "सुविधाएँ और संरचना",
-    fine: "FNB Desktop Node v0.3.17 उपलब्ध है · macOS, Windows और Linux के लिए ↓",
+    fine: "FNB Desktop Node v0.3.18 उपलब्ध है · macOS, Windows और Linux के लिए ↓",
     pills: [
       { label: "डेटा आपके पास रहता है", detail: "आपके कंप्यूटर, पुराने फ़ोन या होम सर्वर पर सुरक्षित" },
       { label: "स्रोत से जुड़ी यादें", detail: "आवाज़, फ़ोटो, स्थान और बदलाव अपना मूल स्रोत बचाए रखते हैं" },
@@ -379,16 +379,16 @@ export const hi = {
             platformId: "macos",
             platform: "macOS",
             detail: "Apple Silicon और Intel के लिए FNB Desktop Node — आपका लोकल नोड और वैकल्पिक स्थानीय AI गणना चलाता है।",
-            size: "~68.9 MB",
-            status: "v0.3.17 लाइव · अपडेट 2026-12-28",
+            size: "~69.3 MB",
+            status: "v0.3.18 लाइव · अपडेट 2026-12-29",
             actions: [{ label: "macOS (.dmg) डाउनलोड करें" }],
           },
           {
             platformId: "windows",
             platform: "Windows",
             detail: "Windows 10 / 11 के लिए निर्देशित सेटअप और बैकग्राउंड सेवा सहित FNB Desktop Node। इसमें बिना Docker वाला अंतर्निहित इंजन (SQLite + स्थानीय स्टोरेज) है; उन्नत मोड में Docker Compose वैकल्पिक है।",
-            size: "~33.7 MB",
-            status: "v0.3.17 लाइव · अपडेट 2026-12-28",
+            size: "~33.9 MB",
+            status: "v0.3.18 लाइव · अपडेट 2026-12-29",
             actions: [{ label: "Windows (.exe) डाउनलोड करें" }],
           },
           {
@@ -415,7 +415,7 @@ export const hi = {
             platform: "Linux",
             detail: "CLI बूटस्ट्रैप टूल · नोड कंटेनर बनाता और सँभालता है (स्थानीय Docker आवश्यक)।",
             size: "~13.4 MB",
-            status: "v0.3.17 लाइव · अपडेट 2026-12-28",
+            status: "v0.3.18 लाइव · अपडेट 2026-12-29",
             installHint: "एक-पंक्ति इंस्टॉल (amd64 / arm64 स्वतः पहचान)",
             actions: [
               { label: "amd64 डाउनलोड करें" },
@@ -429,15 +429,15 @@ export const hi = {
       badge: "आपके लिए अनुशंसित",
       macos: {
         title: "इस कंप्यूटर पर macOS पहचाना गया",
-        desc: "अनुशंसा: FNB Desktop Node v0.3.17 (Apple Silicon और Intel के लिए .dmg)",
+        desc: "अनुशंसा: FNB Desktop Node v0.3.18 (Apple Silicon और Intel के लिए .dmg)",
       },
       windows: {
         title: "इस कंप्यूटर पर Windows पहचाना गया",
-        desc: "अनुशंसा: FNB Desktop Node v0.3.17 इंस्टॉलर (Windows 10 / 11 के लिए .exe)",
+        desc: "अनुशंसा: FNB Desktop Node v0.3.18 इंस्टॉलर (Windows 10 / 11 के लिए .exe)",
       },
       linux: {
         title: "इस कंप्यूटर पर Linux पहचाना गया",
-        desc: "नीचे amd64 या arm64 चुनें, या एक-पंक्ति इंस्टॉल कमांड उपयोग करें (v0.3.17)",
+        desc: "नीचे amd64 या arm64 चुनें, या एक-पंक्ति इंस्टॉल कमांड उपयोग करें (v0.3.18)",
       },
     },
     qr: {
@@ -536,14 +536,14 @@ export const hi = {
         role: "इंजीनियरिंग · डुअल-नोड",
         time: "13:20",
         unread: 0,
-        preview: "होम NAS सिंक एकदम स्थिर है। आज रात v0.3.17 जारी होगा।",
+        preview: "होम NAS सिंक एकदम स्थिर है। आज रात v0.3.18 जारी होगा।",
         memoryTitle: "होम NAS फ़्रीज़ और रात्रिकालीन बैकअप",
         memoryNote: "स्वचालित सुबह 03:30 कोल्ड बैकअप · आपके हार्डवेयर पर",
-        autoReply: "बढ़िया — अब मैं Desktop Node v0.3.17 का चेकसम मैनिफ़ेस्ट अपडेट कर रहा हूँ।",
+        autoReply: "बढ़िया — अब मैं Desktop Node v0.3.18 का चेकसम मैनिफ़ेस्ट अपडेट कर रहा हूँ।",
         messages: [
           { id: "m1", me: false, sender: "कबीर मेहता", time: "11:40", text: "स्टैंडबाय नोड के स्टोरेज वॉल्यूम और रात के बैकअप कार्य की जाँच कर ली है।" },
           { id: "m2", me: true, sender: "मैं", time: "12:05", text: "अच्छा — अब से मुख्य होम NAS हमारे स्थायी संग्रह के रूप में केवल-जोड़ें मोड में रहेगा।" },
-          { id: "m3", me: false, sender: "कबीर मेहता", time: "13:20", text: "होम NAS सिंक बिल्कुल स्थिर है। आज रात Desktop Node v0.3.17 जारी कर रहे हैं।" },
+          { id: "m3", me: false, sender: "कबीर मेहता", time: "13:20", text: "होम NAS सिंक बिल्कुल स्थिर है। आज रात Desktop Node v0.3.18 जारी कर रहे हैं।" },
         ],
       },
       {

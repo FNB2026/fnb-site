@@ -38,10 +38,10 @@ export const ru = {
     titleEm: "центр отношений.",
     intro:
       "FNB — это локально-ориентированная система личной памяти и отношений. Переписки, голосовые заметки, фото и места остаются на ваших устройствах. ИИ готовит черновики — что сохранять, всегда решаете вы.",
-    primaryCta: "Скачать v0.3.17",
+    primaryCta: "Скачать v0.3.18",
     demoCta: "Открыть демо",
     featuresCta: "Функции и архитектура",
-    fine: "FNB Desktop Node v0.3.17 доступен · macOS, Windows и Linux ↓",
+    fine: "FNB Desktop Node v0.3.18 доступен · macOS, Windows и Linux ↓",
     pills: [
       { label: "Данные остаются у вас", detail: "На вашем компьютере, запасном телефоне или домашнем сервере" },
       { label: "Понятное происхождение", detail: "Голос, фото, места и правки сохраняют источник" },
@@ -229,19 +229,19 @@ export const ru = {
         groupLabel: "ДЕСКТОП И УЗЛЫ",
         groupTitle: "FNB Desktop Node и Pocket Node",
         items: [
-          { platformId: "macos", platform: "macOS", detail: "Apple Silicon и Intel — узел и локальная расшифровка.", size: "~68,9 МБ", status: "v0.3.17 доступна · 2026-12-28", actions: [{ label: "macOS (.dmg)" }] },
-          { platformId: "windows", platform: "Windows", detail: "Windows 10 / 11 со встроенным движком без Docker (Compose по выбору).", size: "~33,7 МБ", status: "v0.3.17 доступна · 2026-12-28", actions: [{ label: "Windows (.exe)" }] },
+          { platformId: "macos", platform: "macOS", detail: "Apple Silicon и Intel — узел и локальная расшифровка.", size: "~68,9 МБ", status: "v0.3.18 доступна · 2026-12-29", actions: [{ label: "macOS (.dmg)" }] },
+          { platformId: "windows", platform: "Windows", detail: "Windows 10 / 11 со встроенным движком без Docker (Compose по выбору).", size: "~33,7 МБ", status: "v0.3.18 доступна · 2026-12-29", actions: [{ label: "Windows (.exe)" }] },
           { platformId: "pocket-node", platform: "Pocket Node (Android)", detail: "Превращает старый Android в тихий узел 24/7.", size: "~28,2 МБ", status: "v0.3.16 доступна · 2026-12-28", actions: [{ label: "Android (.apk)" }] },
           { platformId: "docker", platform: "Docker / Сервер", detail: "Для серверов и NAS без GUI. Заполните .env и выполните docker compose up -d.", status: "Core v0.3.25 · 2026-12-28", installHint: "Образ (amd64 / arm64)", actions: [{ label: "compose.yml" }, { label: ".env" }] },
-          { platformId: "linux", platform: "Linux", detail: "CLI-инструмент для настройки и управления контейнерами.", size: "~13,4 МБ", status: "v0.3.17 доступна · 2026-12-28", installHint: "Установка в одну строку (amd64 / arm64)", actions: [{ label: "amd64" }, { label: "arm64" }] },
+          { platformId: "linux", platform: "Linux", detail: "CLI-инструмент для настройки и управления контейнерами.", size: "~13,4 МБ", status: "v0.3.18 доступна · 2026-12-29", installHint: "Установка в одну строку (amd64 / arm64)", actions: [{ label: "amd64" }, { label: "arm64" }] },
         ],
       },
     ],
     recommend: {
       badge: "Рекомендуем",
-      macos: { title: "Обнаружена macOS", desc: "Рекомендуем FNB Desktop Node v0.3.17 (.dmg)" },
-      windows: { title: "Обнаружена Windows", desc: "Рекомендуем FNB Desktop Node v0.3.17 (.exe)" },
-      linux: { title: "Обнаружен Linux", desc: "Выберите amd64 / arm64 или команду установки (v0.3.17)" },
+      macos: { title: "Обнаружена macOS", desc: "Рекомендуем FNB Desktop Node v0.3.18 (.dmg)" },
+      windows: { title: "Обнаружена Windows", desc: "Рекомендуем FNB Desktop Node v0.3.18 (.exe)" },
+      linux: { title: "Обнаружен Linux", desc: "Выберите amd64 / arm64 или команду установки (v0.3.18)" },
     },
     qr: {
       android: { trigger: "QR для Android APK", title: "QR для Android APK", hint: "Наведите камеру телефона" },
@@ -309,14 +309,14 @@ export const ru = {
       },
       {
         id: "mingyuan", name: "Дэвид Чен", short: "ДЧ", av: "av0", role: "Разработка · Двойной узел", time: "13:20", unread: 0,
-        preview: "Синхронизация стабильна. Вечером выпуск v0.3.17.",
+        preview: "Синхронизация стабильна. Вечером выпуск v0.3.18.",
         memoryTitle: "Ночной бэкап узла",
         memoryNote: "Ежедневно в 03:30 · свой диск",
         autoReply: "Принял, обновляю контрольные суммы.",
         messages: [
           { id: "m1", me: false, sender: "Дэвид Чен", time: "11:40", text: "Проверил резервный узел и ночную копию." },
           { id: "m2", me: true, sender: "Я", time: "12:05", text: "Отлично, основной узел оставляем строго изолированным." },
-          { id: "m3", me: false, sender: "Дэвид Чен", time: "13:20", text: "Готовим v0.3.17 к вечеру." },
+          { id: "m3", me: false, sender: "Дэвид Чен", time: "13:20", text: "Готовим v0.3.18 к вечеру." },
         ],
       },
       {

@@ -38,10 +38,10 @@ export const es = {
     titleEm: "el centro.",
     intro:
       "FNB es un sistema local-first de memoria personal y relaciones. Tus conversaciones, audios, fotos y lugares viven en tu propio equipo. La IA prepara borradores; tú decides siempre qué se guarda.",
-    primaryCta: "Descargar v0.3.17",
+    primaryCta: "Descargar v0.3.18",
     demoCta: "Probar demo en vivo",
     featuresCta: "Funciones y arquitectura",
-    fine: "FNB Nodo de escritorio v0.3.17 disponible · macOS, Windows y Linux ↓",
+    fine: "FNB Nodo de escritorio v0.3.18 disponible · macOS, Windows y Linux ↓",
     pills: [
       { label: "Tus datos siguen contigo", detail: "En tu computadora, teléfono extra o servidor doméstico" },
       { label: "Origen trazable", detail: "Audio, fotos, lugares y cambios guardan su fuente" },
@@ -230,19 +230,19 @@ export const es = {
         groupLabel: "ESCRITORIO Y NODOS",
         groupTitle: "FNB Desktop Node y Pocket Node",
         items: [
-          { platformId: "macos", platform: "macOS", detail: "Apple Silicon e Intel: nodo local y transcripción opcional.", size: "~68,9 MB", status: "v0.3.17 activa · 2026-12-28", actions: [{ label: "macOS (.dmg)" }] },
-          { platformId: "windows", platform: "Windows", detail: "Windows 10 / 11 con motor integrado sin Docker (Compose opcional).", size: "~33,7 MB", status: "v0.3.17 activa · 2026-12-28", actions: [{ label: "Windows (.exe)" }] },
+          { platformId: "macos", platform: "macOS", detail: "Apple Silicon e Intel: nodo local y transcripción opcional.", size: "~69,3 MB", status: "v0.3.18 activa · 2026-12-29", actions: [{ label: "macOS (.dmg)" }] },
+          { platformId: "windows", platform: "Windows", detail: "Windows 10 / 11 con motor integrado sin Docker (Compose opcional).", size: "~33,9 MB", status: "v0.3.18 activa · 2026-12-29", actions: [{ label: "Windows (.exe)" }] },
           { platformId: "pocket-node", platform: "Pocket Node (Android)", detail: "Convierte un Android libre en un nodo silencioso 24/7.", size: "~28,2 MB", status: "v0.3.16 activa · 2026-12-28", actions: [{ label: "Android (.apk)" }] },
           { platformId: "docker", platform: "Docker / Servidor", detail: "Para servidores y NAS sin entorno gráfico. Completa .env y ejecuta docker compose up -d.", status: "Core v0.3.25 · 2026-12-28", installHint: "Imagen (amd64 / arm64)", actions: [{ label: "compose.yml" }, { label: ".env" }] },
-          { platformId: "linux", platform: "Linux", detail: "Herramienta CLI para crear y administrar contenedores.", size: "~13,4 MB", status: "v0.3.17 activa · 2026-12-28", installHint: "Instalación en una línea (amd64 / arm64)", actions: [{ label: "amd64" }, { label: "arm64" }] },
+          { platformId: "linux", platform: "Linux", detail: "Herramienta CLI para crear y administrar contenedores.", size: "~13,4 MB", status: "v0.3.18 activa · 2026-12-29", installHint: "Instalación en una línea (amd64 / arm64)", actions: [{ label: "amd64" }, { label: "arm64" }] },
         ],
       },
     ],
     recommend: {
       badge: "Recomendado",
-      macos: { title: "macOS detectado", desc: "Recomendado: FNB Desktop Node v0.3.17 (.dmg)" },
-      windows: { title: "Windows detectado", desc: "Recomendado: FNB Desktop Node v0.3.17 (.exe)" },
-      linux: { title: "Linux detectado", desc: "Elige amd64 / arm64 o la instalación rápida (v0.3.17)" },
+      macos: { title: "macOS detectado", desc: "Recomendado: FNB Desktop Node v0.3.18 (.dmg)" },
+      windows: { title: "Windows detectado", desc: "Recomendado: FNB Desktop Node v0.3.18 (.exe)" },
+      linux: { title: "Linux detectado", desc: "Elige amd64 / arm64 o la instalación rápida (v0.3.18)" },
     },
     qr: {
       android: { trigger: "QR para APK Android", title: "QR para APK Android", hint: "Escanea con tu teléfono" },
@@ -310,14 +310,14 @@ export const es = {
       },
       {
         id: "mingyuan", name: "David Chen", short: "DC", av: "av0", role: "Ingeniería · Doble nodo", time: "13:20", unread: 0,
-        preview: "Sincronización estable. Publicando v0.3.17 esta noche.",
+        preview: "Sincronización estable. Publicando v0.3.18 esta noche.",
         memoryTitle: "Respaldo nocturno del nodo",
         memoryNote: "Respaldo automático 03:30 · disco propio",
         autoReply: "De acuerdo, actualizo las sumas de verificación.",
         messages: [
           { id: "m1", me: false, sender: "David Chen", time: "11:40", text: "Probé el respaldo nocturno del nodo secundario." },
           { id: "m2", me: true, sender: "Yo", time: "12:05", text: "Bien, el nodo principal se mantiene aislado siempre." },
-          { id: "m3", me: false, sender: "David Chen", time: "13:20", text: "Todo listo para lanzar v0.3.17 hoy." },
+          { id: "m3", me: false, sender: "David Chen", time: "13:20", text: "Todo listo para lanzar v0.3.18 hoy." },
         ],
       },
       {

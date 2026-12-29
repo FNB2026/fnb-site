@@ -38,10 +38,10 @@ export const vi = {
     titleEm: "trung tâm.",
     intro:
       "FNB là hệ thống ký ức và quan hệ cá nhân ưu tiên cục bộ. Tin nhắn, ghi âm, ảnh và địa điểm của bạn luôn nằm trên phần cứng do chính bạn sở hữu. AI giúp soạn thảo nháp — bạn luôn là người quyết định giữ lại gì.",
-    primaryCta: "Tải v0.3.17",
+    primaryCta: "Tải v0.3.18",
     demoCta: "Dùng thử trực tiếp",
     featuresCta: "Tính năng & Kiến trúc",
-    fine: "FNB Desktop Node v0.3.17 đã phát hành · Hỗ trợ macOS, Windows & Linux ↓",
+    fine: "FNB Desktop Node v0.3.18 đã phát hành · Hỗ trợ macOS, Windows & Linux ↓",
     pills: [
       { label: "Dữ liệu ở lại với bạn", detail: "Lưu trên máy tính, điện thoại cũ hoặc máy chủ tại nhà của bạn" },
       { label: "Ký ức truy xuất nguồn gốc", detail: "Giọng nói, ảnh, địa điểm và chỉnh sửa luôn giữ nguyên nguồn" },
@@ -379,16 +379,16 @@ export const vi = {
             platformId: "macos",
             platform: "macOS",
             detail: "FNB Desktop Node cho Apple Silicon & Intel — vận hành nút cục bộ và AI cục bộ tùy chọn.",
-            size: "~68.9 MB",
-            status: "v0.3.17 Đã phát hành · Cập nhật 2026-12-28",
+            size: "~69.3 MB",
+            status: "v0.3.18 Đã phát hành · Cập nhật 2026-12-29",
             actions: [{ label: "Tải macOS (.dmg)" }],
           },
           {
             platformId: "windows",
             platform: "Windows",
             detail: "FNB Desktop Node cho Windows 10 / 11 kèm hướng dẫn cài đặt và dịch vụ chạy nền. Tích hợp sẵn nhân không cần Docker (SQLite + lưu trữ cục bộ); Docker Compose là tùy chọn ở chế độ nâng cao.",
-            size: "~33.7 MB",
-            status: "v0.3.17 Đã phát hành · Cập nhật 2026-12-28",
+            size: "~33.9 MB",
+            status: "v0.3.18 Đã phát hành · Cập nhật 2026-12-29",
             actions: [{ label: "Tải Windows (.exe)" }],
           },
           {
@@ -415,7 +415,7 @@ export const vi = {
             platform: "Linux",
             detail: "Công cụ khởi tạo CLI · tạo và quản lý container nút (cần cài sẵn Docker cục bộ).",
             size: "~13.4 MB",
-            status: "v0.3.17 Đã phát hành · Cập nhật 2026-12-28",
+            status: "v0.3.18 Đã phát hành · Cập nhật 2026-12-29",
             installHint: "Lệnh cài một dòng (tự nhận diện amd64 / arm64)",
             actions: [
               { label: "Tải amd64" },
@@ -429,15 +429,15 @@ export const vi = {
       badge: "Đề xuất cho bạn",
       macos: {
         title: "Phát hiện macOS trên máy tính này",
-        desc: "Đề xuất: FNB Desktop Node v0.3.17 (.dmg cho Apple Silicon & Intel)",
+        desc: "Đề xuất: FNB Desktop Node v0.3.18 (.dmg cho Apple Silicon & Intel)",
       },
       windows: {
         title: "Phát hiện Windows trên máy tính này",
-        desc: "Đề xuất: Bộ cài FNB Desktop Node v0.3.17 (.exe cho Windows 10 / 11)",
+        desc: "Đề xuất: Bộ cài FNB Desktop Node v0.3.18 (.exe cho Windows 10 / 11)",
       },
       linux: {
         title: "Phát hiện Linux trên máy tính này",
-        desc: "Chọn amd64 hoặc arm64 bên dưới, hoặc dùng lệnh cài một dòng (v0.3.17)",
+        desc: "Chọn amd64 hoặc arm64 bên dưới, hoặc dùng lệnh cài một dòng (v0.3.18)",
       },
     },
     qr: {
@@ -536,14 +536,14 @@ export const vi = {
         role: "Kỹ thuật · Hai nút",
         time: "13:20",
         unread: 0,
-        preview: "Đồng bộ NAS tại nhà rất ổn định. Tối nay phát hành v0.3.17.",
+        preview: "Đồng bộ NAS tại nhà rất ổn định. Tối nay phát hành v0.3.18.",
         memoryTitle: "Chốt lưu trữ NAS & sao lưu ban đêm",
         memoryNote: "Tự động sao lưu lạnh 03:30 sáng · Nằm trên phần cứng của bạn",
-        autoReply: "Ok — mình đang cập nhật tệp kiểm tra checksum cho Desktop Node v0.3.17.",
+        autoReply: "Ok — mình đang cập nhật tệp kiểm tra checksum cho Desktop Node v0.3.18.",
         messages: [
           { id: "m1", me: false, sender: "Tuấn Kiệt", time: "11:40", text: "Đã kiểm tra xong ổ lưu trữ của nút dự phòng và tác vụ sao lưu ban đêm." },
           { id: "m2", me: true, sender: "Tôi", time: "12:05", text: "Tuyệt — từ giờ NAS chính ở nhà giữ chế độ chỉ ghi thêm làm kho lưu trữ vĩnh viễn." },
-          { id: "m3", me: false, sender: "Tuấn Kiệt", time: "13:20", text: "Đồng bộ song song NAS tại nhà rất ổn định. Tối nay đẩy bản Desktop Node v0.3.17." },
+          { id: "m3", me: false, sender: "Tuấn Kiệt", time: "13:20", text: "Đồng bộ song song NAS tại nhà rất ổn định. Tối nay đẩy bản Desktop Node v0.3.18." },
         ],
       },
       {

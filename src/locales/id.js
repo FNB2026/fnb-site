@@ -38,10 +38,10 @@ export const id = {
     titleEm: "ke pusatnya.",
     intro:
       "FNB adalah sistem memori dan relasi pribadi berbasis lokal-utama. Obrolan, catatan suara, foto, dan tempat Anda tetap tersimpan di perangkat milik Anda sendiri. AI membantu menyusun draf — Anda selalu menentukan apa yang disimpan.",
-    primaryCta: "Unduh v0.3.17",
+    primaryCta: "Unduh v0.3.18",
     demoCta: "Coba Demo Langsung",
     featuresCta: "Fitur & Arsitektur",
-    fine: "FNB Desktop Node v0.3.17 sudah tersedia · Mendukung macOS, Windows & Linux ↓",
+    fine: "FNB Desktop Node v0.3.18 sudah tersedia · Mendukung macOS, Windows & Linux ↓",
     pills: [
       { label: "Data tetap milik Anda", detail: "Tersimpan di komputer, ponsel cadangan, atau server rumah Anda" },
       { label: "Memori dapat ditelusuri", detail: "Suara, foto, tempat, dan suntingan selalu menyimpan sumbernya" },
@@ -379,16 +379,16 @@ export const id = {
             platformId: "macos",
             platform: "macOS",
             detail: "FNB Desktop Node untuk Apple Silicon & Intel — menjalankan node lokal dan komputasi AI lokal opsional.",
-            size: "~68.9 MB",
-            status: "v0.3.17 Rilis · Diperbarui 2026-12-28",
+            size: "~69.3 MB",
+            status: "v0.3.18 Rilis · Diperbarui 2026-12-29",
             actions: [{ label: "Unduh macOS (.dmg)" }],
           },
           {
             platformId: "windows",
             platform: "Windows",
             detail: "FNB Desktop Node untuk Windows 10 / 11 dengan panduan pemasangan dan layanan latar belakang. Dilengkapi mesin bawaan tanpa Docker (SQLite + penyimpanan lokal); Docker Compose opsional di mode lanjutan.",
-            size: "~33.7 MB",
-            status: "v0.3.17 Rilis · Diperbarui 2026-12-28",
+            size: "~33.9 MB",
+            status: "v0.3.18 Rilis · Diperbarui 2026-12-29",
             actions: [{ label: "Unduh Windows (.exe)" }],
           },
           {
@@ -415,7 +415,7 @@ export const id = {
             platform: "Linux",
             detail: "Alat bootstrap CLI · membuat dan mengelola kontainer node (memerlukan Docker lokal).",
             size: "~13.4 MB",
-            status: "v0.3.17 Rilis · Diperbarui 2026-12-28",
+            status: "v0.3.18 Rilis · Diperbarui 2026-12-29",
             installHint: "Pemasangan satu baris (deteksi otomatis amd64 / arm64)",
             actions: [
               { label: "Unduh amd64" },
@@ -429,15 +429,15 @@ export const id = {
       badge: "Direkomendasikan untuk Anda",
       macos: {
         title: "Terdeteksi macOS di komputer ini",
-        desc: "Rekomendasi: FNB Desktop Node v0.3.17 (.dmg untuk Apple Silicon & Intel)",
+        desc: "Rekomendasi: FNB Desktop Node v0.3.18 (.dmg untuk Apple Silicon & Intel)",
       },
       windows: {
         title: "Terdeteksi Windows di komputer ini",
-        desc: "Rekomendasi: Pemasang FNB Desktop Node v0.3.17 (.exe untuk Windows 10 / 11)",
+        desc: "Rekomendasi: Pemasang FNB Desktop Node v0.3.18 (.exe untuk Windows 10 / 11)",
       },
       linux: {
         title: "Terdeteksi Linux di komputer ini",
-        desc: "Pilih amd64 atau arm64 di bawah, atau gunakan perintah pasang satu baris (v0.3.17)",
+        desc: "Pilih amd64 atau arm64 di bawah, atau gunakan perintah pasang satu baris (v0.3.18)",
       },
     },
     qr: {
@@ -536,14 +536,14 @@ export const id = {
         role: "Teknis · Dual-Node",
         time: "13:20",
         unread: 0,
-        preview: "Sinkron NAS rumah sangat stabil. Rilis v0.3.17 malam ini.",
+        preview: "Sinkron NAS rumah sangat stabil. Rilis v0.3.18 malam ini.",
         memoryTitle: "Arsip NAS Rumah & Cadangan Malam",
         memoryNote: "Cadangan dingin otomatis 03.30 · Tetap di perangkat Anda",
-        autoReply: "Siap — sekarang saya perbarui manifes checksum untuk Desktop Node v0.3.17.",
+        autoReply: "Siap — sekarang saya perbarui manifes checksum untuk Desktop Node v0.3.18.",
         messages: [
           { id: "m1", me: false, sender: "Bima Santoso", time: "11:40", text: "Sudah memeriksa volume penyimpanan node cadangan dan tugas backup malam." },
           { id: "m2", me: true, sender: "Saya", time: "12:05", text: "Mantap — NAS utama rumah tetap mode tambah-saja sebagai arsip permanen kita mulai sekarang." },
-          { id: "m3", me: false, sender: "Bima Santoso", time: "13:20", text: "Sinkron aktif-aktif NAS rumah sangat stabil. Desktop Node v0.3.17 meluncur malam ini." },
+          { id: "m3", me: false, sender: "Bima Santoso", time: "13:20", text: "Sinkron aktif-aktif NAS rumah sangat stabil. Desktop Node v0.3.18 meluncur malam ini." },
         ],
       },
       {

@@ -38,10 +38,10 @@ export const zhHans = {
     titleEm: "关系的中心。",
     intro:
       "FNB 是一套本地优先的个人记忆与关系系统。日常对话、原声、照片与地点都留在你自己掌控的设备里；AI 帮你整理线索，要不要记下来，永远等你点头。",
-    primaryCta: "立即下载 v0.3.17",
+    primaryCta: "立即下载 v0.3.18",
     demoCta: "直接在线体验",
     featuresCta: "查看功能与架构",
-    fine: "FNB 桌面节点 v0.3.17 已开放公开下载 · 支持 macOS / Windows / Linux ↓",
+    fine: "FNB 桌面节点 v0.3.18 已开放公开下载 · 支持 macOS / Windows / Linux ↓",
     pills: [
       { label: "数据只留在你手里", detail: "存在你自己的电脑、旧手机或家庭主机" },
       { label: "每段记忆都有出处", detail: "原声、照片、地点与每次修改都留痕" },
@@ -378,16 +378,16 @@ export const zhHans = {
             platformId: "macos",
             platform: "Mac（macOS）",
             detail: "FNB 桌面节点 · 支持 Apple Silicon 与 Intel，可同时作为本地语音转写与整理算力。",
-            size: "约 68.9 MB",
-            status: "v0.3.17 可下载 · 更新于 2026-12-28",
+            size: "约 69.3 MB",
+            status: "v0.3.18 可下载 · 更新于 2026-12-29",
             actions: [{ label: "下载 macOS (.dmg)" }],
           },
           {
             platformId: "windows",
             platform: "Windows",
             detail: "FNB 桌面节点 · Windows 10 / 11 图形化安装与后台常驻，默认内置免 Docker 本地引擎（SQLite + 本地存储），高级模式可选 Docker Compose。",
-            size: "约 33.7 MB",
-            status: "v0.3.17 可下载 · 更新于 2026-12-28",
+            size: "约 33.9 MB",
+            status: "v0.3.18 可下载 · 更新于 2026-12-29",
             actions: [{ label: "下载 Windows (.exe)" }],
           },
           {
@@ -414,7 +414,7 @@ export const zhHans = {
             platform: "Linux",
             detail: "CLI 引导工具 · 自动生成并管理节点容器（需本机 Docker 环境）。",
             size: "约 13.4 MB",
-            status: "v0.3.17 可下载 · 更新于 2026-12-28",
+            status: "v0.3.18 可下载 · 更新于 2026-12-29",
             installHint: "终端一键安装（自动识别 amd64 / arm64）",
             actions: [
               { label: "下载 amd64" },
@@ -428,15 +428,15 @@ export const zhHans = {
       badge: "当前设备推荐",
       macos: {
         title: "已识别你正在使用 macOS",
-        desc: "推荐直接下载 FNB 桌面节点 v0.3.17（支持 Apple Silicon 与 Intel）",
+        desc: "推荐直接下载 FNB 桌面节点 v0.3.18（支持 Apple Silicon 与 Intel）",
       },
       windows: {
         title: "已识别你正在使用 Windows",
-        desc: "推荐直接下载 FNB 桌面节点 v0.3.17 图形化安装包（支持 Windows 10 / 11）",
+        desc: "推荐直接下载 FNB 桌面节点 v0.3.18 图形化安装包（支持 Windows 10 / 11）",
       },
       linux: {
         title: "已识别你正在使用 Linux",
-        desc: "选择 amd64 或 arm64 安装包，或直接使用下方命令一键安装（v0.3.17）",
+        desc: "选择 amd64 或 arm64 安装包，或直接使用下方命令一键安装（v0.3.18）",
       },
     },
     qr: {
@@ -535,14 +535,14 @@ export const zhHans = {
         role: "研发伙伴 · 双活节点",
         time: "13:20",
         unread: 0,
-        preview: "家里主节点双活同步跑稳了，晚上发 v0.3.17。",
+        preview: "家里主节点双活同步跑稳了，晚上发 v0.3.18。",
         memoryTitle: "家庭主节点封账与备份隔离",
         memoryNote: "每日 03:30 自动冷备 · 数据留在自有硬盘",
         autoReply: "收到，我同步更新一下桌面端安装包校验清单。",
         messages: [
           { id: "m1", me: false, sender: "陈明远", time: "11:40", text: "刚才把备用节点的自动备份和外网通道都测通了。" },
           { id: "m2", me: true, sender: "我", time: "12:05", text: "好，以后家里主节点就当正式长期账本跑，不再做清空测试。" },
-          { id: "m3", me: false, sender: "陈明远", time: "13:20", text: "家里主节点双活同步跑稳了，晚上把 FNB 桌面节点 v0.3.17 发出去。" },
+          { id: "m3", me: false, sender: "陈明远", time: "13:20", text: "家里主节点双活同步跑稳了，晚上把 FNB 桌面节点 v0.3.18 发出去。" },
         ],
       },
       {

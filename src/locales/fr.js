@@ -38,10 +38,10 @@ export const fr = {
     titleEm: "au centre.",
     intro:
       "FNB est un système local-first de mémoire personnelle et de relations. Vos messages, notes vocales, photos et lieux restent sur vos propres appareils. L’IA prépare des brouillons ; vous décidez toujours de ce qui reste.",
-    primaryCta: "Télécharger v0.3.17",
+    primaryCta: "Télécharger v0.3.18",
     demoCta: "Essayer la démo",
     featuresCta: "Fonctions & Architecture",
-    fine: "FNB Nœud de bureau v0.3.17 est disponible · macOS, Windows & Linux ↓",
+    fine: "FNB Nœud de bureau v0.3.18 est disponible · macOS, Windows & Linux ↓",
     pills: [
       { label: "Vos données restent chez vous", detail: "Sur votre ordinateur, ancien téléphone ou serveur domestique" },
       { label: "Origine traçable", detail: "Voix, photos, lieux et corrections conservent leur source" },
@@ -230,19 +230,19 @@ export const fr = {
         groupLabel: "BUREAU & NŒUDS PRIVÉS",
         groupTitle: "FNB Desktop Node & Pocket Node",
         items: [
-          { platformId: "macos", platform: "macOS", detail: "Pour Apple Silicon & Intel — nœud local et transcription optionnelle.", size: "env. 68,9 Mo", status: "v0.3.17 disponible · 2026-12-28", actions: [{ label: "macOS (.dmg)" }] },
-          { platformId: "windows", platform: "Windows", detail: "Pour Windows 10 / 11 avec moteur intégré sans Docker (Compose en option).", size: "env. 33,7 Mo", status: "v0.3.17 disponible · 2026-12-28", actions: [{ label: "Windows (.exe)" }] },
+          { platformId: "macos", platform: "macOS", detail: "Pour Apple Silicon & Intel — nœud local et transcription optionnelle.", size: "env. 68,9 Mo", status: "v0.3.18 disponible · 2026-12-29", actions: [{ label: "macOS (.dmg)" }] },
+          { platformId: "windows", platform: "Windows", detail: "Pour Windows 10 / 11 avec moteur intégré sans Docker (Compose en option).", size: "env. 33,7 Mo", status: "v0.3.18 disponible · 2026-12-29", actions: [{ label: "Windows (.exe)" }] },
           { platformId: "pocket-node", platform: "Pocket Node (Android)", detail: "Transforme un ancien Android en nœud silencieux 24h/24.", size: "env. 28,2 Mo", status: "v0.3.16 disponible · 2026-12-28", actions: [{ label: "Android (.apk)" }] },
           { platformId: "docker", platform: "Docker / Sans interface", detail: "Pour serveurs et NAS. Remplissez .env puis lancez docker compose up -d.", status: "Core v0.3.25 · 2026-12-28", installHint: "Image (amd64 / arm64)", actions: [{ label: "compose.yml" }, { label: ".env" }] },
-          { platformId: "linux", platform: "Linux", detail: "Outil CLI gérant les conteneurs de votre nœud.", size: "env. 13,4 Mo", status: "v0.3.17 disponible · 2026-12-28", installHint: "Installation rapide (amd64 / arm64)", actions: [{ label: "amd64" }, { label: "arm64" }] },
+          { platformId: "linux", platform: "Linux", detail: "Outil CLI gérant les conteneurs de votre nœud.", size: "env. 13,4 Mo", status: "v0.3.18 disponible · 2026-12-29", installHint: "Installation rapide (amd64 / arm64)", actions: [{ label: "amd64" }, { label: "arm64" }] },
         ],
       },
     ],
     recommend: {
       badge: "Recommandé",
-      macos: { title: "macOS détecté", desc: "Recommandé : FNB Desktop Node v0.3.17 (.dmg)" },
-      windows: { title: "Windows détecté", desc: "Recommandé : FNB Desktop Node v0.3.17 (.exe)" },
-      linux: { title: "Linux détecté", desc: "Choisissez amd64 / arm64 ou la commande rapide (v0.3.17)" },
+      macos: { title: "macOS détecté", desc: "Recommandé : FNB Desktop Node v0.3.18 (.dmg)" },
+      windows: { title: "Windows détecté", desc: "Recommandé : FNB Desktop Node v0.3.18 (.exe)" },
+      linux: { title: "Linux détecté", desc: "Choisissez amd64 / arm64 ou la commande rapide (v0.3.18)" },
     },
     qr: {
       android: { trigger: "QR pour Android APK", title: "QR pour Android APK", hint: "Scannez avec votre téléphone" },
@@ -310,14 +310,14 @@ export const fr = {
       },
       {
         id: "mingyuan", name: "David Chen", short: "DC", av: "av0", role: "Ingénierie · Double nœud", time: "13:20", unread: 0,
-        preview: "Synchronisation stable. Sortie de v0.3.17 ce soir.",
+        preview: "Synchronisation stable. Sortie de v0.3.18 ce soir.",
         memoryTitle: "Sauvegarde nocturne du nœud",
         memoryNote: "Sauvegarde auto à 03 h 30 · disque local",
         autoReply: "Compris, je mets à jour les sommes de contrôle.",
         messages: [
           { id: "m1", me: false, sender: "David Chen", time: "11:40", text: "Le volume de secours et la sauvegarde nocturne sont validés." },
           { id: "m2", me: true, sender: "Moi", time: "12:05", text: "Parfait, le nœud principal reste isolé en permanence." },
-          { id: "m3", me: false, sender: "David Chen", time: "13:20", text: "Tout est prêt pour v0.3.17 ce soir." },
+          { id: "m3", me: false, sender: "David Chen", time: "13:20", text: "Tout est prêt pour v0.3.18 ce soir." },
         ],
       },
       {

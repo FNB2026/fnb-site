@@ -38,10 +38,10 @@ export const en = {
     titleEm: "the center.",
     intro:
       "FNB is a local-first personal memory and relationship system. Your chats, voice notes, photos, and places stay on hardware you own. AI helps organize drafts — you always decide what stays.",
-    primaryCta: "Download v0.3.17",
+    primaryCta: "Download v0.3.18",
     demoCta: "Try Live Demo",
     featuresCta: "Features & Architecture",
-    fine: "FNB Desktop Node v0.3.17 is live · Available for macOS, Windows & Linux ↓",
+    fine: "FNB Desktop Node v0.3.18 is live · Available for macOS, Windows & Linux ↓",
     pills: [
       { label: "Data stays with you", detail: "Stored on your own computer, spare phone, or home server" },
       { label: "Traceable memories", detail: "Voice, photos, places, and edits keep their source" },
@@ -379,16 +379,16 @@ export const en = {
             platformId: "macos",
             platform: "macOS",
             detail: "FNB Desktop Node for Apple Silicon & Intel — runs your local node and optional local AI compute.",
-            size: "~68.9 MB",
-            status: "v0.3.17 Live · Updated 2026-12-28",
+            size: "~69.3 MB",
+            status: "v0.3.18 Live · Updated 2026-12-29",
             actions: [{ label: "Download macOS (.dmg)" }],
           },
           {
             platformId: "windows",
             platform: "Windows",
             detail: "FNB Desktop Node for Windows 10 / 11 with guided setup and background service. Ships with a built-in Docker-free engine (SQLite + local storage); Docker Compose is optional in advanced mode.",
-            size: "~33.7 MB",
-            status: "v0.3.17 Live · Updated 2026-12-28",
+            size: "~33.9 MB",
+            status: "v0.3.18 Live · Updated 2026-12-29",
             actions: [{ label: "Download Windows (.exe)" }],
           },
           {
@@ -415,7 +415,7 @@ export const en = {
             platform: "Linux",
             detail: "CLI bootstrap tool · generates and manages node containers (requires local Docker).",
             size: "~13.4 MB",
-            status: "v0.3.17 Live · Updated 2026-12-28",
+            status: "v0.3.18 Live · Updated 2026-12-29",
             installHint: "One-line install (auto-detects amd64 / arm64)",
             actions: [
               { label: "Download amd64" },
@@ -429,15 +429,15 @@ export const en = {
       badge: "Recommended for you",
       macos: {
         title: "Detected macOS on this computer",
-        desc: "Recommended: FNB Desktop Node v0.3.17 (.dmg for Apple Silicon & Intel)",
+        desc: "Recommended: FNB Desktop Node v0.3.18 (.dmg for Apple Silicon & Intel)",
       },
       windows: {
         title: "Detected Windows on this computer",
-        desc: "Recommended: FNB Desktop Node v0.3.17 installer (.exe for Windows 10 / 11)",
+        desc: "Recommended: FNB Desktop Node v0.3.18 installer (.exe for Windows 10 / 11)",
       },
       linux: {
         title: "Detected Linux on this computer",
-        desc: "Choose amd64 or arm64 below, or use the one-line install command (v0.3.17)",
+        desc: "Choose amd64 or arm64 below, or use the one-line install command (v0.3.18)",
       },
     },
     qr: {
@@ -536,14 +536,14 @@ export const en = {
         role: "Engineering · Dual-Node",
         time: "13:20",
         unread: 0,
-        preview: "Home NAS sync is rock solid. Shipping v0.3.17 tonight.",
+        preview: "Home NAS sync is rock solid. Shipping v0.3.18 tonight.",
         memoryTitle: "Home NAS Freeze & Nightly Backup",
         memoryNote: "Automated 03:30 AM cold backup · Stays on your hardware",
-        autoReply: "Sounds good — updating the checksum manifest for Desktop Node v0.3.17 now.",
+        autoReply: "Sounds good — updating the checksum manifest for Desktop Node v0.3.18 now.",
         messages: [
           { id: "m1", me: false, sender: "David Chen", time: "11:40", text: "Verified the standby node storage volume and the nightly backup task." },
           { id: "m2", me: true, sender: "Me", time: "12:05", text: "Great — primary home NAS stays append-only as our permanent archive from now on." },
-          { id: "m3", me: false, sender: "David Chen", time: "13:20", text: "Home NAS active-active sync is rock solid. Shipping Desktop Node v0.3.17 tonight." },
+          { id: "m3", me: false, sender: "David Chen", time: "13:20", text: "Home NAS active-active sync is rock solid. Shipping Desktop Node v0.3.18 tonight." },
         ],
       },
       {

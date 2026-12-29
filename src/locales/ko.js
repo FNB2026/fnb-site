@@ -38,10 +38,10 @@ export const ko = {
     titleEm: "관계의 중심으로.",
     intro:
       "FNB는 로컬 우선 개인 기억·관계 시스템입니다. 일상 대화, 음성, 사진, 장소는 직접 관리하는 기기에 남습니다. AI는 초안을 정리할 뿐, 남길지 여부는 언제나 사용자가 결정합니다.",
-    primaryCta: "다운로드 v0.3.17",
+    primaryCta: "다운로드 v0.3.18",
     demoCta: "온라인으로 체험하기",
     featuresCta: "기능 및 구조 보기",
-    fine: "FNB 데스크톱 노드 v0.3.17 공개 · macOS / Windows / Linux 지원 ↓",
+    fine: "FNB 데스크톱 노드 v0.3.18 공개 · macOS / Windows / Linux 지원 ↓",
     pills: [
       { label: "데이터는 내 손안에", detail: "내 컴퓨터, 예비 스마트폰, 홈 서버에 보관" },
       { label: "모든 기억에 출처", detail: "음성·사진·장소·수정 이력이 그대로 남음" },
@@ -230,19 +230,19 @@ export const ko = {
         groupLabel: "데스크톱 & 개인 노드",
         groupTitle: "FNB 데스크톱 노드 & Pocket Node",
         items: [
-          { platformId: "macos", platform: "Mac (macOS)", detail: "Apple Silicon 및 Intel 지원. 로컬 음성 전사와 정리 연산 노드로도 동작합니다.", size: "약 68.9 MB", status: "v0.3.17 공개 · 2026-12-28 업데이트", actions: [{ label: "macOS 다운로드 (.dmg)" }] },
-          { platformId: "windows", platform: "Windows", detail: "Windows 10 / 11 지원. 기본으로 Docker 없는 내장 엔진을 포함합니다.", size: "약 33.7 MB", status: "v0.3.17 공개 · 2026-12-28 업데이트", actions: [{ label: "Windows 다운로드 (.exe)" }] },
+          { platformId: "macos", platform: "Mac (macOS)", detail: "Apple Silicon 및 Intel 지원. 로컬 음성 전사와 정리 연산 노드로도 동작합니다.", size: "약 69.3 MB", status: "v0.3.18 공개 · 2026-12-29 업데이트", actions: [{ label: "macOS 다운로드 (.dmg)" }] },
+          { platformId: "windows", platform: "Windows", detail: "Windows 10 / 11 지원. 기본으로 Docker 없는 내장 엔진을 포함합니다.", size: "약 33.9 MB", status: "v0.3.18 공개 · 2026-12-29 업데이트", actions: [{ label: "Windows 다운로드 (.exe)" }] },
           { platformId: "pocket-node", platform: "Pocket Node (Android 전용)", detail: "남는 Android 폰을 24시간 개인 노드로 활용하세요. 가로 거치 시 조용한 시계와 액자가 됩니다.", size: "약 28.2 MB", status: "v0.3.16 공개 · 2026-12-28 업데이트", actions: [{ label: "Android 다운로드 (.apk)" }] },
           { platformId: "docker", platform: "Docker / 헤드리스", detail: "GUI 없는 서버 및 가정용 NAS 컨테이너 환경용. .env 설정 후 docker compose up -d로 실행합니다.", status: "코어 v0.3.25 · 2026-12-28 업데이트", installHint: "이미지 주소 (amd64 / arm64)", actions: [{ label: "compose 받기" }, { label: ".env 예시" }] },
-          { platformId: "linux", platform: "Linux", detail: "CLI 부트스트랩 도구 · 로컬 Docker 환경에서 노드 컨테이너를 자동 관리합니다.", size: "약 13.4 MB", status: "v0.3.17 공개 · 2026-12-28 업데이트", installHint: "한 줄 설치 (amd64 / arm64 자동 감지)", actions: [{ label: "amd64 받기" }, { label: "arm64 받기" }] },
+          { platformId: "linux", platform: "Linux", detail: "CLI 부트스트랩 도구 · 로컬 Docker 환경에서 노드 컨테이너를 자동 관리합니다.", size: "약 13.4 MB", status: "v0.3.18 공개 · 2026-12-29 업데이트", installHint: "한 줄 설치 (amd64 / arm64 자동 감지)", actions: [{ label: "amd64 받기" }, { label: "arm64 받기" }] },
         ],
       },
     ],
     recommend: {
       badge: "이 기기에 추천",
-      macos: { title: "macOS 환경이 감지되었습니다", desc: "FNB 데스크톱 노드 v0.3.17 (.dmg) 설치를 권장합니다." },
-      windows: { title: "Windows 환경이 감지되었습니다", desc: "FNB 데스크톱 노드 v0.3.17 (.exe) 설치를 권장합니다." },
-      linux: { title: "Linux 환경이 감지되었습니다", desc: "amd64 / arm64 버전을 고르거나 한 줄 명령으로 설치하세요 (v0.3.17)." },
+      macos: { title: "macOS 환경이 감지되었습니다", desc: "FNB 데스크톱 노드 v0.3.18 (.dmg) 설치를 권장합니다." },
+      windows: { title: "Windows 환경이 감지되었습니다", desc: "FNB 데스크톱 노드 v0.3.18 (.exe) 설치를 권장합니다." },
+      linux: { title: "Linux 환경이 감지되었습니다", desc: "amd64 / arm64 버전을 고르거나 한 줄 명령으로 설치하세요 (v0.3.18)." },
     },
     qr: {
       android: { trigger: "QR로 Android 받기", title: "QR로 Android 받기", hint: "카메라나 브라우저로 스캔하세요" },
@@ -310,14 +310,14 @@ export const ko = {
       },
       {
         id: "mingyuan", name: "민수 김", short: "민", av: "av0", role: "개발 파트너 · 이중 노드", time: "13:20", unread: 0,
-        preview: "홈 노드 동기화 안정적. 오늘 밤 v0.3.17 배포.",
+        preview: "홈 노드 동기화 안정적. 오늘 밤 v0.3.18 배포.",
         memoryTitle: "홈 노드 운영과 새벽 백업",
         memoryNote: "매일 03:30 자동 백업 · 내 디스크 보관",
         autoReply: "좋아, 체크섬 목록도 같이 업데이트해 둘게.",
         messages: [
           { id: "m1", me: false, sender: "민수 김", time: "11:40", text: "예비 노드 저장소와 자동 백업 동작 확인했어." },
           { id: "m2", me: true, sender: "나", time: "12:05", text: "이제 주 노드는 초기화 없이 정식 기록장으로만 유지하자." },
-          { id: "m3", me: false, sender: "민수 김", time: "13:20", text: "동기화 안정적이야. 오늘 밤 v0.3.17 공개할게." },
+          { id: "m3", me: false, sender: "민수 김", time: "13:20", text: "동기화 안정적이야. 오늘 밤 v0.3.18 공개할게." },
         ],
       },
       {

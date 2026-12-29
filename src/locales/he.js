@@ -38,10 +38,10 @@ export const he = {
     titleEm: "למרכז.",
     intro:
       "FNB היא מערכת מקומית-קודם לזיכרון אישי וקשרים. השיחות, ההקלטות, התמונות והמקומות שלך נשארים על חומרה שבבעלותך. בינה מלאכותית עוזרת לארגן טיוטות — ההחלטה מה נשמר תמיד נשארת שלך.",
-    primaryCta: "הורדת v0.3.17",
+    primaryCta: "הורדת v0.3.18",
     demoCta: "נסו את הדמו החי",
     featuresCta: "יכולות וארכיטקטורה",
-    fine: "צומת שולחן העבודה FNB v0.3.17 זמין עכשיו · עבור macOS, Windows ו-Linux ↓",
+    fine: "צומת שולחן העבודה FNB v0.3.18 זמין עכשיו · עבור macOS, Windows ו-Linux ↓",
     pills: [
       { label: "הנתונים נשארים אצלך", detail: "שמור במחשב שלך, בטלפון רזרבי או בשרת הביתי" },
       { label: "זיכרונות עם מקור ברור", detail: "קול, תמונות, מקומות ועריכות שומרים על המקור שלהם" },
@@ -379,16 +379,16 @@ export const he = {
             platformId: "macos",
             platform: "macOS",
             detail: "FNB Desktop Node עבור Apple Silicon ו-Intel — מריץ את הצומת המקומי וחישוב AI מקומי אופציונלי.",
-            size: "~68.9 MB",
-            status: "v0.3.17 זמין · עודכן 2026-12-28",
+            size: "~69.3 MB",
+            status: "v0.3.18 זמין · עודכן 2026-12-29",
             actions: [{ label: "הורדה ל-macOS (.dmg)" }],
           },
           {
             platformId: "windows",
             platform: "Windows",
             detail: "FNB Desktop Node עבור Windows 10 / 11 עם התקנה מודרכת ושירות רקע. כולל מנוע מובנה ללא צורך ב-Docker (SQLite + אחסון מקומי); Docker Compose זמין כאופציה במצב מתקדם.",
-            size: "~33.7 MB",
-            status: "v0.3.17 זמין · עודכן 2026-12-28",
+            size: "~33.9 MB",
+            status: "v0.3.18 זמין · עודכן 2026-12-29",
             actions: [{ label: "הורדה ל-Windows (.exe)" }],
           },
           {
@@ -415,7 +415,7 @@ export const he = {
             platform: "Linux",
             detail: "כלי אתחול CLI · יוצר ומנהל את קונטיינרי הצומת (דורש Docker מקומי).",
             size: "~13.4 MB",
-            status: "v0.3.17 זמין · עודכן 2026-12-28",
+            status: "v0.3.18 זמין · עודכן 2026-12-29",
             installHint: "התקנה בשורה אחת (זיהוי אוטומטי של amd64 / arm64)",
             actions: [
               { label: "הורדת amd64" },
@@ -429,15 +429,15 @@ export const he = {
       badge: "מומלץ עבורך",
       macos: {
         title: "זוהתה מערכת macOS במחשב זה",
-        desc: "מומלץ: FNB Desktop Node v0.3.17 (קובץ .dmg עבור Apple Silicon ו-Intel)",
+        desc: "מומלץ: FNB Desktop Node v0.3.18 (קובץ .dmg עבור Apple Silicon ו-Intel)",
       },
       windows: {
         title: "זוהתה מערכת Windows במחשב זה",
-        desc: "מומלץ: מתקין FNB Desktop Node v0.3.17 (קובץ .exe עבור Windows 10 / 11)",
+        desc: "מומלץ: מתקין FNB Desktop Node v0.3.18 (קובץ .exe עבור Windows 10 / 11)",
       },
       linux: {
         title: "זוהתה מערכת Linux במחשב זה",
-        desc: "בחרו amd64 או arm64 למטה, או השתמשו בפקודת ההתקנה בשורה אחת (v0.3.17)",
+        desc: "בחרו amd64 או arm64 למטה, או השתמשו בפקודת ההתקנה בשורה אחת (v0.3.18)",
       },
     },
     qr: {
@@ -536,14 +536,14 @@ export const he = {
         role: "הנדסה · שני צמתים",
         time: "13:20",
         unread: 0,
-        preview: "הסנכרון עם ה-NAS הביתי יציב לחלוטין. משחררים v0.3.17 הערב.",
+        preview: "הסנכרון עם ה-NAS הביתי יציב לחלוטין. משחררים v0.3.18 הערב.",
         memoryTitle: "הקפאת NAS ביתי וגיבוי לילי",
         memoryNote: "גיבוי קר אוטומטי ב-03:30 · נשאר על החומרה שלך",
-        autoReply: "מעולה — מעדכן עכשיו את רשימת סכומי הביקורת עבור Desktop Node v0.3.17.",
+        autoReply: "מעולה — מעדכן עכשיו את רשימת סכומי הביקורת עבור Desktop Node v0.3.18.",
         messages: [
           { id: "m1", me: false, sender: "דייוויד צ׳ן", time: "11:40", text: "בדקתי את נפח האחסון בצומת הגיבוי ואת משימת הגיבוי הלילית." },
           { id: "m2", me: true, sender: "אני", time: "12:05", text: "מצוין — ה-NAS הביתי הראשי נשאר מעכשיו במצב הוספה בלבד כארכיון קבוע." },
-          { id: "m3", me: false, sender: "דייוויד צ׳ן", time: "13:20", text: "הסנכרון הפעיל-פעיל של ה-NAS הביתי יציב לחלוטין. משחררים Desktop Node v0.3.17 הערב." },
+          { id: "m3", me: false, sender: "דייוויד צ׳ן", time: "13:20", text: "הסנכרון הפעיל-פעיל של ה-NAS הביתי יציב לחלוטין. משחררים Desktop Node v0.3.18 הערב." },
         ],
       },
       {

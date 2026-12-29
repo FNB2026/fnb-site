@@ -41,7 +41,7 @@ export function detectMobilePlatform() {
   return null;
 }
 
-export const DESKTOP_RELEASE_VERSION = "0.3.17";
+export const DESKTOP_RELEASE_VERSION = "0.3.18";
 export const MOBILE_RELEASE_VERSION = "1.0.14";
 
 const PLATFORM_META = {

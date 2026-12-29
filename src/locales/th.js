@@ -38,10 +38,10 @@ export const th = {
     titleEm: "ตรงกลางอีกครั้ง",
     intro:
       "FNB คือระบบความทรงจำและความสัมพันธ์ส่วนบุคคลที่เก็บข้อมูลไว้ในเครื่องของคุณเองเป็นหลัก บทสนทนา บันทึกเสียง ภาพถ่าย และสถานที่อยู่บนฮาร์ดแวร์ที่คุณเป็นเจ้าของ AI ช่วยจัดร่างให้ — แต่คุณเป็นคนตัดสินใจเสมอว่าจะเก็บอะไรไว้",
-    primaryCta: "ดาวน์โหลด v0.3.17",
+    primaryCta: "ดาวน์โหลด v0.3.18",
     demoCta: "ลองเดโมสด",
     featuresCta: "ฟีเจอร์และสถาปัตยกรรม",
-    fine: "FNB Desktop Node v0.3.17 พร้อมใช้งานแล้ว · รองรับ macOS, Windows และ Linux ↓",
+    fine: "FNB Desktop Node v0.3.18 พร้อมใช้งานแล้ว · รองรับ macOS, Windows และ Linux ↓",
     pills: [
       { label: "ข้อมูลอยู่กับคุณ", detail: "เก็บบนคอมพิวเตอร์ โทรศัพท์สำรอง หรือเซิร์ฟเวอร์ที่บ้านของคุณ" },
       { label: "ความทรงจำที่ตรวจสอบที่มาได้", detail: "เสียง ภาพถ่าย สถานที่ และการแก้ไขยังคงเก็บต้นฉบับไว้เสมอ" },
@@ -379,16 +379,16 @@ export const th = {
             platformId: "macos",
             platform: "macOS",
             detail: "FNB Desktop Node สำหรับ Apple Silicon และ Intel — รันโหนดในเครื่องและเปิดใช้ AI ในเครื่องเพิ่มเติมได้",
-            size: "~68.9 MB",
-            status: "v0.3.17 เปิดใช้งาน · อัปเดต 2026-12-28",
+            size: "~69.3 MB",
+            status: "v0.3.18 เปิดใช้งาน · อัปเดต 2026-12-29",
             actions: [{ label: "ดาวน์โหลด macOS (.dmg)" }],
           },
           {
             platformId: "windows",
             platform: "Windows",
             detail: "FNB Desktop Node สำหรับ Windows 10 / 11 พร้อมตัวช่วยติดตั้งและบริการพื้นหลัง มาพร้อมเอนจินในตัวไม่ต้องใช้ Docker (SQLite + ที่เก็บในเครื่อง) และเลือกใช้ Docker Compose เพิ่มได้ในโหมดขั้นสูง",
-            size: "~33.7 MB",
-            status: "v0.3.17 เปิดใช้งาน · อัปเดต 2026-12-28",
+            size: "~33.9 MB",
+            status: "v0.3.18 เปิดใช้งาน · อัปเดต 2026-12-29",
             actions: [{ label: "ดาวน์โหลด Windows (.exe)" }],
           },
           {
@@ -415,7 +415,7 @@ export const th = {
             platform: "Linux",
             detail: "เครื่องมือตั้งต้นแบบ CLI · สร้างและจัดการคอนเทนเนอร์โหนด (ต้องมี Docker ในเครื่อง)",
             size: "~13.4 MB",
-            status: "v0.3.17 เปิดใช้งาน · อัปเดต 2026-12-28",
+            status: "v0.3.18 เปิดใช้งาน · อัปเดต 2026-12-29",
             installHint: "ติดตั้งบรรทัดเดียว (ตรวจจับ amd64 / arm64 อัตโนมัติ)",
             actions: [
               { label: "ดาวน์โหลด amd64" },
@@ -429,15 +429,15 @@ export const th = {
       badge: "แนะนำสำหรับคุณ",
       macos: {
         title: "ตรวจพบ macOS บนคอมพิวเตอร์เครื่องนี้",
-        desc: "แนะนำ: FNB Desktop Node v0.3.17 (.dmg สำหรับ Apple Silicon และ Intel)",
+        desc: "แนะนำ: FNB Desktop Node v0.3.18 (.dmg สำหรับ Apple Silicon และ Intel)",
       },
       windows: {
         title: "ตรวจพบ Windows บนคอมพิวเตอร์เครื่องนี้",
-        desc: "แนะนำ: ตัวติดตั้ง FNB Desktop Node v0.3.17 (.exe สำหรับ Windows 10 / 11)",
+        desc: "แนะนำ: ตัวติดตั้ง FNB Desktop Node v0.3.18 (.exe สำหรับ Windows 10 / 11)",
       },
       linux: {
         title: "ตรวจพบ Linux บนคอมพิวเตอร์เครื่องนี้",
-        desc: "เลือก amd64 หรือ arm64 ด้านล่าง หรือใช้คำสั่งติดตั้งบรรทัดเดียว (v0.3.17)",
+        desc: "เลือก amd64 หรือ arm64 ด้านล่าง หรือใช้คำสั่งติดตั้งบรรทัดเดียว (v0.3.18)",
       },
     },
     qr: {
@@ -536,14 +536,14 @@ export const th = {
         role: "วิศวกรรม · สองโหนด",
         time: "13:20",
         unread: 0,
-        preview: "ซิงก์ NAS ที่บ้านนิ่งมาก คืนนี้ปล่อย v0.3.17",
+        preview: "ซิงก์ NAS ที่บ้านนิ่งมาก คืนนี้ปล่อย v0.3.18",
         memoryTitle: "ปิดรอบ NAS บ้านและสำรองข้อมูลตอนดึก",
         memoryNote: "สำรองอัตโนมัติ 03:30 น. · อยู่บนฮาร์ดแวร์ของคุณ",
-        autoReply: "ได้ครับ กำลังอัปเดตรายการ checksum สำหรับ Desktop Node v0.3.17",
+        autoReply: "ได้ครับ กำลังอัปเดตรายการ checksum สำหรับ Desktop Node v0.3.18",
         messages: [
           { id: "m1", me: false, sender: "ธนากร ศรีสุข", time: "11:40", text: "ตรวจพื้นที่เก็บของโหนดสำรองและงานแบ็กอัปตอนดึกเรียบร้อยแล้ว" },
           { id: "m2", me: true, sender: "ฉัน", time: "12:05", text: "เยี่ยมเลย จากนี้ไป NAS หลักที่บ้านจะเก็บแบบเพิ่มได้อย่างเดียวเป็นคลังถาวร" },
-          { id: "m3", me: false, sender: "ธนากร ศรีสุข", time: "13:20", text: "ซิงก์ NAS ที่บ้านนิ่งสนิท คืนนี้ปล่อย Desktop Node v0.3.17 เลย" },
+          { id: "m3", me: false, sender: "ธนากร ศรีสุข", time: "13:20", text: "ซิงก์ NAS ที่บ้านนิ่งสนิท คืนนี้ปล่อย Desktop Node v0.3.18 เลย" },
         ],
       },
       {

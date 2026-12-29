@@ -38,10 +38,10 @@ export const zhHant = {
     titleEm: "關係的中心。",
     intro:
       "FNB 是一套本地優先的個人記憶與關係系統。日常對話、原聲、照片與地點都留在你自己掌控的裝置裡；AI 幫你整理線索，要不要記下來，永遠等你點頭。",
-    primaryCta: "立即下載 v0.3.17",
+    primaryCta: "立即下載 v0.3.18",
     demoCta: "直接線上體驗",
     featuresCta: "查看功能與架構",
-    fine: "FNB 桌面節點 v0.3.17 已開放公開下載 · 支援 macOS / Windows / Linux ↓",
+    fine: "FNB 桌面節點 v0.3.18 已開放公開下載 · 支援 macOS / Windows / Linux ↓",
     pills: [
       { label: "資料只留在你手裡", detail: "存在你自己的電腦、舊手機或家庭主機" },
       { label: "每段記憶都有出處", detail: "原聲、照片、地點與每次修改都留痕" },
@@ -378,16 +378,16 @@ export const zhHant = {
             platformId: "macos",
             platform: "Mac（macOS）",
             detail: "FNB 桌面節點 · 支援 Apple Silicon 與 Intel，可同時作為本地語音轉寫與整理算力。",
-            size: "約 68.9 MB",
-            status: "v0.3.17 可下載 · 更新於 2026-12-28",
+            size: "約 69.3 MB",
+            status: "v0.3.18 可下載 · 更新於 2026-12-29",
             actions: [{ label: "下載 macOS (.dmg)" }],
           },
           {
             platformId: "windows",
             platform: "Windows",
             detail: "FNB 桌面節點 · Windows 10 / 11 圖形化安裝與背景常駐，預設內建免 Docker 本地引擎（SQLite + 本地儲存），進階模式可選 Docker Compose。",
-            size: "約 33.7 MB",
-            status: "v0.3.17 可下載 · 更新於 2026-12-28",
+            size: "約 33.9 MB",
+            status: "v0.3.18 可下載 · 更新於 2026-12-29",
             actions: [{ label: "下載 Windows (.exe)" }],
           },
           {
@@ -414,7 +414,7 @@ export const zhHant = {
             platform: "Linux",
             detail: "CLI 引導工具 · 自動產生並管理節點容器（需本機 Docker 環境）。",
             size: "約 13.4 MB",
-            status: "v0.3.17 可下載 · 更新於 2026-12-28",
+            status: "v0.3.18 可下載 · 更新於 2026-12-29",
             installHint: "終端機一鍵安裝（自動識別 amd64 / arm64）",
             actions: [
               { label: "下載 amd64" },
@@ -428,15 +428,15 @@ export const zhHant = {
       badge: "目前裝置推薦",
       macos: {
         title: "已識別你正在使用 macOS",
-        desc: "推薦直接下載 FNB 桌面節點 v0.3.17（支援 Apple Silicon 與 Intel）",
+        desc: "推薦直接下載 FNB 桌面節點 v0.3.18（支援 Apple Silicon 與 Intel）",
       },
       windows: {
         title: "已識別你正在使用 Windows",
-        desc: "推薦直接下載 FNB 桌面節點 v0.3.17 圖形化安裝檔（支援 Windows 10 / 11）",
+        desc: "推薦直接下載 FNB 桌面節點 v0.3.18 圖形化安裝檔（支援 Windows 10 / 11）",
       },
       linux: {
         title: "已識別你正在使用 Linux",
-        desc: "選擇 amd64 或 arm64 安裝檔，或直接使用下方指令一鍵安裝（v0.3.17）",
+        desc: "選擇 amd64 或 arm64 安裝檔，或直接使用下方指令一鍵安裝（v0.3.18）",
       },
     },
     qr: {
@@ -535,14 +535,14 @@ export const zhHant = {
         role: "研發夥伴 · 雙活節點",
         time: "13:20",
         unread: 0,
-        preview: "家裡主節點雙活同步跑穩了，晚上發 v0.3.17。",
+        preview: "家裡主節點雙活同步跑穩了，晚上發 v0.3.18。",
         memoryTitle: "家庭主節點封帳與備份隔離",
         memoryNote: "每日 03:30 自動冷備 · 資料留在自有硬碟",
         autoReply: "收到，我同步更新一下桌面端安裝檔校驗清單。",
         messages: [
           { id: "m1", me: false, sender: "陳明遠", time: "11:40", text: "剛才把備用節點的自動備份和外網通道都測通了。" },
           { id: "m2", me: true, sender: "我", time: "12:05", text: "好，以後家裡主節點就當正式長期帳本跑，不再做清空測試。" },
-          { id: "m3", me: false, sender: "陳明遠", time: "13:20", text: "家裡主節點雙活同步跑穩了，晚上把 FNB 桌面節點 v0.3.17 發出去。" },
+          { id: "m3", me: false, sender: "陳明遠", time: "13:20", text: "家裡主節點雙活同步跑穩了，晚上把 FNB 桌面節點 v0.3.18 發出去。" },
         ],
       },
       {

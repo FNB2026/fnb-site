@@ -38,10 +38,10 @@ export const de = {
     titleEm: "den Mittelpunkt.",
     intro:
       "FNB ist ein Local-First-System für persönliche Erinnerungen und Beziehungen. Nachrichten, Sprachnotizen, Fotos und Orte bleiben auf deiner eigenen Hardware. KI erstellt nur Entwürfe — du entscheidest, was bleibt.",
-    primaryCta: "Download v0.3.17",
+    primaryCta: "Download v0.3.18",
     demoCta: "Live-Demo testen",
     featuresCta: "Funktionen & Architektur",
-    fine: "FNB Desktop-Knoten v0.3.17 ist verfügbar · Für macOS, Windows & Linux ↓",
+    fine: "FNB Desktop-Knoten v0.3.18 ist verfügbar · Für macOS, Windows & Linux ↓",
     pills: [
       { label: "Daten bleiben bei dir", detail: "Auf eigenem Computer, altem Smartphone oder Heimserver" },
       { label: "Nachvollziehbare Herkunft", detail: "Audio, Fotos, Orte und Änderungen bleiben belegt" },
@@ -230,19 +230,19 @@ export const de = {
         groupLabel: "DESKTOP & PRIVATKNOTEN",
         groupTitle: "FNB Desktop-Knoten & Pocket Node",
         items: [
-          { platformId: "macos", platform: "macOS", detail: "Für Apple Silicon & Intel — lokaler Knoten plus optionale Transkription.", size: "ca. 68,9 MB", status: "v0.3.17 live · Aktualisiert 2026-12-28", actions: [{ label: "macOS laden (.dmg)" }] },
-          { platformId: "windows", platform: "Windows", detail: "Für Windows 10 / 11 mit integriertem Engine-Modus ohne Docker (Compose optional).", size: "ca. 33,7 MB", status: "v0.3.17 live · Aktualisiert 2026-12-28", actions: [{ label: "Windows laden (.exe)" }] },
+          { platformId: "macos", platform: "macOS", detail: "Für Apple Silicon & Intel — lokaler Knoten plus optionale Transkription.", size: "ca. 69,3 MB", status: "v0.3.18 live · Aktualisiert 2026-12-29", actions: [{ label: "macOS laden (.dmg)" }] },
+          { platformId: "windows", platform: "Windows", detail: "Für Windows 10 / 11 mit integriertem Engine-Modus ohne Docker (Compose optional).", size: "ca. 33,9 MB", status: "v0.3.18 live · Aktualisiert 2026-12-29", actions: [{ label: "Windows laden (.exe)" }] },
           { platformId: "pocket-node", platform: "Pocket Node (nur Android)", detail: "Macht ein ungenutztes Android-Handy zum leisen 24/7-Knoten mit Tischuhr-Ansicht.", size: "ca. 28,2 MB", status: "v0.3.16 live · Aktualisiert 2026-12-28", actions: [{ label: "Android laden (.apk)" }] },
           { platformId: "docker", platform: "Docker / Headless-Host", detail: "Für Server und NAS ohne GUI. .env ausfüllen und docker compose up -d starten.", status: "Core v0.3.25 · Aktualisiert 2026-12-28", installHint: "Image-Adresse (amd64 / arm64)", actions: [{ label: "compose laden" }, { label: ".env laden" }] },
-          { platformId: "linux", platform: "Linux", detail: "CLI-Werkzeug zum Einrichten und Verwalten von Knoten-Containern.", size: "ca. 13,4 MB", status: "v0.3.17 live · Aktualisiert 2026-12-28", installHint: "Einzeiler-Installation (amd64 / arm64)", actions: [{ label: "amd64 laden" }, { label: "arm64 laden" }] },
+          { platformId: "linux", platform: "Linux", detail: "CLI-Werkzeug zum Einrichten und Verwalten von Knoten-Containern.", size: "ca. 13,4 MB", status: "v0.3.18 live · Aktualisiert 2026-12-29", installHint: "Einzeiler-Installation (amd64 / arm64)", actions: [{ label: "amd64 laden" }, { label: "arm64 laden" }] },
         ],
       },
     ],
     recommend: {
       badge: "Empfohlen",
-      macos: { title: "macOS erkannt", desc: "Empfohlen: FNB Desktop-Knoten v0.3.17 (.dmg für Apple Silicon & Intel)" },
-      windows: { title: "Windows erkannt", desc: "Empfohlen: FNB Desktop-Knoten v0.3.17 (.exe für Windows 10 / 11)" },
-      linux: { title: "Linux erkannt", desc: "amd64 / arm64 wählen oder direkt per Einzeiler installieren (v0.3.17)" },
+      macos: { title: "macOS erkannt", desc: "Empfohlen: FNB Desktop-Knoten v0.3.18 (.dmg für Apple Silicon & Intel)" },
+      windows: { title: "Windows erkannt", desc: "Empfohlen: FNB Desktop-Knoten v0.3.18 (.exe für Windows 10 / 11)" },
+      linux: { title: "Linux erkannt", desc: "amd64 / arm64 wählen oder direkt per Einzeiler installieren (v0.3.18)" },
     },
     qr: {
       android: { trigger: "QR für Android APK", title: "QR für Android APK", hint: "Mit Handykamera scannen" },
@@ -310,14 +310,14 @@ export const de = {
       },
       {
         id: "mingyuan", name: "David Chen", short: "DC", av: "av0", role: "Technik · Doppelknoten", time: "13:20", unread: 0,
-        preview: "Synchronisation läuft stabil. Release v0.3.17 heute Abend.",
+        preview: "Synchronisation läuft stabil. Release v0.3.18 heute Abend.",
         memoryTitle: "Heimknoten-Sicherung & Isolation",
         memoryNote: "Tägliches Backup um 03:30 Uhr · eigene Platte",
-        autoReply: "Super, ich aktualisiere die Prüfsummen für v0.3.17.",
+        autoReply: "Super, ich aktualisiere die Prüfsummen für v0.3.18.",
         messages: [
           { id: "m1", me: false, sender: "David Chen", time: "11:40", text: "Reserveknoten und nächtliche Sicherung sind geprüft." },
           { id: "m2", me: true, sender: "Ich", time: "12:05", text: "Gut — der Hauptknoten bleibt dauerhaft sauber getrennt." },
-          { id: "m3", me: false, sender: "David Chen", time: "13:20", text: "Alles stabil. Heute Abend geht v0.3.17 raus." },
+          { id: "m3", me: false, sender: "David Chen", time: "13:20", text: "Alles stabil. Heute Abend geht v0.3.18 raus." },
         ],
       },
       {
