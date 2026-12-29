@@ -46,12 +46,20 @@ function collectKeys(obj, prefix = "", out = new Set()) {
 test("registry defines 17 locales across 4 tiers with 3 RTL locales", () => {
   assert.equal(LOCALES.length, 17);
   assert.equal(TIERS.length, 4);
-  assert.equal(FULL_LOCALE_CODES.length, 10);
+  assert.equal(FULL_LOCALE_CODES.length, 17);
+  for (const loc of LOCALES) {
+    assert.equal(loc.coverage, "full", `Locale ${loc.code} should be full coverage`);
+    assert.equal(loc.fallbackTo, null, `Locale ${loc.code} should not fall back`);
+  }
   const rtl = LOCALES.filter((l) => l.dir === "rtl").map((l) => l.code).sort();
   assert.deepEqual(rtl, ["ar", "fa", "he"]);
   assert.equal(getLocaleMeta("he").ltrProgress, true);
-  assert.equal(resolveContentCode("my"), "en");
+  assert.equal(resolveContentCode("my"), "my");
+  assert.equal(resolveContentCode("fa"), "fa");
+  assert.equal(resolveContentCode("he"), "he");
   assert.equal(resolveContentCode("de"), "de");
+  assert.equal(normalizeLocale("in-ID"), "id");
+  assert.equal(normalizeLocale("iw-IL"), "he");
 });
 
 test("detectInitialLocale respects URL, storage, .cn host priority, and navigator languages", () => {
@@ -100,7 +108,7 @@ test("detectInitialLocale respects URL, storage, .cn host priority, and navigato
   assert.equal(normalizeLocale("en-GB"), "en");
 });
 
-test("all 10 full site locale bundles match en schema keys and pass brand redlines", () => {
+test("all 17 full site locale bundles match en schema keys and pass brand/script redlines", () => {
   const baseKeys = collectKeys(LOCALE_BUNDLES.en);
   for (const code of FULL_LOCALE_CODES) {
     const bundle = LOCALE_BUNDLES[code];
@@ -112,6 +120,12 @@ test("all 10 full site locale bundles match en schema keys and pass brand redlin
     const raw = JSON.stringify(bundle);
     const hits = raw.match(FORBIDDEN_RE);
     assert.equal(hits, null, `Locale ${code} contains forbidden terms: ${hits?.join(", ")}`);
+    if (code === "my") {
+      assert.equal(ZAWGYI_RE.test(raw), false, "Burmese site bundle must use pure Unicode");
+    }
+    if (code === "fa") {
+      assert.equal(raw.includes("\u200c"), true, "Persian site bundle must preserve ZWNJ (U+200C)");
+    }
   }
   assert.ok(SITE_COPY.zh.hero.primaryCta.includes("v0.3.17"));
   assert.ok(SITE_COPY.en.hero.primaryCta.includes("v0.3.17"));

@@ -3394,6 +3394,13 @@ html[dir="rtl"] .download-btn {
   letter-spacing: 0;
 }
 
+/* Hebrew UX exception: linear progress bars and sliders stay LTR inside RTL pages */
+html[data-ltr-progress="true"] [role="progressbar"],
+html[data-ltr-progress="true"] progress,
+html[data-ltr-progress="true"] input[type="range"] {
+  direction: ltr;
+}
+
 html[lang="ko"] body {
   word-break: keep-all;
 }

@@ -7,7 +7,14 @@ import { de } from "./de.js";
 import { fr } from "./fr.js";
 import { es } from "./es.js";
 import { ru } from "./ru.js";
+import { hi } from "./hi.js";
+import { my } from "./my.js";
+import { vi } from "./vi.js";
+import { th } from "./th.js";
+import { id } from "./id.js";
 import { ar } from "./ar.js";
+import { fa } from "./fa.js";
+import { he } from "./he.js";
 import {
   LANG_STORAGE_KEY,
   FULL_LOCALE_CODES,
@@ -29,7 +36,14 @@ export const LOCALE_BUNDLES = {
   fr,
   es,
   ru,
+  hi,
+  my,
+  vi,
+  th,
+  id,
   ar,
+  fa,
+  he,
 };
 
 export function getSiteCopy(code) {
@@ -47,7 +61,14 @@ export {
   fr,
   es,
   ru,
+  hi,
+  my,
+  vi,
+  th,
+  id,
   ar,
+  fa,
+  he,
   LANG_STORAGE_KEY,
   FULL_LOCALE_CODES,
   TIERS,

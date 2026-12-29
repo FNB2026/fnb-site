@@ -10,7 +10,14 @@ export const FULL_LOCALE_CODES = [
   "fr",
   "es",
   "ru",
+  "hi",
+  "my",
+  "vi",
+  "th",
+  "id",
   "ar",
+  "fa",
+  "he",
 ];
 
 const FULL_LOCALE_SET = new Set(FULL_LOCALE_CODES);
@@ -178,8 +185,8 @@ export const LOCALES = [
     minLineHeight: 1.65,
     fontStack: '"Noto Sans Devanagari", "Kohinoor Devanagari", "Inter", sans-serif',
     fontHref: "https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap",
-    coverage: "fallback",
-    fallbackTo: "en",
+    coverage: "full",
+    fallbackTo: null,
     ltrProgress: false,
     tagline: "अपनी यादें अपने हाथ में रखें, शोर को दरवाज़े के बाहर।",
   },
@@ -194,8 +201,8 @@ export const LOCALES = [
     minLineHeight: 1.8,
     fontStack: '"Noto Sans Myanmar", "Padauk", "Pyidaungsu", sans-serif',
     fontHref: "https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap",
-    coverage: "fallback",
-    fallbackTo: "en",
+    coverage: "full",
+    fallbackTo: null,
     ltrProgress: false,
     tagline: "သင့်မှတ်ဉာဏ်များကို သင့်လက်ထဲတွင်သာ ထားရှိပါ။",
   },
@@ -210,8 +217,8 @@ export const LOCALES = [
     minLineHeight: 1.55,
     fontStack: '"Be Vietnam Pro", "Plus Jakarta Sans", "Inter", "Noto Sans", sans-serif',
     fontHref: "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap",
-    coverage: "fallback",
-    fallbackTo: "en",
+    coverage: "full",
+    fallbackTo: null,
     ltrProgress: false,
     tagline: "Giữ ký ức trong tay bạn, để mọi phiền nhiễu ngoài cánh cửa.",
   },
@@ -226,8 +233,8 @@ export const LOCALES = [
     minLineHeight: 1.7,
     fontStack: '"Noto Sans Thai", "IBM Plex Sans Thai", "Sarabun", sans-serif',
     fontHref: "https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap",
-    coverage: "fallback",
-    fallbackTo: "en",
+    coverage: "full",
+    fallbackTo: null,
     ltrProgress: false,
     tagline: "เก็บความทรงจำไว้ในมือคุณ ปล่อยเสียงรบกวนไว้นอกประตู",
   },
@@ -242,8 +249,8 @@ export const LOCALES = [
     minLineHeight: 1.5,
     fontStack: '"Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, Roboto, sans-serif',
     fontHref: null,
-    coverage: "fallback",
-    fallbackTo: "en",
+    coverage: "full",
+    fallbackTo: null,
     ltrProgress: false,
     tagline: "Simpan kenangan di tanganmu, biarkan gangguan di luar pintu.",
   },
@@ -274,8 +281,8 @@ export const LOCALES = [
     minLineHeight: 1.7,
     fontStack: '"Vazirmatn", "IBM Plex Sans Arabic", "Noto Sans Arabic", sans-serif',
     fontHref: "https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap",
-    coverage: "fallback",
-    fallbackTo: "en",
+    coverage: "full",
+    fallbackTo: null,
     ltrProgress: false,
     tagline: "خاطره‌هایت را در دست خودت نگه دار و شلوغی را پشت در بگذار.",
   },
@@ -290,8 +297,8 @@ export const LOCALES = [
     minLineHeight: 1.55,
     fontStack: '"IBM Plex Sans Hebrew", "Noto Sans Hebrew", "Heebo", sans-serif',
     fontHref: "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@400;500;600;700&display=swap",
-    coverage: "fallback",
-    fallbackTo: "en",
+    coverage: "full",
+    fallbackTo: null,
     ltrProgress: true,
     tagline: "שמור את הזיכרונות בידיים שלך, ואת הרעש מחוץ לדלת.",
   },
@@ -322,6 +329,12 @@ export function normalizeLocale(raw) {
   }
   if (cleaned === "en" || cleaned.startsWith("en-")) {
     return "en";
+  }
+  if (cleaned === "in" || cleaned.startsWith("in-")) {
+    return "id";
+  }
+  if (cleaned === "iw" || cleaned.startsWith("iw-")) {
+    return "he";
   }
 
   const base = cleaned.split("-")[0];

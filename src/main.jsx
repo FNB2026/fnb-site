@@ -104,6 +104,7 @@ function RootApp() {
     root.lang = meta.htmlLang;
     root.dir = meta.dir;
     root.dataset.locale = meta.code;
+    root.dataset.ltrProgress = meta.ltrProgress ? "true" : "false";
     root.style.setProperty("--locale-font-sans", meta.fontStack);
     root.style.setProperty("--locale-line-height", String(meta.minLineHeight));
     document.title = copy.pageTitle[route] || copy.pageTitle.home;
