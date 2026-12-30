@@ -233,7 +233,7 @@ export const es = {
           { platformId: "macos", platform: "macOS", detail: "Apple Silicon e Intel: nodo local y transcripción opcional.", size: "~69,3 MB", status: "v0.3.18 activa · 2026-12-29", actions: [{ label: "macOS (.dmg)" }] },
           { platformId: "windows", platform: "Windows", detail: "Windows 10 / 11 con motor integrado sin Docker (Compose opcional).", size: "~33,9 MB", status: "v0.3.18 activa · 2026-12-29", actions: [{ label: "Windows (.exe)" }] },
           { platformId: "pocket-node", platform: "Pocket Node (Android)", detail: "Convierte un Android libre en un nodo silencioso 24/7.", size: "~28,2 MB", status: "v0.3.16 activa · 2026-12-28", actions: [{ label: "Android (.apk)" }] },
-          { platformId: "docker", platform: "Docker / Servidor", detail: "Para servidores y NAS sin entorno gráfico. Completa .env y ejecuta docker compose up -d.", status: "Core v0.3.25 · 2026-12-28", installHint: "Imagen (amd64 / arm64)", actions: [{ label: "compose.yml" }, { label: ".env" }] },
+          { platformId: "docker", platform: "Docker / Servidor", detail: "Para servidores y NAS sin entorno gráfico. Completa .env y ejecuta docker compose up -d.", status: "Core v0.3.28 · 2026-12-30", installHint: "Imagen (amd64 / arm64)", actions: [{ label: "compose.yml" }, { label: ".env" }] },
           { platformId: "linux", platform: "Linux", detail: "Herramienta CLI para crear y administrar contenedores.", size: "~13,4 MB", status: "v0.3.18 activa · 2026-12-29", installHint: "Instalación en una línea (amd64 / arm64)", actions: [{ label: "amd64" }, { label: "arm64" }] },
         ],
       },

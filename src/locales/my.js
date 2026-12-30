@@ -403,7 +403,7 @@ export const my = {
             platformId: "docker",
             platform: "Docker / မျက်နှာပြင်မဲ့ ဆာဗာ",
             detail: "မျက်နှာပြင်မဲ့ ဆာဗာနှင့် အိမ်သုံး NAS ကွန်တိန်နာစက်များအတွက်။ Desktop GUI မလို — .env ဖြည့်ပြီး docker compose up -d ရိုက်ထည့်ပါ။",
-            status: "Core v0.3.25 ထွက်ရှိ · အပ်ဒိတ် 2026-12-28",
+            status: "Core v0.3.28 ထွက်ရှိ · အပ်ဒိတ် 2026-12-30",
             installHint: "Image ရည်ညွှန်းချက် (amd64 / arm64၊ ကူးရန် နှိပ်ပါ)",
             actions: [
               { label: "compose ဒေါင်းလုဒ်" },

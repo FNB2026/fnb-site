@@ -402,7 +402,7 @@ export const zhHans = {
             platformId: "docker",
             platform: "Docker / 无头主机",
             detail: "面向无头服务器与常见家庭 NAS 容器环境，无需桌面 GUI 壳；填好 .env 后 docker compose up -d 即可。",
-            status: "核心 v0.3.25 可下载 · 更新于 2026-12-28",
+            status: "核心 v0.3.28 可下载 · 更新于 2026-12-30",
             installHint: "镜像地址（amd64 / arm64，可一键复制）",
             actions: [
               { label: "下载 compose 模板" },
