@@ -1,0 +1,322 @@
+{
+  "meta": {
+    "code": "en",
+    "htmlLang": "en",
+    "dir": "ltr",
+    "minLineHeight": 1.45,
+    "fontStack": "\"Plus Jakarta Sans\", \"Inter\", -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", Roboto, sans-serif",
+    "ltrProgress": false
+  },
+  "chrome": {
+    "pageTitle": "FNB · Interactive Mobile Demo",
+    "desktopBrandNote": "1:1 Interactive Mobile Demo · No install needed",
+    "themeDay": "Paper Day",
+    "themeNight": "Ink Night",
+    "themeSystem": "System",
+    "backToSite": "Back to site ↗",
+    "tabs": {
+      "flow": "Flow",
+      "node": "Node",
+      "block": "Block",
+      "settings": "Me"
+    },
+    "progressLabel": "Local indexing {pct}%",
+    "progressPct": 68,
+    "voiceStatus": "Transcribed locally on this device, never sent to the cloud"
+  },
+  "ui": {
+    "meShort": "Me",
+    "meName": "Me",
+    "justNow": "Just now",
+    "back": "‹ Back",
+    "cancel": "Cancel",
+    "undo": "Undo",
+    "searchPlaceholder": "Memory & search",
+    "composerPlaceholder": "Search or type to capture this flow…",
+    "composerCloseAria": "Close input",
+    "composerSendAria": "Capture",
+    "composerVoiceAria": "Voice note",
+    "composerDemoToast": "Demo mode: type anything to capture or search",
+    "composerSavedToast": "Saved to Flow — ready to organize into Block later",
+    "searchHitHint": "{n} related anchor(s) found (press Enter to capture)",
+    "searchMissHint": "No matching memory · press Enter or ↑ to capture",
+    "tagPerson": "Person",
+    "tagRoom": "Thread",
+    "tagBlock": "Block",
+    "draftKicker": "Pending memory draft",
+    "draftEdit": "Edit",
+    "draftConfirm": "Save to Block",
+    "draftSavedToast": "Saved to Block · revisit anytime",
+    "noteTitle": "Quick note",
+    "inlinePendingConfirm": "Confirm",
+    "inlinePendingDoneToast": "Confirmed: {text}",
+    "trailExpand": "Show {n} linked clues ⌄",
+    "trailCollapse": "Hide linked clues ⌃",
+    "playVoiceAria": "Play voice note",
+    "streamExit": "{n} items settled into Block",
+    "copresentLabel": "Nearby circle · tap to say hi",
+    "govTitle": "Manage “{title}”",
+    "govTonight": "Snooze",
+    "govTonightSub": "Tonight 20:00",
+    "govTomorrow": "Snooze",
+    "govTomorrowSub": "Tomorrow 09:00",
+    "govSink": "Move aside",
+    "govSinkSub": "Kept inside Block",
+    "govSinkToast": "Moved “{title}” out of Flow",
+    "govSnoozeToast": "Snoozed for later",
+    "greetTitle": "Say hi to {name}",
+    "greetOptions": [
+      "Free for coffee or tea soon?",
+      "Checking in on what we talked about last time"
+    ],
+    "greetSendSuffix": "Send ›",
+    "greetOpen": "Open thread",
+    "greetSentToast": "Sent a note to {name}",
+    "viewField": "Field",
+    "viewList": "List",
+    "selfAria": "My node profile",
+    "dimAll": "All",
+    "dimClose": "Close",
+    "dimWork": "Work",
+    "dimSilent": "Silent & mentioned",
+    "timeScaleAria": "Relationship time scale",
+    "timeScales": {
+      "now": "Now",
+      "30d": "30d",
+      "1y": "1y",
+      "8y": "8y"
+    },
+    "chatBtn": "Thread",
+    "shadowTag": "L3 Mentioned",
+    "shadowStrip": "Silent & mentioned (L3 · {n})",
+    "shadowToast": "“{title}” appears naturally in memories (L3)",
+    "dirPlaceholder": "Search people, circles, and mentioned items",
+    "dirScopes": {
+      "all": "All",
+      "person": "People",
+      "group": "Circles",
+      "thing": "Mentioned"
+    },
+    "dirBlocksSuffix": "{n} linked blocks",
+    "dirRecent": "Recent",
+    "importantOnly": "Important",
+    "memSearchAria": "Search memories",
+    "memSearchPlaceholder": "Search blocks, events, and places",
+    "strata": {
+      "recent": "Recent",
+      "mid": "Mid-term",
+      "long": "Long-term",
+      "archived": "Archived",
+      "discarded": "Cleared"
+    },
+    "media": {
+      "all": "All",
+      "voice": "Voice",
+      "location": "Places",
+      "text": "Text",
+      "file": "Files"
+    },
+    "voiceProv": {
+      "all": "All sources",
+      "self": "Recorded",
+      "from_peer": "Peer → Me"
+    },
+    "gapSuffix": "Honest gap",
+    "looseStrip": "Loose notes · {n} (voice / place / text)",
+    "emptyMemTitle": "Nothing matches this filter",
+    "emptyMemBody": "Switch strata or loosen the media filter to browse everything.",
+    "chitchatTitle": "Folded short greetings · {n}",
+    "chitchatHint": "Short acknowledgements stay searchable without clutter",
+    "prefsAria": "Settings & appearance",
+    "sovereignBadge": "Private Node",
+    "pulseNodesTitle": "My Nodes",
+    "pulseNodesStatus": "Primary online · Backup ready",
+    "pulseNodesMeta": "Home NAS + Standby host",
+    "pulseAiTitle": "AI & Compute",
+    "pulseAiMeta": "{n} custom terms",
+    "aiModes": {
+      "local": { "label": "Local only", "desc": "Runs strictly on your own hardware, zero outbound calls" },
+      "hybrid": { "label": "Local-first hybrid", "desc": "Transcription stays local; redacted summaries on demand" },
+      "cloud": { "label": "On-demand cloud", "desc": "Sends only the selected snippet when you trigger it" }
+    },
+    "secNodes": "Nodes & Compute",
+    "rowNodesTitle": "Nodes & sync",
+    "rowNodesSub": "Primary/standby status, 03:30 nightly backup & offline queue",
+    "rowAiTitle": "AI permissions & lexicon",
+    "rowAiSub": "Compute boundary and custom transcription dictionary",
+    "secDevices": "Peripherals & Audio Hardware",
+    "rowDesktopTitle": "FNB Desktop Node",
+    "rowDesktopSub": "v0.3.17 · macOS / Windows one-click host",
+    "rowDesktopToast": "FNB Desktop Node v0.3.17 running locally",
+    "rowWearableTitle": "Recorders & wearables",
+    "rowWearableSub": "Ready for local Bluetooth audio sync",
+    "rowWearableToast": "Import offline audio recordings straight into your private node",
+    "secPrivacy": "Privacy & Boundaries",
+    "rowPrivacyTitle": "Sovereignty & E2E policy",
+    "rowPrivacySub": "Data stays on your hardware with no silent uploads",
+    "rowThemeTitle": "Appearance (Paper Day / Ink Night)",
+    "rowThemeSub": "Current: {theme}",
+    "secMigration": "Data & Portability",
+    "rowImportTitle": "Import past history",
+    "rowImportSub": "Parse locally to rebuild timelines and people",
+    "rowImportToast": "Lossless local import from legacy messaging apps",
+    "rowExportTitle": "Full portable export",
+    "rowExportSub": "Open JSON / Markdown formats, take everything anytime",
+    "rowExportToast": "Export open JSON / Markdown anytime with zero lock-in",
+    "roomArchiveBtn": "Block ›",
+    "roomDaySep": "Today · End-to-end local storage",
+    "roomMemoryKicker": "Memory block",
+    "roomVoicePrefix": "Voice transcript · {dur}",
+    "roomInputPlaceholder": "Write a message…",
+    "roomSendAria": "Send",
+    "roomMemberFallback": "Member",
+    "blockTitle": "Memory Block",
+    "blockSpineLabel": "Source chain (Trigger → Outcome)",
+    "blockJumpSource": "Jump to original source ›",
+    "selfTitle": "Me · Center",
+    "selfFeatureLabel": "How relationships settle",
+    "selfFeature1Title": "Time-scale gravity",
+    "selfFeature1Sub": "Switch Now / 30d / 1y / 8y to see real interaction density reshape orbits.",
+    "selfFeature2Title": "Quiet L3 entities",
+    "selfFeature2Sub": "Frequently mentioned people, pets, and places rest quietly on the outer ring.",
+    "settingsTitle": "Settings",
+    "subPrefsTitle": "Preferences & appearance",
+    "subThemeLabel": "Theme (Paper · Ink · Seal)",
+    "themeDescs": {
+      "day": "Warm paper · sumi ink · vermilion dot",
+      "night": "Warm charcoal slate · low glare",
+      "system": "Follow device appearance"
+    },
+    "subNodesTitle": "Nodes & sync",
+    "subNodesLabel": "Self-hosted topology",
+    "subNode1Title": "Primary · Home NAS",
+    "subNode1Sub": "Online · personal ledger",
+    "subNode2Title": "Standby · Backup Host",
+    "subNode2Sub": "Nightly 03:30 encrypted snapshot to isolated disk",
+    "subAiTitle": "AI permissions & lexicon",
+    "subAiLabel": "Compute boundary",
+    "subLexiconLabel": "Custom transcription terms",
+    "aiUpdatedToast": "AI compute boundary updated",
+    "subPrivacyTitle": "Sovereignty & E2E policy",
+    "subPrivacyLabel": "Non-negotiable defaults",
+    "privacy1Title": "Data stays on your own hardware",
+    "privacy1Sub": "All threads, voice notes, places, and blocks write to your private node by default.",
+    "privacy2Title": "Honest gaps when original records are missing",
+    "privacy2Sub": "AI never fabricates missing numbers or promises — every claim links back to its source."
+  },
+  "data": {
+    "selfProfile": { "name": "Alex Rivera", "email": "alex@fnb.local · verified", "sub": "Alex Rivera · 8-year continuous ledger", "stats": "6 core people · 3 L3 entities · 18 memory blocks" },
+    "lexicon": ["Home NAS", "Laurelhurst", "Cat6", "Cedar St.", "FNB"],
+    "pendingDraft": { "id": "draft-checkup", "title": "Clinic Follow-Up & Next Steps", "meta": "Clara Lin · drafted from 5 messages", "blockId": "blk-checkup" },
+    "flow": {
+      "linzhouText": "Follow-up looks great! Remember next Wednesday morning for the final scan.",
+      "mingyuanText": "Home NAS sync is rock solid. Shipping Desktop Node v0.3.17 tonight.",
+      "renoName": "Cedar St. Renovation",
+      "renoAiTitle": "AI draft · Wiring & cabinet sign-off",
+      "renoMeta": "5 msgs · 11:05 ›",
+      "renoBody": "Sam Miller: Confirmed. Saturday 10:00 AM on-site to verify cabinet wiring.",
+      "renoPending": "Pending: Saturday 10:00 AM wiring walk-through",
+      "renoTrails": [
+        { "who": "Clara Lin: ", "text": "Warm white quartz countertop finalized to match the matte wall tone." },
+        { "who": "Me (note): ", "text": "Study rack mapping — port 2 reserved for primary Home NAS." }
+      ],
+      "voiceTitle": "Voice memo · Node isolation",
+      "voiceGovTitle": "Voice memo",
+      "voiceDur": "0:24",
+      "voiceText": "“Move the Home NAS nightly snapshot task onto an isolated disk separate from the standby host.”",
+      "voiceBadge": "✓ Lexicon fix: home nass → Home NAS",
+      "teaName": "Weekend Tea · Laurelhurst",
+      "teaMeta": "Yesterday 16:30 ›",
+      "locName": "Laurelhurst Courtyard · 142",
+      "locAddr": "45.5231° N, 122.6265° W · linked to tea block",
+      "suqingText": "Send me the live web demo link when ready!",
+      "familyName": "Family Circle",
+      "familyText": "Mom: Dinner Saturday evening — slow-simmered soup.",
+      "timeYesterday": "Yesterday",
+      "timeWed": "Wed"
+    },
+    "people": [
+      { "id": "linzhou", "name": "Clara Lin", "short": "CL", "av": 1, "role": "Partner", "dim": "close", "roomId": "room-linzhou", "lastTime": "14:48", "bio": "Living together in Portland; coordinating our apartment walk-through and clinic visit.", "blocksCount": 14, "orbit": { "now": { "a": -35, "r": 0.34 }, "30d": { "a": -32, "r": 0.33 }, "1y": { "a": -28, "r": 0.32 }, "8y": { "a": -25, "r": 0.34 } } },
+      { "id": "mingyuan", "name": "David Chen", "short": "DC", "av": 0, "role": "Engineering", "dim": "work", "roomId": "room-mingyuan", "lastTime": "13:20", "bio": "Building FNB dual-node sync and Desktop Node together.", "blocksCount": 9, "orbit": { "now": { "a": 42, "r": 0.42 }, "30d": { "a": 38, "r": 0.46 }, "1y": { "a": 48, "r": 0.56 }, "8y": { "a": 55, "r": 0.68 } } },
+      { "id": "suqing", "name": "Maya Su", "short": "MS", "av": 3, "role": "Design", "dim": "work", "roomId": "room-suqing", "lastTime": "Yesterday", "bio": "Leads visual identity and calm paper-and-ink web interactions.", "blocksCount": 6, "orbit": { "now": { "a": 145, "r": 0.54 }, "30d": { "a": 140, "r": 0.52 }, "1y": { "a": 132, "r": 0.60 }, "8y": { "a": 128, "r": 0.74 } } },
+      { "id": "zhouyang", "name": "Owen Park", "short": "OP", "av": 4, "role": "Old Friend", "dim": "close", "roomId": "room-tea", "lastTime": "Yesterday", "bio": "College roommate; we meet for tea most weekends.", "blocksCount": 8, "orbit": { "now": { "a": -138, "r": 0.68 }, "30d": { "a": -142, "r": 0.60 }, "1y": { "a": -145, "r": 0.48 }, "8y": { "a": -148, "r": 0.38 } } },
+      { "id": "mom", "name": "Mom", "short": "M", "av": 2, "role": "Family", "dim": "close", "roomId": "room-family", "lastTime": "Wed", "bio": "Checks in weekly in our family circle.", "blocksCount": 11, "orbit": { "now": { "a": -95, "r": 0.56 }, "30d": { "a": -92, "r": 0.50 }, "1y": { "a": -90, "r": 0.44 }, "8y": { "a": -88, "r": 0.36 } } },
+      { "id": "laozhou", "name": "Sam Miller", "short": "SM", "av": 5, "role": "Site Inspector", "dim": "work", "roomId": "room-renovation", "lastTime": "11:05", "bio": "Independent inspector verifying electrical and Cat6 routing.", "blocksCount": 4, "orbit": { "now": { "a": 96, "r": 0.62 }, "30d": { "a": 92, "r": 0.66 }, "1y": { "a": 98, "r": 0.84 }, "8y": { "a": 102, "r": 0.90 } } }
+    ],
+    "shadowEntities": [
+      { "id": "shadow-grandma", "name": "Grandma", "short": "GM", "av": 2, "kind": "Mentioned · L3", "dim": "silent", "note": "Mentioned in 17 family memories from 2019–2025.", "orbit": { "now": { "a": 175, "r": 0.92 }, "30d": { "a": 175, "r": 0.88 }, "1y": { "a": 172, "r": 0.78 }, "8y": { "a": 168, "r": 0.52 } } },
+      { "id": "shadow-tangyuan", "name": "Mochi", "short": "MC", "av": 4, "kind": "Pet · Ginger Cat", "dim": "silent", "note": "Adopted in 2021; linked to vet visits and 9 memories.", "orbit": { "now": { "a": -58, "r": 0.86 }, "30d": { "a": -60, "r": 0.82 }, "1y": { "a": -62, "r": 0.74 }, "8y": { "a": -64, "r": 0.66 } } },
+      { "id": "shadow-home", "name": "Cedar St. Home", "short": "CH", "av": 3, "kind": "Place · Asset", "dim": "silent", "note": "Linked to 6 records covering wiring, cabinets, and moving quotes.", "orbit": { "now": { "a": 12, "r": 0.78 }, "30d": { "a": 14, "r": 0.74 }, "1y": { "a": 16, "r": 0.66 }, "8y": { "a": 18, "r": 0.80 } } }
+    ],
+    "rooms": {
+      "room-linzhou": { "id": "room-linzhou", "title": "Clara Lin", "subtitle": "Partner · Local Encrypted", "type": "direct", "av": 1, "short": "CL", "relatedBlockId": "blk-checkup", "autoReply": "Got it! I blocked next Wednesday morning on our calendar.", "messages": [
+        { "id": "m1", "sender": "Clara Lin", "me": false, "time": "14:22", "text": "Just stepped out of the clinic. Recovery is ahead of schedule." },
+        { "id": "m2", "sender": "Me", "me": true, "time": "14:25", "text": "Huge relief! Anything to watch out for?" },
+        { "id": "m3", "sender": "Clara Lin", "me": false, "time": "14:31", "kind": "voice", "dur": "0:16", "text": "Avoid heavy lifting for two weeks and come back next Wednesday morning." },
+        { "id": "m4", "kind": "tombstone", "text": "Clara Lin recalled a message" },
+        { "id": "m5", "sender": "Clara Lin", "me": false, "time": "14:48", "text": "Follow-up looks great! Next Wednesday for the final scan." },
+        { "id": "m6", "kind": "block-link", "blockId": "blk-checkup", "title": "Clinic Follow-Up & Next Steps", "meta": "Pending draft · tap to inspect source chain" }
+      ]},
+      "room-mingyuan": { "id": "room-mingyuan", "title": "David Chen", "subtitle": "Engineering · Dual-Node", "type": "direct", "av": 0, "short": "DC", "relatedBlockId": "blk-dual-node", "autoReply": "Sounds good — updating checksums now.", "messages": [
+        { "id": "m1", "sender": "David Chen", "me": false, "time": "11:40", "text": "Verified the standby volume and 03:30 AM nightly snapshot job." },
+        { "id": "m2", "sender": "Me", "me": true, "time": "12:05", "text": "Primary Home NAS stays isolated from test runs from now on." },
+        { "id": "m3", "sender": "David Chen", "me": false, "time": "13:20", "text": "Home NAS sync is solid. Shipping v0.3.17 tonight." }
+      ]},
+      "room-renovation": { "id": "room-renovation", "title": "Cedar St. Renovation", "subtitle": "3 people · Clara, Sam, Me", "type": "group", "cluster": [{ "short": "CL", "av": 1 }, { "short": "SM", "av": 5 }], "relatedBlockId": "blk-renovation", "autoReply": "Sam Miller: See you Saturday at 10:00 AM with the blueprints.", "messages": [
+        { "id": "m1", "sender": "Sam Miller", "me": false, "av": 5, "short": "SM", "time": "10:12", "text": "Two Cat6 lines now reach the study rack cleanly." },
+        { "id": "m2", "sender": "Clara Lin", "me": false, "av": 1, "short": "CL", "time": "10:34", "text": "Warm white quartz countertop finalized." },
+        { "id": "m3", "sender": "Me", "me": true, "time": "10:50", "text": "Shall we check wiring Saturday at 10:00 AM?" },
+        { "id": "m4", "sender": "Sam Miller", "me": false, "av": 5, "short": "SM", "time": "11:05", "text": "Confirmed. Saturday 10:00 AM on-site." },
+        { "id": "m5", "kind": "block-link", "blockId": "blk-renovation", "title": "Wiring Inspection & Cabinet Sign-Off", "meta": "Saved block · 6-step source chain" }
+      ]},
+      "room-tea": { "id": "room-tea", "title": "Weekend Tea · Laurelhurst", "subtitle": "3 people · Owen, Clara, Me", "type": "group", "cluster": [{ "short": "OP", "av": 4 }, { "short": "CL", "av": 1 }], "relatedBlockId": "blk-tea", "autoReply": "Owen Park: Next round once the rain clears!", "messages": [
+        { "id": "m1", "sender": "Owen Park", "me": false, "av": 4, "short": "OP", "time": "Yesterday 15:10", "text": "Window table ready and oolong is brewing." },
+        { "id": "m2", "sender": "Me", "me": true, "time": "Yesterday 15:18", "text": "Almost there with fresh pastries." },
+        { "id": "m3", "sender": "Clara Lin", "me": false, "av": 1, "short": "CL", "time": "Yesterday 16:30", "text": "Relaxing afternoon and holiday dates locked in." }
+      ]},
+      "room-suqing": { "id": "room-suqing", "title": "Maya Su", "subtitle": "Design Partner", "type": "direct", "av": 3, "short": "MS", "relatedBlockId": "blk-dual-node", "autoReply": "Testing the unified multilingual demo on my phone!", "messages": [
+        { "id": "m1", "sender": "Maya Su", "me": false, "time": "Yesterday 19:15", "text": "Share the web demo link so people can try Flow, Node, Block, and Me." },
+        { "id": "m2", "sender": "Me", "me": true, "time": "Yesterday 19:22", "text": "Unified engine is live with JSON packs now." }
+      ]},
+      "room-family": { "id": "room-family", "title": "Family Circle", "subtitle": "4 people · Family", "type": "group", "cluster": [{ "short": "M", "av": 2 }, { "short": "CL", "av": 1 }], "relatedBlockId": "blk-checkup", "autoReply": "Mom: Wonderful! Picking up fresh vegetables Saturday morning.", "messages": [
+        { "id": "m1", "sender": "Mom", "me": false, "av": 2, "short": "M", "time": "Wed 18:10", "text": "Come over Saturday evening for slow-simmered soup." },
+        { "id": "m2", "sender": "Me", "me": true, "time": "Wed 18:24", "text": "Heading over right after the morning site check." }
+      ]}
+    },
+    "blocks": {
+      "blk-checkup": { "id": "blk-checkup", "title": "Clinic Follow-Up & Next Steps", "stratum": "recent", "month": "This Month", "timeSpan": "Today 14:22 – 14:48", "important": true, "status": "Active", "summary": "Recovery is ahead of schedule. Avoid heavy lifting for two weeks and return next Wednesday morning.", "participants": [{ "name": "Clara Lin", "short": "CL", "av": 1 }, { "name": "Me", "short": "Me", "av": "self" }], "spine": [
+        { "kind": "Trigger", "text": "Clara stepped out of the clinic and shared the update.", "roomId": "room-linzhou" },
+        { "kind": "Fact", "text": "Recovery is faster than expected.", "roomId": "room-linzhou" },
+        { "kind": "Plan", "text": "Attend next Wednesday morning's scan together.", "roomId": "room-linzhou" }
+      ]},
+      "blk-renovation": { "id": "blk-renovation", "title": "Wiring Inspection & Cabinet Sign-Off", "stratum": "recent", "month": "This Month", "timeSpan": "Today 10:12 – 11:05", "important": true, "status": "Active", "summary": "Dual Cat6 lines verified; warm white quartz selected; Saturday 10:00 AM walk-through.", "participants": [{ "name": "Sam Miller", "short": "SM", "av": 5 }, { "name": "Clara Lin", "short": "CL", "av": 1 }, { "name": "Me", "short": "Me", "av": "self" }], "spine": [
+        { "kind": "Trigger", "text": "Sam confirmed wiring channels are ready.", "roomId": "room-renovation" },
+        { "kind": "Agreement", "text": "On-site review Saturday 10:00 AM.", "roomId": "room-renovation" }
+      ]},
+      "blk-dual-node": { "id": "blk-dual-node", "title": "Home NAS Isolation & Nightly Backup", "stratum": "recent", "month": "This Month", "timeSpan": "Today 11:40 – 13:20", "important": true, "status": "Active", "summary": "Primary Home NAS runs append-only; standby host stays isolated with 03:30 AM cold backups.", "participants": [{ "name": "David Chen", "short": "DC", "av": 0 }, { "name": "Me", "short": "Me", "av": "self" }], "spine": [
+        { "kind": "Fact", "text": "Separate volumes keep personal records untouched by tests.", "roomId": "room-mingyuan" }
+      ]},
+      "blk-tea": { "id": "blk-tea", "title": "Weekend Tea at Laurelhurst", "stratum": "mid", "month": "Nov 2026", "timeSpan": "Yesterday 15:10 – 16:30", "important": false, "status": "Active", "summary": "Caught up with Owen and Clara and locked in holiday dates.", "participants": [{ "name": "Owen Park", "short": "OP", "av": 4 }, { "name": "Clara Lin", "short": "CL", "av": 1 }], "spine": [
+        { "kind": "Trigger", "text": "Owen invited us over for weekend tea.", "roomId": "room-tea" }
+      ]},
+      "blk-moving-gap": { "id": "blk-moving-gap", "title": "Moving Quote Comparison", "stratum": "long", "month": "Oct 2026", "timeSpan": "2026-10-14", "important": false, "status": "Archived", "archived": true, "insufficientBasis": true, "summary": "Two base quotes saved; third written quote missing — kept honestly blank.", "participants": [{ "name": "Me", "short": "Me", "av": "self" }], "spine": [
+        { "kind": "Fact", "text": "Saved Mover A ($480) and Mover B ($520)." }
+      ], "gapNote": "Original record incomplete: Mover C quote is missing. FNB never guesses missing figures." },
+      "blk-old-note": { "id": "blk-old-note", "title": "2024 Closet Rack Dusting Note", "stratum": "discarded", "month": "Oct 2024", "timeSpan": "2024-10-08", "important": false, "status": "Cleared", "summary": "Retired temporary drive note kept out of main search.", "participants": [{ "name": "Me", "short": "Me", "av": "self" }], "spine": [
+        { "kind": "Fact", "text": "Cleaned rack fan and retired 2TB spare drive." }
+      ]}
+    },
+    "looseMemories": [
+      { "id": "lm-voice-1", "month": "This Month", "stratum": "recent", "category": "voice", "provenance": "self", "provenanceLabel": "Recorded", "title": "Home NAS backup voice memo", "subtitle": "Lexicon fix: home nass → Home NAS", "time": "Today 13:05", "dur": "0:24" },
+      { "id": "lm-voice-2", "month": "This Month", "stratum": "recent", "category": "voice", "provenance": "from_peer", "provenanceLabel": "Clara → Me", "title": "Clinic advice transcript", "subtitle": "No heavy lifting for two weeks", "time": "Today 14:31", "dur": "0:16" },
+      { "id": "lm-loc-1", "month": "Nov 2026", "stratum": "mid", "category": "location", "title": "Laurelhurst Courtyard · 142", "subtitle": "45.5231° N, 122.6265° W", "time": "Yesterday 15:12" },
+      { "id": "lm-text-1", "month": "This Month", "stratum": "recent", "category": "text", "title": "Study rack cable map", "subtitle": "Port 1 router · Port 2 Home NAS · Port 3 spare", "time": "Thu 21:14" },
+      { "id": "lm-file-1", "month": "Nov 2026", "stratum": "mid", "category": "file", "title": "Cedar_Wiring_Plan_v3.pdf", "subtitle": "PDF · 4.2 MB · linked to home", "time": "Nov 24" }
+    ],
+    "foldedChitchat": [
+      { "id": "cc-1", "title": "“On my way”", "sub": "Me → Clara · 2s", "time": "Today 12:01" },
+      { "id": "cc-2", "title": "“Got it”", "sub": "David → Me · 1.5s", "time": "Yesterday 20:44" },
+      { "id": "cc-3", "title": "“Downstairs”", "sub": "Owen → Me · 1.8s", "time": "Yesterday 15:08" }
+    ]
+  }
+}

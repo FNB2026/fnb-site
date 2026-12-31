@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "code": "th",
+    "htmlLang": "th",
+    "dir": "ltr",
+    "minLineHeight": 1.7,
+    "fontStack": "\"Noto Sans Thai\", \"IBM Plex Sans Thai\", \"Sarabun\", sans-serif",
+    "ltrProgress": false
+  },
+  "chrome": {
+    "pageTitle": "FNB · เดโมมือถือแบบโต้ตอบ",
+    "desktopBrandNote": "เดโมมือถือ 1:1 · ไม่ต้องติดตั้ง",
+    "themeDay": "กระดาษสว่าง",
+    "themeNight": "หมึกเข้ม",
+    "themeSystem": "ตามระบบ",
+    "backToSite": "กลับหน้าแรก ↗",
+    "tabs": { "flow": "ตอนนี้", "node": "ผู้คน", "block": "ความทรงจำ", "settings": "ฉัน" },
+    "progressLabel": "กำลังจัดเรียงบนเครื่อง {pct}%",
+    "progressPct": 68,
+    "voiceStatus": "ถอดเสียงบนเครื่องนี้โดยตรง ไม่ส่งข้อมูลขึ้นคลาวด์"
+  },
+  "ui": {
+    "meShort": "ฉัน",
+    "meName": "ฉัน",
+    "justNow": "เมื่อสักครู่",
+    "back": "‹ กลับ",
+    "cancel": "ยกเลิก",
+    "searchPlaceholder": "ความทรงจำและค้นหา",
+    "composerPlaceholder": "ค้นหาหรือบันทึกตอนนี้…",
+    "draftConfirm": "บันทึก",
+    "pulseNodesTitle": "โหนดของฉัน",
+    "pulseAiTitle": "AI และประมวลผล"
+  }
+}

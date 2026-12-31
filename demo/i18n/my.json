@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "code": "my",
+    "htmlLang": "my",
+    "dir": "ltr",
+    "minLineHeight": 1.8,
+    "fontStack": "\"Noto Sans Myanmar\", \"Padauk\", \"Pyidaungsu\", sans-serif",
+    "ltrProgress": false
+  },
+  "chrome": {
+    "pageTitle": "FNB · မိုဘိုင်းစမ်းသပ်မှု",
+    "desktopBrandNote": "1:1 မိုဘိုင်းစမ်းသပ်မှု · ထည့်သွင်းရန်မလို",
+    "themeDay": "စက္ကူဖြူ",
+    "themeNight": "မင်နက်",
+    "themeSystem": "စနစ်အတိုင်း",
+    "backToSite": "ဝဘ်ဆိုက်သို့ ↗",
+    "tabs": { "flow": "ယခု", "node": "ဆက်ဆံရေး", "block": "မှတ်ဉာဏ်", "settings": "ကျွန်ုပ်" },
+    "progressLabel": "စက်တွင်းစီစစ်မှု {pct}%",
+    "progressPct": 68,
+    "voiceStatus": "ဤစက်အတွင်း၌သာ စာသားပြောင်းပြီး အင်တာနက်သို့ မပို့ပါ"
+  },
+  "ui": {
+    "meShort": "ကျွန်ုပ်",
+    "meName": "ကျွန်ုပ်",
+    "justNow": "ယခုပင်",
+    "back": "‹ နောက်သို့",
+    "cancel": "ပယ်ဖျက်",
+    "searchPlaceholder": "မှတ်ဉာဏ်နှင့် ရှာဖွေမှု",
+    "composerPlaceholder": "ရှာဖွေပါ သို့မဟုတ် မှတ်သားပါ…",
+    "draftConfirm": "သိမ်းမည်",
+    "pulseNodesTitle": "ကျွန်ုပ်၏ နုတ်ဒ်များ",
+    "pulseAiTitle": "AI နှင့် တွက်ချက်မှု"
+  }
+}

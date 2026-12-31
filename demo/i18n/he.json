@@ -1,0 +1,34 @@
+{
+  "meta": {
+    "code": "he",
+    "htmlLang": "he",
+    "dir": "rtl",
+    "minLineHeight": 1.55,
+    "fontStack": "\"IBM Plex Sans Hebrew\", \"Noto Sans Hebrew\", \"Heebo\", sans-serif",
+    "ltrProgress": true
+  },
+  "chrome": {
+    "pageTitle": "FNB · הדגמת מובייל אינטראקטיבית",
+    "desktopBrandNote": "הדגמת מובייל 1:1 · ללא התקנה",
+    "themeDay": "נייר בהיר",
+    "themeNight": "דיו כהה",
+    "themeSystem": "מערכת",
+    "backToSite": "חזרה לאתר ↗",
+    "tabs": { "flow": "עכשיו", "node": "קשרים", "block": "זיכרון", "settings": "אני" },
+    "progressLabel": "ארגון מקומי {pct}%",
+    "progressPct": 68,
+    "voiceStatus": "תמלול מקומי במכשיר הזה בלבד, ללא שליחה לענן"
+  },
+  "ui": {
+    "meShort": "אני",
+    "meName": "אני",
+    "justNow": "עכשיו",
+    "back": "‹ חזרה",
+    "cancel": "ביטול",
+    "searchPlaceholder": "זיכרון וחיפוש",
+    "composerPlaceholder": "חפש או תעד את הרגע…",
+    "draftConfirm": "שמירה",
+    "pulseNodesTitle": "הצמתים שלי",
+    "pulseAiTitle": "AI וחישוב"
+  }
+}
