@@ -403,7 +403,7 @@ export const en = {
             platformId: "docker",
             platform: "Docker / Headless Host",
             detail: "For headless servers and home NAS container hosts. No desktop GUI required — fill in .env and run docker compose up -d.",
-            status: "Core v0.3.28 Live · Updated 2026-12-30",
+            status: "Core v0.3.32 Live · Updated 2026-12-31",
             installHint: "Image reference (amd64 / arm64, click to copy)",
             actions: [
               { label: "Download compose" },

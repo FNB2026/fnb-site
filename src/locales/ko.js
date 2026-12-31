@@ -233,7 +233,7 @@ export const ko = {
           { platformId: "macos", platform: "Mac (macOS)", detail: "Apple Silicon 및 Intel 지원. 로컬 음성 전사와 정리 연산 노드로도 동작합니다.", size: "약 69.3 MB", status: "v0.3.18 공개 · 2026-12-29 업데이트", actions: [{ label: "macOS 다운로드 (.dmg)" }] },
           { platformId: "windows", platform: "Windows", detail: "Windows 10 / 11 지원. 기본으로 Docker 없는 내장 엔진을 포함합니다.", size: "약 33.9 MB", status: "v0.3.18 공개 · 2026-12-29 업데이트", actions: [{ label: "Windows 다운로드 (.exe)" }] },
           { platformId: "pocket-node", platform: "Pocket Node (Android 전용)", detail: "남는 Android 폰을 24시간 개인 노드로 활용하세요. 가로 거치 시 조용한 시계와 액자가 됩니다.", size: "약 28.2 MB", status: "v0.3.16 공개 · 2026-12-28 업데이트", actions: [{ label: "Android 다운로드 (.apk)" }] },
-          { platformId: "docker", platform: "Docker / 헤드리스", detail: "GUI 없는 서버 및 가정용 NAS 컨테이너 환경용. .env 설정 후 docker compose up -d로 실행합니다.", status: "코어 v0.3.28 · 2026-12-30 업데이트", installHint: "이미지 주소 (amd64 / arm64)", actions: [{ label: "compose 받기" }, { label: ".env 예시" }] },
+          { platformId: "docker", platform: "Docker / 헤드리스", detail: "GUI 없는 서버 및 가정용 NAS 컨테이너 환경용. .env 설정 후 docker compose up -d로 실행합니다.", status: "코어 v0.3.32 · 2026-12-31 업데이트", installHint: "이미지 주소 (amd64 / arm64)", actions: [{ label: "compose 받기" }, { label: ".env 예시" }] },
           { platformId: "linux", platform: "Linux", detail: "CLI 부트스트랩 도구 · 로컬 Docker 환경에서 노드 컨테이너를 자동 관리합니다.", size: "약 13.4 MB", status: "v0.3.18 공개 · 2026-12-29 업데이트", installHint: "한 줄 설치 (amd64 / arm64 자동 감지)", actions: [{ label: "amd64 받기" }, { label: "arm64 받기" }] },
         ],
       },
