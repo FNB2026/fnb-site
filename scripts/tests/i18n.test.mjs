@@ -127,8 +127,8 @@ test("all 17 full site locale bundles match en schema keys and pass brand/script
       assert.equal(raw.includes("\u200c"), true, "Persian site bundle must preserve ZWNJ (U+200C)");
     }
   }
-  assert.ok(SITE_COPY.zh.hero.primaryCta.includes("v0.3.18"));
-  assert.ok(SITE_COPY.en.hero.primaryCta.includes("v0.3.18"));
+  assert.ok(SITE_COPY.zh.hero.primaryCta.includes("v0.3.20"));
+  assert.ok(SITE_COPY.en.hero.primaryCta.includes("v0.3.20"));
 });
 
 test("unified demo engine removed demo-en.js and provides 17 valid JSON packs", () => {
