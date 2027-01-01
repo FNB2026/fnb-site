@@ -6,6 +6,7 @@ export const hi = {
     features: "सुविधाएँ और संरचना — FNB",
     ideas: "विचार, दृष्टि और लेख — FNB",
     developers: "डेवलपर और समुदाय — FNB",
+    contact: "संपर्क, दान और प्रायोजन — FNB",
     "ops-network": "निजी संचालन कंसोल — FNB",
   },
   skipToContent: "सीधे सामग्री पर जाएँ",
@@ -16,6 +17,7 @@ export const hi = {
     { id: "features", label: "सुविधाएँ", mobileLabel: "सुविधाएँ" },
     { id: "ideas", label: "विचार और दृष्टि", mobileLabel: "विचार" },
     { id: "developers", label: "डेवलपर", mobileLabel: "डेव" },
+    { id: "contact", label: "संपर्क", mobileLabel: "संपर्क" },
   ],
   switcher: {
     ariaLabel: "भाषा और क्षेत्र चुनें",

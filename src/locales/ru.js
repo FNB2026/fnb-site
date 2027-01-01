@@ -6,6 +6,7 @@ export const ru = {
     features: "Функции и архитектура — FNB",
     ideas: "Идеи, видение и эссе — FNB",
     developers: "Разработчикам и сообществу — FNB",
+    contact: "Контакты, пожертвования и спонсорство — FNB",
     "ops-network": "Консоль управления — FNB",
   },
   skipToContent: "Перейти к содержимому",
@@ -16,6 +17,7 @@ export const ru = {
     { id: "features", label: "Функции", mobileLabel: "Функции" },
     { id: "ideas", label: "Видение", mobileLabel: "Видение" },
     { id: "developers", label: "Разработчикам", mobileLabel: "Код" },
+    { id: "contact", label: "Контакты", mobileLabel: "Контакты" },
   ],
   switcher: {
     ariaLabel: "Выбрать язык и регион",

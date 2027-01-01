@@ -6,6 +6,7 @@ export const vi = {
     features: "Tính năng & Kiến trúc — FNB",
     ideas: "Ý tưởng, Tầm nhìn & Tiểu luận — FNB",
     developers: "Nhà phát triển & Cộng đồng — FNB",
+    contact: "Liên hệ, ủng hộ & tài trợ — FNB",
     "ops-network": "Bảng điều khiển vận hành riêng — FNB",
   },
   skipToContent: "Chuyển đến nội dung chính",
@@ -16,6 +17,7 @@ export const vi = {
     { id: "features", label: "Tính năng", mobileLabel: "Tính năng" },
     { id: "ideas", label: "Ý tưởng", mobileLabel: "Ý tưởng" },
     { id: "developers", label: "Nhà phát triển", mobileLabel: "Dev" },
+    { id: "contact", label: "Liên hệ", mobileLabel: "Liên hệ" },
   ],
   switcher: {
     ariaLabel: "Chọn ngôn ngữ và khu vực",

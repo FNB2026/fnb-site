@@ -6,6 +6,7 @@ export const ar = {
     features: "المزايا والبنية — FNB",
     ideas: "الأفكار والرؤية والمقالات — FNB",
     developers: "المطورون والمجتمع — FNB",
+    contact: "تواصل معنا، التبرع والرعاية — FNB",
     "ops-network": "لوحة التشغيل — FNB",
   },
   skipToContent: "انتقل إلى المحتوى",
@@ -16,6 +17,7 @@ export const ar = {
     { id: "features", label: "المزايا", mobileLabel: "المزايا" },
     { id: "ideas", label: "الرؤية", mobileLabel: "الرؤية" },
     { id: "developers", label: "المطورون", mobileLabel: "المطورون" },
+    { id: "contact", label: "تواصل معنا", mobileLabel: "تواصل" },
   ],
   switcher: {
     ariaLabel: "اختيار اللغة والمنطقة",

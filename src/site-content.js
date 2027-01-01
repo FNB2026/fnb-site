@@ -11,7 +11,7 @@ import {
   LOCALES,
 } from "./locales/index.js";
 
-export const ROUTES = ["home", "features", "ideas", "developers", "ops-network"];
+export const ROUTES = ["home", "features", "ideas", "developers", "contact", "donate", "sponsorship", "ops-network"];
 
 export function parseRouteFromHash(rawHash = "") {
   const cleaned = String(rawHash || "")
@@ -60,6 +60,20 @@ export function parseRouteFromHash(rawHash = "") {
     cleaned === "geek"
   ) {
     return "developers";
+  }
+  if (cleaned === "donate" || cleaned === "donation") {
+    return "donate";
+  }
+  if (cleaned === "sponsor" || cleaned === "sponsorship") {
+    return "sponsorship";
+  }
+  if (
+    cleaned === "contact" ||
+    cleaned === "cooperation" ||
+    cleaned === "partner" ||
+    cleaned === "partners"
+  ) {
+    return "contact";
   }
   if (cleaned === "ops-network") {
     return "ops-network";

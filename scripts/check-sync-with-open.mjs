@@ -34,7 +34,7 @@ async function main() {
       errors.push(`官网公开文章缺失: public/${rel}`);
     }
   }
-  for (const page of ['support/index.html', 'privacy/index.html', 'terms/index.html', 'account-deletion/index.html']) {
+  for (const page of ['support/index.html', 'sponsorship/index.html', 'privacy/index.html', 'terms/index.html', 'account-deletion/index.html']) {
     if (!fs.existsSync(path.join(siteRoot, 'public', page))) {
       errors.push(`官网静态页面缺失: public/${page}`);
     }

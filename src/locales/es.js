@@ -6,6 +6,7 @@ export const es = {
     features: "Funciones y Arquitectura — FNB",
     ideas: "Ideas, Visión y Ensayos — FNB",
     developers: "Desarrolladores y Comunidad — FNB",
+    contact: "Contacto, donaciones y patrocinio — FNB",
     "ops-network": "Consola privada — FNB",
   },
   skipToContent: "Saltar al contenido",
@@ -16,6 +17,7 @@ export const es = {
     { id: "features", label: "Funciones", mobileLabel: "Funciones" },
     { id: "ideas", label: "Visión", mobileLabel: "Visión" },
     { id: "developers", label: "Desarrolladores", mobileLabel: "Devs" },
+    { id: "contact", label: "Contacto", mobileLabel: "Contacto" },
   ],
   switcher: {
     ariaLabel: "Elegir idioma y región",

@@ -48,7 +48,12 @@ export const LOCALE_BUNDLES = {
 
 export function getSiteCopy(code) {
   const resolved = resolveContentCode(code);
-  return LOCALE_BUNDLES[resolved] || en;
+  const bundle = LOCALE_BUNDLES[resolved] || en;
+  if (bundle.contact) return bundle;
+  return {
+    ...bundle,
+    contact: en.contact,
+  };
 }
 
 export {

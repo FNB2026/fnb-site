@@ -6,6 +6,7 @@ export const ko = {
     features: "기능 및 아키텍처 — FNB",
     ideas: "철학·비전·에세이 — FNB",
     developers: "개발자 및 커뮤니티 — FNB",
+    contact: "문의・후원・협력 — FNB",
     "ops-network": "운영 콘솔 — FNB",
   },
   skipToContent: "본문으로 건너뛰기",
@@ -16,6 +17,7 @@ export const ko = {
     { id: "features", label: "기능과 구조", mobileLabel: "기능" },
     { id: "ideas", label: "철학과 비전", mobileLabel: "비전" },
     { id: "developers", label: "개발자", mobileLabel: "개발자" },
+    { id: "contact", label: "문의하기", mobileLabel: "문의" },
   ],
   switcher: {
     ariaLabel: "언어 및 지역 선택",

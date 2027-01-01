@@ -6,6 +6,7 @@ export const id = {
     features: "Fitur & Arsitektur — FNB",
     ideas: "Gagasan, Visi & Esai — FNB",
     developers: "Pengembang & Komunitas — FNB",
+    contact: "Kontak, Donasi & Sponsor — FNB",
     "ops-network": "Konsol Operasi Pribadi — FNB",
   },
   skipToContent: "Langsung ke konten",
@@ -16,6 +17,7 @@ export const id = {
     { id: "features", label: "Fitur & Ars.", mobileLabel: "Fitur" },
     { id: "ideas", label: "Gagasan & Visi", mobileLabel: "Gagasan" },
     { id: "developers", label: "Pengembang", mobileLabel: "Dev" },
+    { id: "contact", label: "Kontak", mobileLabel: "Kontak" },
   ],
   switcher: {
     ariaLabel: "Pilih bahasa dan wilayah",

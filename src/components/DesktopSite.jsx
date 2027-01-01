@@ -7,6 +7,7 @@ import { ArchitectureDiagram } from "./ArchitectureDiagram";
 import { DownloadShowcase } from "./DownloadShowcase";
 import { DeveloperNetworkCard } from "./DeveloperNetworkCard";
 import { NetworkAdminPage } from "./NetworkAdminPage";
+import { ContactPage } from "./ContactPage";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { CnBeianBar } from "./CnBeianBar";
 import { getLocaleMeta, getSiteCopy, routeHref } from "../site-content";
@@ -491,7 +492,9 @@ export function DesktopSite({ route, lang, onNavigate, onChangeLang }) {
           <div className="top-right">
             <nav className="nav" aria-label="Main navigation">
               {copy.nav.map((item) => {
-                const active = route === item.id;
+                const active =
+                  route === item.id ||
+                  (item.id === "contact" && (route === "donate" || route === "sponsorship"));
                 return (
                   <a
                     key={item.id}
@@ -526,6 +529,9 @@ export function DesktopSite({ route, lang, onNavigate, onChangeLang }) {
         {route === "features" && <FeaturesPage copy={copy} lang={lang} onNavigate={onNavigate} />}
         {route === "ideas" && <IdeasPage copy={copy} />}
         {route === "developers" && <DevelopersPage copy={copy} lang={lang} />}
+        {(route === "contact" || route === "donate" || route === "sponsorship") && (
+          <ContactPage copy={copy} lang={lang} route={route} onNavigate={onNavigate} />
+        )}
         {route === "ops-network" && <NetworkAdminPage lang={lang} />}
       </main>
 

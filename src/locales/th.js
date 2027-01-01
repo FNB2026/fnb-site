@@ -6,6 +6,7 @@ export const th = {
     features: "ฟีเจอร์และสถาปัตยกรรม — FNB",
     ideas: "แนวคิด วิสัยทัศน์ และบทความ — FNB",
     developers: "นักพัฒนาและชุมชน — FNB",
+    contact: "ติดต่อ บริจาค และผู้สนับสนุน — FNB",
     "ops-network": "คอนโซลปฏิบัติการส่วนตัว — FNB",
   },
   skipToContent: "ข้ามไปยังเนื้อหาหลัก",
@@ -16,6 +17,7 @@ export const th = {
     { id: "features", label: "ฟีเจอร์", mobileLabel: "ฟีเจอร์" },
     { id: "ideas", label: "แนวคิด", mobileLabel: "แนวคิด" },
     { id: "developers", label: "นักพัฒนา", mobileLabel: "Dev" },
+    { id: "contact", label: "ติดต่อเรา", mobileLabel: "ติดต่อ" },
   ],
   switcher: {
     ariaLabel: "เลือกภาษาและภูมิภาค",

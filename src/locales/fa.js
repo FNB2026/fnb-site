@@ -6,6 +6,7 @@ export const fa = {
     features: "قابلیت‌ها و معماری — FNB",
     ideas: "ایده‌ها، چشم‌انداز و یادداشت‌ها — FNB",
     developers: "توسعه‌دهندگان و جامعه — FNB",
+    contact: "تماس، حمایت مالی و همکاری — FNB",
     "ops-network": "کنسول عملیات خصوصی — FNB",
   },
   skipToContent: "رفتن به محتوای اصلی",
@@ -16,6 +17,7 @@ export const fa = {
     { id: "features", label: "قابلیت‌ها", mobileLabel: "قابلیت‌ها" },
     { id: "ideas", label: "ایده‌ها و چشم‌انداز", mobileLabel: "چشم‌انداز" },
     { id: "developers", label: "توسعه‌دهندگان", mobileLabel: "توسعه" },
+    { id: "contact", label: "تماس با ما", mobileLabel: "تماس" },
   ],
   switcher: {
     ariaLabel: "انتخاب زبان و منطقه",

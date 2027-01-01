@@ -6,6 +6,7 @@ import {
   Download,
   Home,
   Layers,
+  Mail,
   MessageSquarePlus,
   ShieldCheck,
   Terminal,
@@ -22,6 +23,7 @@ import {
 import { GooglePlayIcon } from "./StoreIcons";
 import { DeveloperNetworkCard } from "./DeveloperNetworkCard";
 import { NetworkAdminPage } from "./NetworkAdminPage";
+import { ContactPage } from "./ContactPage";
 import { CnBeianBar } from "./CnBeianBar";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { getLocaleMeta, getSiteCopy, routeHref } from "../site-content";
@@ -31,6 +33,7 @@ const DOCK_ICONS = {
   features: Layers,
   ideas: BookOpen,
   developers: Terminal,
+  contact: Mail,
 };
 
 function scrollToId(id) {
@@ -671,6 +674,9 @@ export function MobileSite({ route, lang, onNavigate, onChangeLang }) {
         )}
         {route === "ideas" && <MobileIdeasView copy={copy} />}
         {route === "developers" && <MobileDevelopersView copy={copy} lang={lang} />}
+        {(route === "contact" || route === "donate" || route === "sponsorship") && (
+          <ContactPage copy={copy} lang={lang} route={route} onNavigate={onNavigate} mobile />
+        )}
         {route === "ops-network" && <NetworkAdminPage lang={lang} />}
 
         <footer className="m-footer">
@@ -690,7 +696,9 @@ export function MobileSite({ route, lang, onNavigate, onChangeLang }) {
       <nav className="m-dock" aria-label="Mobile navigation">
         {copy.nav.map((item) => {
           const Icon = DOCK_ICONS[item.id] || Home;
-          const active = route === item.id;
+          const active =
+            route === item.id ||
+            (item.id === "contact" && (route === "donate" || route === "sponsorship"));
           return (
             <a
               key={item.id}

@@ -6,6 +6,7 @@ export const he = {
     features: "יכולות וארכיטקטורה — FNB",
     ideas: "רעיונות, חזון ומאמרים — FNB",
     developers: "מפתחים וקהילה — FNB",
+    contact: "יצירת קשר, תרומות וחסויות — FNB",
     "ops-network": "קונסולת תפעול פרטית — FNB",
   },
   skipToContent: "דלג לתוכן",
@@ -16,6 +17,7 @@ export const he = {
     { id: "features", label: "יכולות", mobileLabel: "יכולות" },
     { id: "ideas", label: "רעיונות וחזון", mobileLabel: "חזון" },
     { id: "developers", label: "מפתחים", mobileLabel: "פיתוח" },
+    { id: "contact", label: "צור קשר", mobileLabel: "קשר" },
   ],
   switcher: {
     ariaLabel: "בחירת שפה ואזור",

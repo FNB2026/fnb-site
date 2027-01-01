@@ -6,6 +6,7 @@ export const ja = {
     features: "機能とアーキテクチャ — FNB",
     ideas: "理念・ビジョン・エッセイ — FNB",
     developers: "開発者とコミュニティ — FNB",
+    contact: "お問い合わせ・寄付・スポンサー — FNB",
     "ops-network": "運用コンソール — FNB",
   },
   skipToContent: "本文へスキップ",
@@ -16,6 +17,7 @@ export const ja = {
     { id: "features", label: "機能と構成", mobileLabel: "機能" },
     { id: "ideas", label: "理念と展望", mobileLabel: "理念" },
     { id: "developers", label: "開発者", mobileLabel: "開発者" },
+    { id: "contact", label: "お問い合わせ", mobileLabel: "連絡" },
   ],
   switcher: {
     ariaLabel: "言語と地域を選択",

@@ -6,6 +6,7 @@ export const my = {
     features: "လုပ်ဆောင်ချက်နှင့် ဖွဲ့စည်းပုံ — FNB",
     ideas: "အတွေးအခေါ်၊ မျှော်မှန်းချက်နှင့် ဆောင်းပါးများ — FNB",
     developers: "ဆော့ဖ်ဝဲရေးသားသူနှင့် အသိုင်းအဝိုင်း — FNB",
+    contact: "ဆက်သွယ်ရန်・လှူဒါန်းမှု — FNB",
     "ops-network": "သီးသန့် လုပ်ငန်းလည်ပတ်မှု ကွန်ဆိုး — FNB",
   },
   skipToContent: "အကြောင်းအရာသို့ တိုက်ရိုက်သွားရန်",
@@ -16,6 +17,7 @@ export const my = {
     { id: "features", label: "လုပ်ဆောင်ချက်", mobileLabel: "စွမ်းဆောင်" },
     { id: "ideas", label: "အတွေးအခေါ်", mobileLabel: "အတွေး" },
     { id: "developers", label: "Dev", mobileLabel: "Dev" },
+    { id: "contact", label: "ဆက်သွယ်ရန်", mobileLabel: "ဆက်သွယ်" },
   ],
   switcher: {
     ariaLabel: "ဘာသာစကားနှင့် ဒေသ ရွေးချယ်ရန်",
