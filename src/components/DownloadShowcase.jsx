@@ -41,8 +41,8 @@ export function detectMobilePlatform() {
   return null;
 }
 
-export const DESKTOP_RELEASE_VERSION = "0.3.20";
-export const MOBILE_RELEASE_VERSION = "1.0.16";
+export const DESKTOP_RELEASE_VERSION = "0.3.21";
+export const MOBILE_RELEASE_VERSION = "1.0.17";
 
 const PLATFORM_META = {
   ios: { Icon: Smartphone },
