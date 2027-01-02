@@ -405,7 +405,7 @@ export const id = {
             platformId: "docker",
             platform: "Docker / Host Tanpa Layar",
             detail: "Untuk server tanpa layar dan host kontainer NAS rumah. Tanpa GUI desktop — isi .env lalu jalankan docker compose up -d.",
-            status: "Core v0.3.34 Rilis · Diperbarui 2026-12-31",
+            status: "Core v0.3.35 Rilis · Diperbarui 2027-01-01",
             installHint: "Referensi image (amd64 / arm64, klik untuk menyalin)",
             actions: [
               { label: "Unduh compose" },

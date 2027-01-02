@@ -405,7 +405,7 @@ export const hi = {
             platformId: "docker",
             platform: "Docker / हेडलेस होस्ट",
             detail: "हेडलेस सर्वर और होम NAS कंटेनर होस्ट के लिए। डेस्कटॉप GUI की आवश्यकता नहीं — .env भरें और docker compose up -d चलाएँ।",
-            status: "Core v0.3.34 लाइव · अपडेट 2026-12-31",
+            status: "Core v0.3.35 लाइव · अपडेट 2027-01-01",
             installHint: "इमेज संदर्भ (amd64 / arm64, कॉपी करने के लिए क्लिक करें)",
             actions: [
               { label: "compose डाउनलोड करें" },

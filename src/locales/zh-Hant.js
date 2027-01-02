@@ -406,7 +406,7 @@ export const zhHant = {
             platformId: "docker",
             platform: "Docker / 無頭主機",
             detail: "面向無頭伺服器與常見家庭 NAS 容器環境，無需桌面 GUI；填好 .env 後 docker compose up -d 即可。",
-            status: "核心 v0.3.34 可下載 · 更新於 2026-12-31",
+            status: "核心 v0.3.35 可下載 · 更新於 2027-01-01",
             installHint: "映像位址（amd64 / arm64，可一鍵複製）",
             actions: [
               { label: "下載 compose 範本" },

@@ -405,7 +405,7 @@ export const th = {
             platformId: "docker",
             platform: "Docker / โฮสต์ไร้หน้าจอ",
             detail: "สำหรับเซิร์ฟเวอร์ไร้หน้าจอและ NAS บ้านที่รันคอนเทนเนอร์ ไม่ต้องมีหน้าจอ GUI — แค่กรอก .env แล้วสั่ง docker compose up -d",
-            status: "Core v0.3.34 เปิดใช้งาน · อัปเดต 2026-12-31",
+            status: "Core v0.3.35 เปิดใช้งาน · อัปเดต 2027-01-01",
             installHint: "อ้างอิงอิมเมจ (amd64 / arm64 คลิกเพื่อคัดลอก)",
             actions: [
               { label: "ดาวน์โหลด compose" },

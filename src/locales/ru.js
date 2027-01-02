@@ -234,7 +234,7 @@ export const ru = {
           { platformId: "macos", platform: "macOS", detail: "Apple Silicon и Intel — узел и локальная расшифровка.", size: "~70,2 МБ", status: "v0.3.20 доступна · 2026-12-31", actions: [{ label: "macOS (.dmg)" }] },
           { platformId: "windows", platform: "Windows", detail: "Windows 10 / 11 со встроенным движком без Docker (Compose по выбору).", size: "~34,4 МБ", status: "v0.3.20 доступна · 2026-12-31", actions: [{ label: "Windows (.exe)" }] },
           { platformId: "pocket-node", platform: "Pocket Node (Android)", detail: "Превращает старый Android в тихий узел 24/7.", size: "~28,5 МБ", status: "v0.3.17 доступна · 2026-12-31", actions: [{ label: "Android (.apk)" }] },
-          { platformId: "docker", platform: "Docker / Сервер", detail: "Для серверов и NAS без GUI. Заполните .env и выполните docker compose up -d.", status: "Core v0.3.34 · 2026-12-31", installHint: "Образ (amd64 / arm64)", actions: [{ label: "compose.yml" }, { label: ".env" }] },
+          { platformId: "docker", platform: "Docker / Сервер", detail: "Для серверов и NAS без GUI. Заполните .env и выполните docker compose up -d.", status: "Core v0.3.35 · 2027-01-01", installHint: "Образ (amd64 / arm64)", actions: [{ label: "compose.yml" }, { label: ".env" }] },
           { platformId: "linux", platform: "Linux", detail: "CLI-инструмент для настройки и управления контейнерами.", size: "~13,6 МБ", status: "v0.3.20 доступна · 2026-12-31", installHint: "Установка в одну строку (amd64 / arm64)", actions: [{ label: "amd64" }, { label: "arm64" }] },
         ],
       },

@@ -235,7 +235,7 @@ export const fr = {
           { platformId: "macos", platform: "macOS", detail: "Pour Apple Silicon & Intel — nœud local et transcription optionnelle.", size: "env. 70,2 Mo", status: "v0.3.20 disponible · 2026-12-31", actions: [{ label: "macOS (.dmg)" }] },
           { platformId: "windows", platform: "Windows", detail: "Pour Windows 10 / 11 avec moteur intégré sans Docker (Compose en option).", size: "env. 34,4 Mo", status: "v0.3.20 disponible · 2026-12-31", actions: [{ label: "Windows (.exe)" }] },
           { platformId: "pocket-node", platform: "Pocket Node (Android)", detail: "Transforme un ancien Android en nœud silencieux 24h/24.", size: "env. 28,5 Mo", status: "v0.3.17 disponible · 2026-12-31", actions: [{ label: "Android (.apk)" }] },
-          { platformId: "docker", platform: "Docker / Sans interface", detail: "Pour serveurs et NAS. Remplissez .env puis lancez docker compose up -d.", status: "Core v0.3.34 · 2026-12-31", installHint: "Image (amd64 / arm64)", actions: [{ label: "compose.yml" }, { label: ".env" }] },
+          { platformId: "docker", platform: "Docker / Sans interface", detail: "Pour serveurs et NAS. Remplissez .env puis lancez docker compose up -d.", status: "Core v0.3.35 · 2027-01-01", installHint: "Image (amd64 / arm64)", actions: [{ label: "compose.yml" }, { label: ".env" }] },
           { platformId: "linux", platform: "Linux", detail: "Outil CLI gérant les conteneurs de votre nœud.", size: "env. 13,6 Mo", status: "v0.3.20 disponible · 2026-12-31", installHint: "Installation rapide (amd64 / arm64)", actions: [{ label: "amd64" }, { label: "arm64" }] },
         ],
       },

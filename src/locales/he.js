@@ -405,7 +405,7 @@ export const he = {
             platformId: "docker",
             platform: "Docker / שרת ללא מסך",
             detail: "לשרתים ללא ממשק גרפי ומארחי קונטיינרים ב-NAS ביתי. ללא צורך בשולחן עבודה — מלאו .env והריצו docker compose up -d.",
-            status: "Core v0.3.34 זמין · עודכן 2026-12-31",
+            status: "Core v0.3.35 זמין · עודכן 2027-01-01",
             installHint: "מזהה אימג׳ (amd64 / arm64, לחצו להעתקה)",
             actions: [
               { label: "הורדת compose" },

@@ -234,7 +234,7 @@ export const ar = {
           { platformId: "macos", platform: "macOS", detail: "يدعم Apple Silicon وIntel مع تفريغ صوتي محلي اختياري.", size: "~70.2 MB", status: "v0.3.20 متاح · 2026-12-31", actions: [{ label: "macOS (.dmg)" }] },
           { platformId: "windows", platform: "Windows", detail: "لـ Windows 10 / 11 بمحرك مدمج دون الحاجة إلى Docker (مع خيار Compose).", size: "~34.4 MB", status: "v0.3.20 متاح · 2026-12-31", actions: [{ label: "Windows (.exe)" }] },
           { platformId: "pocket-node", platform: "Pocket Node (Android)", detail: "يحوّل هاتف Android احتياطياً إلى عقدة صامتة تعمل 24/7.", size: "~28.5 MB", status: "v0.3.17 متاح · 2026-12-31", actions: [{ label: "Android (.apk)" }] },
-          { platformId: "docker", platform: "Docker / خادم", detail: "للخوادم وأجهزة NAS دون واجهة رسومية. املأ .env وشغّل docker compose up -d.", status: "Core v0.3.34 · 2026-12-31", installHint: "عنوان الصورة (amd64 / arm64)", actions: [{ label: "compose.yml" }, { label: ".env" }] },
+          { platformId: "docker", platform: "Docker / خادم", detail: "للخوادم وأجهزة NAS دون واجهة رسومية. املأ .env وشغّل docker compose up -d.", status: "Core v0.3.35 · 2027-01-01", installHint: "عنوان الصورة (amd64 / arm64)", actions: [{ label: "compose.yml" }, { label: ".env" }] },
           { platformId: "linux", platform: "Linux", detail: "أداة CLI لإنشاء وإدارة حاويات العقدة.", size: "~13.6 MB", status: "v0.3.20 متاح · 2026-12-31", installHint: "تثبيت بسطر واحد (amd64 / arm64)", actions: [{ label: "amd64" }, { label: "arm64" }] },
         ],
       },

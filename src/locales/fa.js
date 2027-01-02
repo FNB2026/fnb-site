@@ -405,7 +405,7 @@ export const fa = {
             platformId: "docker",
             platform: "Docker / سرور بدون نمایشگر",
             detail: "برای سرورهای بدون رابط کاربری و میزبان‌های کانتینری NAS خانگی. نیازی به محیط گرافیکی نیست — فایل .env را پر کنید و docker compose up -d را اجرا کنید.",
-            status: "Core v0.3.34 منتشر شده · به‌روزرسانی 2026-12-31",
+            status: "Core v0.3.35 منتشر شده · به‌روزرسانی 2027-01-01",
             installHint: "شناسه ایمیج (amd64 / arm64، برای کپی بزنید)",
             actions: [
               { label: "دانلود compose" },

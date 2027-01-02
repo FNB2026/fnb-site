@@ -405,7 +405,7 @@ export const vi = {
             platformId: "docker",
             platform: "Docker / Máy chủ không màn hình",
             detail: "Dành cho máy chủ không giao diện và NAS gia đình chạy container. Không cần desktop GUI — điền .env rồi chạy docker compose up -d.",
-            status: "Core v0.3.34 Đã phát hành · Cập nhật 2026-12-31",
+            status: "Core v0.3.35 Đã phát hành · Cập nhật 2027-01-01",
             installHint: "Tham chiếu image (amd64 / arm64, nhấp để sao chép)",
             actions: [
               { label: "Tải compose" },

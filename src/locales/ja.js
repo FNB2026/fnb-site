@@ -349,7 +349,7 @@ export const ja = {
           { platformId: "macos", platform: "Mac（macOS）", detail: "Apple Silicon / Intel 対応。ローカル音声文字起こし・整理ノードとしても動作します。", size: "約 70.2 MB", status: "v0.3.20 公開中 · 2026-12-31 更新", actions: [{ label: "macOS 版 (.dmg)" }] },
           { platformId: "windows", platform: "Windows", detail: "Windows 10 / 11 対応。既定で Docker 不要の内蔵エンジンを搭載（詳細モードで Compose も選択可）。", size: "約 34.4 MB", status: "v0.3.20 公開中 · 2026-12-31 更新", actions: [{ label: "Windows 版 (.exe)" }] },
           { platformId: "pocket-node", platform: "Pocket Node（Android 専用）", detail: "使っていない Android スマホを 24 時間個人ノードに。横置きすれば静かな時計・フォトフレームになります。", size: "約 28.5 MB", status: "v0.3.17 公開中 · 2026-12-31 更新", actions: [{ label: "Android 版 (.apk)" }] },
-          { platformId: "docker", platform: "Docker / ヘッドレス", detail: "GUI 不要のサーバーや家庭用 NAS 向け。.env を設定し docker compose up -d で起動できます。", status: "コア v0.3.34 · 2026-12-31 更新", installHint: "イメージ参照（amd64 / arm64）", actions: [{ label: "compose を取得" }, { label: ".env 例を取得" }] },
+          { platformId: "docker", platform: "Docker / ヘッドレス", detail: "GUI 不要のサーバーや家庭用 NAS 向け。.env を設定し docker compose up -d で起動できます。", status: "コア v0.3.35 · 2027-01-01 更新", installHint: "イメージ参照（amd64 / arm64）", actions: [{ label: "compose を取得" }, { label: ".env 例を取得" }] },
           { platformId: "linux", platform: "Linux", detail: "CLI ツール · ローカル Docker 環境でノードコンテナを自動構築・管理します。", size: "約 13.6 MB", status: "v0.3.20 公開中 · 2026-12-31 更新", installHint: "ワンライン導入（amd64 / arm64 自動判別）", actions: [{ label: "amd64 版" }, { label: "arm64 版" }] },
         ],
       },
